@@ -1,7 +1,7 @@
 {
-  "version": "2027.1",
+  "version": "2027.2",
   "updatedAt": "2026-12-29",
-  "info": "Gelenkschonende Trainings-Datenbank (193 cm / Fliesenboden)",
+  "info": "Gelenkschonende Trainings-Datenbank (personalisiert nach Größe, Gewicht & Geschlecht)",
   "workouts": [
     {
       "id": "baustein-a-w1",
@@ -124,25 +124,25 @@
       "id": "tuerrahmen-rudern",
       "name": "Türrahmen-Rudern",
       "category": "Rücken",
-      "tip": "193 cm: Etwas höher als Brustmitte greifen, Füße nicht zu weit nach vorn stellen. Zuerst Schulterblätter zusammenziehen, Schultern tief lassen."
+      "tip": "Mit beiden Händen auf Brusthöhe am Türrahmen greifen, zuerst Schulterblätter zusammenziehen und Schultern tief lassen."
     },
     {
       "id": "good-mornings",
       "name": "Good Mornings im Stehen",
       "category": "Rücken",
-      "tip": "193 cm: Knie leicht gebeugt, Po nach hinten schieben. Kleiner Hüftwinkel reicht – sofort stoppen, bevor der untere Rücken rund wird."
+      "tip": "Knie leicht gebeugt, Po nach hinten schieben und den Oberkörper mit geradem Rücken vorbeugen – stoppen, bevor der untere Rücken rund wird."
     },
     {
       "id": "box-squats",
       "name": "Box-Squats (hohe Sitzfläche)",
       "category": "Beine & Po",
-      "tip": "Hohes Sofa oder Stuhl direkt an die Wand stellen (rutscht nicht auf Fliesen). Sitzfläche kurz antippen und über die Fersen hochdrücken."
+      "tip": "Sofa oder stabilen Stuhl direkt an die Wand stellen. Sitzfläche kurz kontrolliert antippen und über die Fersen wieder hochdrücken."
     },
     {
       "id": "wand-engel",
       "name": "Wand-Engel (Wall Angels)",
       "category": "Rücken",
-      "tip": "Füße etwas weiter von der Wand weg, bis unterer Rücken und Hinterkopf anliegen. Arme langsam wie ein W nach oben ins Y schieben."
+      "tip": "Füße ein kleines Stück von der Wand weg, bis unterer Rücken und Hinterkopf anliegen. Arme langsam wie ein W nach oben ins Y schieben."
     },
     {
       "id": "wand-liegestuetze",
@@ -154,19 +154,19 @@
       "id": "marschieren-arme",
       "name": "Zügiges Marschieren mit Armeinsatz",
       "category": "Ausdauer",
-      "tip": "Aufrecht bleiben, Knie moderat heben und die angewinkelten Arme kräftig mitschwingen. Gedämpfte Turnschuhe auf Fliesen nutzen."
+      "tip": "Aufrecht bleiben, Knie moderat heben und die angewinkelten Arme kräftig mitschwingen."
     },
     {
       "id": "step-touches-rotation",
       "name": "Step-Touches mit Oberkörper-Drehung",
       "category": "Ausdauer",
-      "tip": "Große Schritte seitwärts auf den Fliesen, Drehung bewusst aus der Brustwirbelsäule statt aus dem unteren Rücken."
+      "tip": "Große Schritte seitwärts, Drehung bewusst aus der Brustwirbelsäule statt aus dem unteren Rücken."
     },
     {
       "id": "schattenboxen",
       "name": "Schattenboxen im Stand",
       "category": "Ausdauer",
-      "tip": "193 cm: Etwas breiterer, stabiler Stand mit leicht gebeugten Knien. Bauch fest anspannen und zügig abwechselnd nach vorne boxen."
+      "tip": "Stabiler Stand mit leicht gebeugten Knien, Bauch fest anspannen und zügig abwechselnd nach vorne boxen."
     },
     {
       "id": "halbe-kniebeuge-reach",
@@ -214,7 +214,7 @@
       "id": "waden-dehnung-wand",
       "name": "Wadendehnung an der Wand",
       "category": "Beine & Po",
-      "tip": "Hände an die Wand, großen Schritt nach hinten und die hintere Ferse fest auf den Fliesenboden drücken. Nach 20 Sekunden Seite wechseln."
+      "tip": "Hände an die Wand, großen Schritt nach hinten und die hintere Ferse fest nach unten drücken. Nach 20 Sekunden Seite wechseln."
     },
     {
       "id": "brustoeffner-tuer",

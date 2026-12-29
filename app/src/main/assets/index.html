@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
 <meta name="theme-color" content="#0F1117">
-<title>Neujahrs-Fit v2.0</title>
+<title>Neujahrs-Fit v2.1</title>
 <style>
   :root {
     --bg: #0F1117;
@@ -43,7 +43,7 @@
     padding: 13px 16px 11px;
   }
   .header-row { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
-  h1 { margin: 0; font-size: 1.18rem; font-weight: 700; letter-spacing: -0.01em; }
+  h1 { margin: 0; font-size: 1.16rem; font-weight: 700; letter-spacing: -0.01em; }
   .subtitle { font-size: 0.76rem; color: var(--muted); margin-top: 2px; }
   .pill {
     font-size: 0.72rem; font-weight: 700; padding: 4px 10px; border-radius: 999px;
@@ -64,6 +64,24 @@
   }
   .card-title { font-size: 0.98rem; font-weight: 700; margin: 0 0 6px; display: flex; align-items: center; justify-content: space-between; gap: 8px; }
   .muted { color: var(--muted); font-size: 0.84rem; }
+
+  /* Personalized Coach Banner */
+  .coach-card {
+    background: linear-gradient(145deg, rgba(16, 185, 129, 0.12), rgba(24, 28, 38, 0.98));
+    border: 1px solid rgba(16, 185, 129, 0.38);
+    border-radius: var(--radius);
+    padding: 14px;
+    margin-bottom: 12px;
+  }
+  .tip-list { margin: 8px 0 0; padding: 0; list-style: none; }
+  .tip-list li {
+    position: relative; padding-left: 16px; margin-bottom: 6px;
+    font-size: 0.82rem; color: var(--text);
+  }
+  .tip-list li:last-child { margin-bottom: 0; }
+  .tip-list li::before {
+    content: "•"; position: absolute; left: 2px; color: var(--accent); font-weight: 900;
+  }
 
   .progress-wrap { margin-top: 10px; }
   .progress-bar { height: 8px; background: var(--card-2); border-radius: 999px; overflow: hidden; }
@@ -114,6 +132,10 @@
   }
   .ex-name { font-weight: 600; font-size: 0.92rem; }
   .ex-tip { font-size: 0.8rem; color: var(--muted); margin-top: 3px; }
+  .ex-personal-note {
+    font-size: 0.77rem; color: var(--accent); margin-top: 4px;
+    background: var(--accent-dim); padding: 4px 8px; border-radius: 7px; display: inline-block;
+  }
   .ex-item.checked .ex-name { text-decoration: line-through; color: var(--muted); }
 
   .btn-row { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 11px; }
@@ -130,13 +152,54 @@
   textarea, input[type="number"], input[type="text"], input[type="password"], input[type="time"] {
     width: 100%; background: var(--card-2); color: var(--text);
     border: 1px solid var(--border); border-radius: 10px;
-    padding: 10px 12px; font-size: 0.88rem; font-family: inherit;
+    padding: 10px 12px; font-size: 0.9rem; font-family: inherit;
   }
   textarea { resize: vertical; min-height: 60px; margin-top: 10px; }
-  label.field-lbl { display: block; font-size: 0.76rem; color: var(--muted); margin: 8px 0 4px; font-weight: 600; }
+  label.field-lbl { display: block; font-size: 0.78rem; color: var(--muted); margin: 10px 0 5px; font-weight: 600; }
 
   .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
   .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
+
+  /* Setup Screen Overlay (Einrichtungsbildschirm) */
+  .setup-overlay {
+    position: fixed; inset: 0; z-index: 100;
+    background: var(--bg);
+    overflow-y: auto;
+    padding: 20px 16px 36px;
+    display: none;
+  }
+  .setup-overlay.open { display: block; }
+  .setup-wrap { max-width: 540px; margin: 0 auto; }
+  .setup-hero { text-align: center; margin-bottom: 16px; }
+  .setup-badge {
+    display: inline-block; font-size: 0.72rem; font-weight: 800; letter-spacing: 0.06em;
+    text-transform: uppercase; padding: 4px 12px; border-radius: 999px;
+    background: var(--accent-dim); color: var(--accent); margin-bottom: 8px;
+  }
+  .setup-hero h2 { margin: 0 0 6px; font-size: 1.42rem; }
+  .gender-card {
+    background: var(--card-2); border: 1.5px solid var(--border); border-radius: 12px;
+    padding: 12px 8px; text-align: center; cursor: pointer; color: var(--text);
+    transition: all 0.15s ease;
+  }
+  .gender-card.active {
+    border-color: var(--accent); background: var(--accent-dim); color: var(--accent);
+  }
+  .gender-ico { font-size: 1.5rem; display: block; margin-bottom: 4px; }
+  .gender-lbl { font-size: 0.85rem; font-weight: 700; }
+
+  .floor-card {
+    background: var(--card-2); border: 1.5px solid var(--border); border-radius: 12px;
+    padding: 10px 10px; text-align: center; cursor: pointer; color: var(--text);
+    font-size: 0.82rem; font-weight: 700;
+  }
+  .floor-card.active { border-color: var(--accent); background: var(--accent-dim); color: var(--accent); }
+
+  .live-preview-box {
+    background: var(--card-2); border: 1px solid var(--border); border-radius: 12px;
+    padding: 12px; margin-top: 12px;
+  }
 
   /* Timer */
   .timer-box { text-align: center; padding: 14px 8px 10px; }
@@ -197,11 +260,75 @@
 </head>
 <body>
 
+<!-- EINRICHTUNGSBILDSCHIRM (ONBOARDING) -->
+<div id="setupOverlay" class="setup-overlay">
+  <div class="setup-wrap">
+    <div class="setup-hero">
+      <div class="setup-badge">Willkommen bei Neujahrs-Fit</div>
+      <h2>Dein pers&ouml;nliches Profil</h2>
+      <div class="muted">Passe Hebel, Gelenkschutz und Tipps direkt an deine K&ouml;rperdaten an.</div>
+    </div>
+
+    <div class="card">
+      <label class="field-lbl" style="margin-top:0;">1. Auswahl (für Anatomie &amp; Kalorien-Einordnung)</label>
+      <div class="grid-3" id="setupGenderGrid">
+        <div class="gender-card active" data-g="male" onclick="selectSetupGender('male')">
+          <span class="gender-ico">&#9794;</span>
+          <span class="gender-lbl">Mann</span>
+        </div>
+        <div class="gender-card" data-g="female" onclick="selectSetupGender('female')">
+          <span class="gender-ico">&#9792;</span>
+          <span class="gender-lbl">Frau</span>
+        </div>
+        <div class="gender-card" data-g="neutral" onclick="selectSetupGender('neutral')">
+          <span class="gender-ico">&#9895;</span>
+          <span class="gender-lbl">Neutral</span>
+        </div>
+      </div>
+
+      <label class="field-lbl">2. Dein Vorname (optional, f&uuml;r Begr&uuml;&szlig;ung &amp; Sprachansage)</label>
+      <input type="text" id="setupName" placeholder="z. B. Alex" oninput="updateSetupPreview()">
+
+      <div class="grid-2">
+        <div>
+          <label class="field-lbl">3. K&ouml;rpergr&ouml;&szlig;e (cm)</label>
+          <input type="number" id="setupHeight" placeholder="z. B. 185" min="130" max="230" oninput="updateSetupPreview()">
+        </div>
+        <div>
+          <label class="field-lbl">4. Aktuelles Gewicht (kg)</label>
+          <input type="number" step="0.1" id="setupWeight" placeholder="z. B. 95.0" min="35" max="300" oninput="updateSetupPreview()">
+        </div>
+      </div>
+
+      <label class="field-lbl">5. Trainingsboden Zuhause</label>
+      <div class="grid-2" id="setupFloorGrid">
+        <div class="floor-card active" data-f="tiles" onclick="selectSetupFloor('tiles')">Fliesen / Hartboden</div>
+        <div class="floor-card" data-f="mat" onclick="selectSetupFloor('mat')">Matte / Teppich</div>
+      </div>
+
+      <div class="live-preview-box">
+        <div class="card-title" style="font-size:0.86rem; margin-bottom:4px;">
+          <span>Deine Live-Vorschau</span>
+          <span class="pill" id="setupBmiPill">BMI &ndash;</span>
+        </div>
+        <ul class="tip-list" id="setupPreviewTips"></ul>
+      </div>
+
+      <div class="btn-row" style="margin-top:14px;">
+        <button class="btn btn-primary" onclick="saveSetupProfile()">Profil speichern &amp; loslegen</button>
+      </div>
+      <div style="text-align:center; margin-top:8px;">
+        <button class="chip" id="setupCancelBtn" style="display:none;" onclick="closeSetupOverlay()">Abbrechen</button>
+      </div>
+    </div>
+  </div>
+</div>
+
 <header>
   <div class="header-row">
     <div>
-      <h1>Neujahrs-Fit</h1>
-      <div class="subtitle">193 cm &middot; Fliesen- &amp; Gelenkschonend</div>
+      <h1 id="headerTitle">Neujahrs-Fit</h1>
+      <div class="subtitle" id="headerSubtitle">Gelenkschonendes Heimtraining</div>
     </div>
     <div class="pill" id="headerProgress">0 / 17 Tage</div>
   </div>
@@ -210,12 +337,21 @@
 <main>
   <!-- TAB 1: START-PLAN -->
   <section id="view-plan" class="view active">
+    <!-- PERSONALISIERTE TIPPS KARTE -->
+    <div class="coach-card" id="personalCoachCard">
+      <div class="card-title">
+        <span id="coachGreeting">Deine pers&ouml;nlichen Tipps</span>
+        <button class="chip" onclick="openSetupOverlay(true)">Profil &auml;ndern</button>
+      </div>
+      <div class="muted" id="coachSummary"></div>
+      <ul class="tip-list" id="coachTipsList"></ul>
+    </div>
+
     <div class="card">
       <div class="card-title">
         <span>Start-Plan (1. &ndash; 17. Jan. 2027)</span>
         <span class="muted" id="pctLabel">0%</span>
       </div>
-      <div class="muted">Saubere Turnschuhe tragen. Stuhl immer direkt an die Wand stellen.</div>
       <div class="progress-wrap">
         <div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
       </div>
@@ -309,7 +445,7 @@
         <div class="timer-phase" id="timerPhase">BEREIT</div>
         <div class="timer-digits" id="timerDigits">00:30</div>
         <div class="timer-ex" id="timerEx">T&uuml;rrahmen-Rudern</div>
-        <div class="timer-cue" id="timerCue">193 cm: Etwas h&ouml;her als Brustmitte greifen.</div>
+        <div class="timer-cue" id="timerCue">Aufrechte Haltung, Schulterbl&auml;tter zusammenziehen.</div>
         <div class="timer-next" id="timerNext">Danach: Good Mornings im Stehen</div>
         <div class="timer-meta">
           <span id="timerRound">Runde 1 / 2</span>
@@ -339,7 +475,7 @@
   <!-- TAB 4: ÜBUNGS-KATALOG -->
   <section id="view-guide" class="view">
     <div class="card">
-      <div class="card-title"><span>&Uuml;bungs-Katalog (Fliesen &amp; 193 cm)</span></div>
+      <div class="card-title"><span>&Uuml;bungs-Katalog (personalisiert)</span></div>
       <input type="text" id="guideSearch" placeholder="&Uuml;bung suchen (z. B. Wand, R&uuml;cken, Stuhl)..." oninput="renderGuide()">
       <div class="filter-row" style="margin-top:8px; margin-bottom:0;">
         <button class="chip active" onclick="filterGuideCat('all', this)">Alle</button>
@@ -364,20 +500,29 @@
         <div class="stat-lbl">Workouts</div>
       </div>
       <div class="stat-box">
-        <div class="stat-val" id="statWeight">134.0</div>
-        <div class="stat-lbl" id="statBmi">BMI 36.0</div>
+        <div class="stat-val" id="statWeight">&ndash;</div>
+        <div class="stat-lbl" id="statBmi">BMI &ndash;</div>
       </div>
+    </div>
+
+    <!-- PROFIL-KARTE -->
+    <div class="card">
+      <div class="card-title">
+        <span>Mein Profil &amp; Personalisierung</span>
+        <button class="btn btn-secondary btn-sm" onclick="openSetupOverlay(true)">Einrichtung &ouml;ffnen</button>
+      </div>
+      <div class="muted" id="profileSummaryLine">Noch nicht eingerichtet.</div>
     </div>
 
     <!-- GEWICHTS-CHART -->
     <div class="card">
       <div class="card-title">
-        <span>Gewichtsverlauf (193 cm)</span>
-        <span class="pill" id="weightDeltaPill">Start: 134,0 kg</span>
+        <span>Gewichtsverlauf</span>
+        <span class="pill" id="weightDeltaPill">Start</span>
       </div>
       <div id="weightChartWrap" style="margin:8px 0;"></div>
       <div class="btn-row" style="align-items:center;">
-        <input type="number" step="0.1" id="weightInput" placeholder="Neues Gewicht (kg), z. B. 133.2" style="flex:2;">
+        <input type="number" step="0.1" id="weightInput" placeholder="Neues Gewicht (kg), z. B. 94.2" style="flex:2;">
         <button class="btn btn-primary" onclick="addWeight()" style="flex:1; min-width:95px;">Eintragen</button>
       </div>
       <div id="weightList" style="margin-top:10px;"></div>
@@ -454,7 +599,7 @@ const DEFAULT_DB_URL = "https://raw.githubusercontent.com/Vndkbopp77/neujahrs-fi
 const STORAGE_KEY = "neujahrsfit_v2_state";
 const DB_CACHE_KEY = "neujahrsfit_v2_db_cache";
 
-const FALLBACK_DB = {"version": "2027.1-lokal", "updatedAt": "2026-12-29", "info": "Gelenkschonende Trainings-Datenbank (193 cm / Fliesenboden)", "workouts": [{"id": "baustein-a-w1", "title": "Baustein A: Rücken & Kraft (W1)", "category": "Rücken", "level": "Einstieg (Woche 1)", "work": 30, "rest": 30, "roundRest": 60, "rounds": 2, "exerciseIds": ["tuerrahmen-rudern", "good-mornings", "box-squats", "wand-engel", "wand-liegestuetze"]}, {"id": "baustein-a-w2", "title": "Baustein A: Rücken & Kraft (W2)", "category": "Rücken", "level": "Aufbau (Woche 2)", "work": 40, "rest": 30, "roundRest": 60, "rounds": 3, "exerciseIds": ["tuerrahmen-rudern", "good-mornings", "box-squats", "wand-engel", "wand-liegestuetze"]}, {"id": "baustein-b-w1", "title": "Baustein B: Fliesen-Ausdauer (W1)", "category": "Ausdauer", "level": "Einstieg (Woche 1)", "work": 45, "rest": 15, "roundRest": 60, "rounds": 3, "exerciseIds": ["marschieren-arme", "step-touches-rotation", "schattenboxen", "halbe-kniebeuge-reach"]}, {"id": "baustein-b-w2", "title": "Baustein B: Fliesen-Ausdauer (W2)", "category": "Ausdauer", "level": "Aufbau (Woche 2)", "work": 45, "rest": 15, "roundRest": 60, "rounds": 4, "exerciseIds": ["marschieren-arme", "step-touches-rotation", "schattenboxen", "halbe-kniebeuge-reach"]}, {"id": "ruecken-express", "title": "Rücken-Express (10 Min.)", "category": "Rücken", "level": "Zwischendurch / Schreibtisch-Reset", "work": 35, "rest": 20, "roundRest": 45, "rounds": 2, "exerciseIds": ["tuerrahmen-rudern", "wand-engel", "schulterblatt-squeeze", "good-mornings"]}, {"id": "gelenk-mobilisation", "title": "Gelenk- & Hüft-Reset", "category": "Rumpf & Haltung", "level": "Regenerationstag / Sanft", "work": 40, "rest": 15, "roundRest": 45, "rounds": 2, "exerciseIds": ["hueft-kreisen", "waden-dehnung-wand", "brustoeffner-tuer", "stehendes-knieheben"]}, {"id": "ausdauer-plus", "title": "Ausdauer-Plus (Steigerung)", "category": "Ausdauer", "level": "Ab Woche 3 / Februar", "work": 50, "rest": 15, "roundRest": 60, "rounds": 4, "exerciseIds": ["marschieren-arme", "step-touches-rotation", "schattenboxen", "seitliches-anfersen", "halbe-kniebeuge-reach"]}], "exercises": [{"id": "tuerrahmen-rudern", "name": "Türrahmen-Rudern", "category": "Rücken", "tip": "193 cm: Etwas höher als Brustmitte greifen, Füße nicht zu weit nach vorn stellen. Zuerst Schulterblätter zusammenziehen, Schultern tief lassen."}, {"id": "good-mornings", "name": "Good Mornings im Stehen", "category": "Rücken", "tip": "193 cm: Knie leicht gebeugt, Po nach hinten schieben. Kleiner Hüftwinkel reicht – sofort stoppen, bevor der untere Rücken rund wird."}, {"id": "box-squats", "name": "Box-Squats (hohe Sitzfläche)", "category": "Beine & Po", "tip": "Hohes Sofa oder Stuhl direkt an die Wand stellen (rutscht nicht auf Fliesen). Sitzfläche kurz antippen und über die Fersen hochdrücken."}, {"id": "wand-engel", "name": "Wand-Engel (Wall Angels)", "category": "Rücken", "tip": "Füße etwas weiter von der Wand weg, bis unterer Rücken und Hinterkopf anliegen. Arme langsam wie ein W nach oben ins Y schieben."}, {"id": "wand-liegestuetze", "name": "Wand-Liegestütze", "category": "Rumpf & Haltung", "tip": "Hände etwas breiter als schulterbreit auf Schulterhöhe an die Wand setzen. Körper wie ein Brett anspannen, Hüfte nicht durchhängen lassen."}, {"id": "marschieren-arme", "name": "Zügiges Marschieren mit Armeinsatz", "category": "Ausdauer", "tip": "Aufrecht bleiben, Knie moderat heben und die angewinkelten Arme kräftig mitschwingen. Gedämpfte Turnschuhe auf Fliesen nutzen."}, {"id": "step-touches-rotation", "name": "Step-Touches mit Oberkörper-Drehung", "category": "Ausdauer", "tip": "Große Schritte seitwärts auf den Fliesen, Drehung bewusst aus der Brustwirbelsäule statt aus dem unteren Rücken."}, {"id": "schattenboxen", "name": "Schattenboxen im Stand", "category": "Ausdauer", "tip": "193 cm: Etwas breiterer, stabiler Stand mit leicht gebeugten Knien. Bauch fest anspannen und zügig abwechselnd nach vorne boxen."}, {"id": "halbe-kniebeuge-reach", "name": "Halbe Kniebeuge + Arme hoch", "category": "Ausdauer", "tip": "Nur flach in die Knie gehen, beim Aufrichten beide Arme kontrolliert Richtung Decke strecken, ohne ins Hohlkreuz zu fallen."}, {"id": "schulterblatt-squeeze", "name": "Schulterblatt-Zug im Stand (W-Zug)", "category": "Rücken", "tip": "Aufrecht stehen, Ellbogen seitlich neben den Körper ziehen und die Schulterblätter für 2 Sekunden kraftvoll zusammenpressen."}, {"id": "kuechenzeilen-liegestuetze", "name": "Erhöhte Liegestütze (Tisch / Küchenzeile)", "category": "Rumpf & Haltung", "tip": "Steigerung zu Wand-Liegestützen: Hände an einer stabilen, rutschfesten Tischkante abstützen und kontrolliert absenken."}, {"id": "wadenheben-wand", "name": "Wadenheben an der Wand", "category": "Beine & Po", "tip": "Hände leicht an die Wand legen, langsam auf die Fußballen hochdrücken, oben 1 Sekunde halten und kontrolliert absenken."}, {"id": "stehendes-knieheben", "name": "Stehendes Knieheben (Standing Core)", "category": "Rumpf & Haltung", "tip": "Mit einer Hand leicht an der Wand abstützen. Abwechselnd ein Knie langsam heben und dabei bewusst den Bauch fest anspannen."}, {"id": "seitliches-anfersen", "name": "Seitliches Anfersen im Stand", "category": "Ausdauer", "tip": "Breiter Stand, Gewicht von links nach rechts verlagern und dabei jeweils die Ferse locker Richtung Po ziehen – komplett ohne Sprung."}, {"id": "hueft-kreisen", "name": "Langsames Hüft- & Beckenkreisen", "category": "Rumpf & Haltung", "tip": "Hüftbreiter Stand, Knie weich lassen und große, ruhige Kreise mit dem Becken ziehen. Löst Spannungen im unteren Rücken."}, {"id": "waden-dehnung-wand", "name": "Wadendehnung an der Wand", "category": "Beine & Po", "tip": "Hände an die Wand, großen Schritt nach hinten und die hintere Ferse fest auf den Fliesenboden drücken. Nach 20 Sekunden Seite wechseln."}, {"id": "brustoeffner-tuer", "name": "Brustöffner im Türrahmen", "category": "Rücken", "tip": "Unterarme links und rechts an den Türrahmen legen und einen kleinen Schritt nach vorne machen, bis eine angenehme Dehnung in der Brust spürbar ist."}, {"id": "ausfallschritt-flach", "name": "Flacher Schritt nach hinten (mit Wandhalt)", "category": "Beine & Po", "tip": "Mit einer Hand an der Wand oder Stuhllehne festhalten, einen kontrollierten Schritt nach hinten setzen und nur so tief gehen, wie es für die Knie angenehm ist."}]};
+const FALLBACK_DB = {"version": "2027.2-lokal", "updatedAt": "2026-12-29", "info": "Gelenkschonende Trainings-Datenbank (personalisiert nach Größe, Gewicht & Geschlecht)", "workouts": [{"id": "baustein-a-w1", "title": "Baustein A: Rücken & Kraft (W1)", "category": "Rücken", "level": "Einstieg (Woche 1)", "work": 30, "rest": 30, "roundRest": 60, "rounds": 2, "exerciseIds": ["tuerrahmen-rudern", "good-mornings", "box-squats", "wand-engel", "wand-liegestuetze"]}, {"id": "baustein-a-w2", "title": "Baustein A: Rücken & Kraft (W2)", "category": "Rücken", "level": "Aufbau (Woche 2)", "work": 40, "rest": 30, "roundRest": 60, "rounds": 3, "exerciseIds": ["tuerrahmen-rudern", "good-mornings", "box-squats", "wand-engel", "wand-liegestuetze"]}, {"id": "baustein-b-w1", "title": "Baustein B: Fliesen-Ausdauer (W1)", "category": "Ausdauer", "level": "Einstieg (Woche 1)", "work": 45, "rest": 15, "roundRest": 60, "rounds": 3, "exerciseIds": ["marschieren-arme", "step-touches-rotation", "schattenboxen", "halbe-kniebeuge-reach"]}, {"id": "baustein-b-w2", "title": "Baustein B: Fliesen-Ausdauer (W2)", "category": "Ausdauer", "level": "Aufbau (Woche 2)", "work": 45, "rest": 15, "roundRest": 60, "rounds": 4, "exerciseIds": ["marschieren-arme", "step-touches-rotation", "schattenboxen", "halbe-kniebeuge-reach"]}, {"id": "ruecken-express", "title": "Rücken-Express (10 Min.)", "category": "Rücken", "level": "Zwischendurch / Schreibtisch-Reset", "work": 35, "rest": 20, "roundRest": 45, "rounds": 2, "exerciseIds": ["tuerrahmen-rudern", "wand-engel", "schulterblatt-squeeze", "good-mornings"]}, {"id": "gelenk-mobilisation", "title": "Gelenk- & Hüft-Reset", "category": "Rumpf & Haltung", "level": "Regenerationstag / Sanft", "work": 40, "rest": 15, "roundRest": 45, "rounds": 2, "exerciseIds": ["hueft-kreisen", "waden-dehnung-wand", "brustoeffner-tuer", "stehendes-knieheben"]}, {"id": "ausdauer-plus", "title": "Ausdauer-Plus (Steigerung)", "category": "Ausdauer", "level": "Ab Woche 3 / Februar", "work": 50, "rest": 15, "roundRest": 60, "rounds": 4, "exerciseIds": ["marschieren-arme", "step-touches-rotation", "schattenboxen", "seitliches-anfersen", "halbe-kniebeuge-reach"]}], "exercises": [{"id": "tuerrahmen-rudern", "name": "Türrahmen-Rudern", "category": "Rücken", "tip": "Mit beiden Händen auf Brusthöhe am Türrahmen greifen, zuerst Schulterblätter zusammenziehen und Schultern tief lassen."}, {"id": "good-mornings", "name": "Good Mornings im Stehen", "category": "Rücken", "tip": "Knie leicht gebeugt, Po nach hinten schieben und den Oberkörper mit geradem Rücken vorbeugen – stoppen, bevor der untere Rücken rund wird."}, {"id": "box-squats", "name": "Box-Squats (hohe Sitzfläche)", "category": "Beine & Po", "tip": "Sofa oder stabilen Stuhl direkt an die Wand stellen. Sitzfläche kurz kontrolliert antippen und über die Fersen wieder hochdrücken."}, {"id": "wand-engel", "name": "Wand-Engel (Wall Angels)", "category": "Rücken", "tip": "Füße ein kleines Stück von der Wand weg, bis unterer Rücken und Hinterkopf anliegen. Arme langsam wie ein W nach oben ins Y schieben."}, {"id": "wand-liegestuetze", "name": "Wand-Liegestütze", "category": "Rumpf & Haltung", "tip": "Hände etwas breiter als schulterbreit auf Schulterhöhe an die Wand setzen. Körper wie ein Brett anspannen, Hüfte nicht durchhängen lassen."}, {"id": "marschieren-arme", "name": "Zügiges Marschieren mit Armeinsatz", "category": "Ausdauer", "tip": "Aufrecht bleiben, Knie moderat heben und die angewinkelten Arme kräftig mitschwingen."}, {"id": "step-touches-rotation", "name": "Step-Touches mit Oberkörper-Drehung", "category": "Ausdauer", "tip": "Große Schritte seitwärts, Drehung bewusst aus der Brustwirbelsäule statt aus dem unteren Rücken."}, {"id": "schattenboxen", "name": "Schattenboxen im Stand", "category": "Ausdauer", "tip": "Stabiler Stand mit leicht gebeugten Knien, Bauch fest anspannen und zügig abwechselnd nach vorne boxen."}, {"id": "halbe-kniebeuge-reach", "name": "Halbe Kniebeuge + Arme hoch", "category": "Ausdauer", "tip": "Nur flach in die Knie gehen, beim Aufrichten beide Arme kontrolliert Richtung Decke strecken, ohne ins Hohlkreuz zu fallen."}, {"id": "schulterblatt-squeeze", "name": "Schulterblatt-Zug im Stand (W-Zug)", "category": "Rücken", "tip": "Aufrecht stehen, Ellbogen seitlich neben den Körper ziehen und die Schulterblätter für 2 Sekunden kraftvoll zusammenpressen."}, {"id": "kuechenzeilen-liegestuetze", "name": "Erhöhte Liegestütze (Tisch / Küchenzeile)", "category": "Rumpf & Haltung", "tip": "Steigerung zu Wand-Liegestützen: Hände an einer stabilen, rutschfesten Tischkante abstützen und kontrolliert absenken."}, {"id": "wadenheben-wand", "name": "Wadenheben an der Wand", "category": "Beine & Po", "tip": "Hände leicht an die Wand legen, langsam auf die Fußballen hochdrücken, oben 1 Sekunde halten und kontrolliert absenken."}, {"id": "stehendes-knieheben", "name": "Stehendes Knieheben (Standing Core)", "category": "Rumpf & Haltung", "tip": "Mit einer Hand leicht an der Wand abstützen. Abwechselnd ein Knie langsam heben und dabei bewusst den Bauch fest anspannen."}, {"id": "seitliches-anfersen", "name": "Seitliches Anfersen im Stand", "category": "Ausdauer", "tip": "Breiter Stand, Gewicht von links nach rechts verlagern und dabei jeweils die Ferse locker Richtung Po ziehen – komplett ohne Sprung."}, {"id": "hueft-kreisen", "name": "Langsames Hüft- & Beckenkreisen", "category": "Rumpf & Haltung", "tip": "Hüftbreiter Stand, Knie weich lassen und große, ruhige Kreise mit dem Becken ziehen. Löst Spannungen im unteren Rücken."}, {"id": "waden-dehnung-wand", "name": "Wadendehnung an der Wand", "category": "Beine & Po", "tip": "Hände an die Wand, großen Schritt nach hinten und die hintere Ferse fest nach unten drücken. Nach 20 Sekunden Seite wechseln."}, {"id": "brustoeffner-tuer", "name": "Brustöffner im Türrahmen", "category": "Rücken", "tip": "Unterarme links und rechts an den Türrahmen legen und einen kleinen Schritt nach vorne machen, bis eine angenehme Dehnung in der Brust spürbar ist."}, {"id": "ausfallschritt-flach", "name": "Flacher Schritt nach hinten (mit Wandhalt)", "category": "Beine & Po", "tip": "Mit einer Hand an der Wand oder Stuhllehne festhalten, einen kontrollierten Schritt nach hinten setzen und nur so tief gehen, wie es für die Knie angenehm ist."}]};
 
 const PLAN = [
   { id: "2027-01-01", week: "start", date: "Fr, 1. Jan (Neujahr)", title: "Baustein A: Rücken & Kraft", type: "a", rounds: "2 Durchgänge · 30s/30s", workoutId: "baustein-a-w1" },
@@ -483,6 +628,19 @@ let db = loadCachedDb();
 let activeWeekFilter = "all";
 let activeWorkoutFilter = "all";
 let activeGuideCat = "all";
+let tempSetupGender = "male";
+let tempSetupFloor = "tiles";
+
+function defaultProfile() {
+  return {
+    setupDone: false,
+    name: "",
+    gender: "male",
+    heightCm: 180,
+    startWeight: 90.0,
+    floor: "tiles"
+  };
+}
 
 function loadState() {
   try {
@@ -490,10 +648,11 @@ function loadState() {
     if (raw) {
       const parsed = JSON.parse(raw);
       return Object.assign({
+        profile: defaultProfile(),
         checks: {},
         notes: {},
         doneDays: {},
-        weights: [{ date: "Start", val: 134.0 }],
+        weights: [],
         completedLog: [],
         customWorkouts: [],
         dbUrl: DEFAULT_DB_URL,
@@ -505,10 +664,11 @@ function loadState() {
     }
   } catch (e) {}
   return {
+    profile: defaultProfile(),
     checks: {},
     notes: {},
     doneDays: {},
-    weights: [{ date: "Start", val: 134.0 }],
+    weights: [],
     completedLog: [],
     customWorkouts: [],
     dbUrl: DEFAULT_DB_URL,
@@ -537,12 +697,229 @@ function loadCachedDb() {
   return FALLBACK_DB;
 }
 
-function getExerciseById(id) {
-  return (db.exercises || []).find(e => e.id === id) ||
-         (FALLBACK_DB.exercises || []).find(e => e.id === id) ||
-         { id, name: id, category: "Allgemein", tip: "Kontrolliert und gelenkschonend ausführen." };
+// ============================================================
+// PERSONALIZED COACHING ENGINE
+// ============================================================
+function getProfileData() {
+  const p = Object.assign(defaultProfile(), state.profile || {});
+  const weights = state.weights && state.weights.length ? state.weights : [{ date: "Start", val: p.startWeight || 90.0 }];
+  const currentWeight = Number(weights[weights.length - 1].val) || Number(p.startWeight) || 90.0;
+  const heightCm = Number(p.heightCm) || 180;
+  const hM = heightCm / 100;
+  const bmi = currentWeight / (hM * hM);
+  return {
+    setupDone: !!p.setupDone,
+    name: (p.name || "").trim(),
+    gender: p.gender || "male",
+    heightCm,
+    startWeight: Number(p.startWeight) || currentWeight,
+    currentWeight,
+    floor: p.floor || "tiles",
+    bmi
+  };
 }
 
+function computePersonalizedTips(pObj) {
+  const tips = [];
+  const { gender, heightCm, currentWeight, floor, bmi } = pObj;
+
+  // 1. Floor tip
+  if (floor === "tiles") {
+    tips.push("Fliesen-Schutz: Gedämpfte Turnschuhe für Grip & Gelenke tragen, keine Socken-Rutschübungen und Stühle immer an die Wand stellen.");
+  } else {
+    tips.push("Untergrund: Auf rutschfesten Stand achten und lieber kontrollierte Bewegungen ohne Sprünge ausführen.");
+  }
+
+  // 2. Height & lever tip
+  if (heightCm >= 185) {
+    tips.push(`Lange Hebel (${heightCm} cm): Beim Türrahmen-Rudern etwas höher greifen, bei Good Mornings nur leicht vorbeugen (kein Rundrücken) und hohe Sitzflächen nutzen.`);
+  } else if (heightCm <= 168) {
+    tips.push(`Kompakte Hebel (${heightCm} cm): Greife beim Türrahmen-Rudern genau auf Brusthöhe und wähle bei Wand-Liegestützen den Abstand so, dass die Fersen stabil bleiben.`);
+  } else {
+    tips.push(`Körpergröße (${heightCm} cm): Halte den Rumpf bei allen Stand- und Stützübungen aktiv unter Spannung, damit die Hüfte nicht nach vorne kippt.`);
+  }
+
+  // 3. Weight / BMI tip
+  if (bmi >= 30) {
+    tips.push(`Gelenkschonender Fokus (${currentWeight.toFixed(1)} kg · BMI ${bmi.toFixed(1)}): Dein eigenes Körpergewicht liefert bereits starken Trainingsreiz – erhöhte Stützflächen schonen Knie und Handgelenke.`);
+  } else if (bmi >= 25) {
+    tips.push(`Balance (${currentWeight.toFixed(1)} kg · BMI ${bmi.toFixed(1)}): Langsame, kontrollierte Wiederholungen steigern die Muskelspannung und kurbeln den Kalorienverbrauch nachhaltig an.`);
+  } else {
+    tips.push(`Aufbau & Haltung (${currentWeight.toFixed(1)} kg · BMI ${bmi.toFixed(1)}): Du kannst die Belastungszeit schrittweise verlängern oder bei Wand-Liegestützen auf eine tiefere Tischkante wechseln.`);
+  }
+
+  // 4. Gender-specific tip
+  if (gender === "male") {
+    tips.push("Fokus Mann: Männer bringen oft höhere Oberkörperkraft, aber verkürzte Brustmuskeln mit – ziehe bei Rückenübungen bewusst zuerst die Schulterblätter tief nach hinten.");
+  } else if (gender === "female") {
+    tips.push("Fokus Frau: Atme bei jeder Kraftanstrengung (Hochdrücken/Knieheben) aktiv aus, um Beckenboden und tiefe Bauchmuskeln zu stabilisieren; kurze Waagen-Schwankungen sind völlig normal.");
+  } else {
+    tips.push("Rumpf-Fokus: Verbinde jede Wiederholung mit ruhiger Ausatmung bei Belastung – das schützt die Lendenwirbelsäule.");
+  }
+
+  return tips;
+}
+
+function getExercisePersonalNote(ex, p) {
+  if (ex.id === "tuerrahmen-rudern" && p.heightCm >= 185) {
+    return `Tipp für ${p.heightCm} cm: Etwas höher als Brustmitte greifen und Füße nicht zu weit nach vorn stellen.`;
+  }
+  if (ex.id === "good-mornings" && p.heightCm >= 185) {
+    return `Tipp für ${p.heightCm} cm: Bei langen Beinen reicht ein kleiner Hüftwinkel für spürbaren Zug.`;
+  }
+  if (ex.id === "box-squats" && (p.heightCm >= 185 || p.bmi >= 30)) {
+    return "Gelenk-Tipp: Lieber eine höhere Sitzfläche (Sofa/Stuhl an der Wand) wählen, statt zu tief abzusinken.";
+  }
+  if (ex.id === "wand-liegestuetze" && p.bmi >= 30) {
+    return `Gelenk-Tipp (${p.currentWeight.toFixed(0)} kg): Hände an der Wand auf Schulterhöhe lassen – schont Handgelenke optimal.`;
+  }
+  if (ex.id === "schattenboxen" && p.heightCm >= 185) {
+    return `Tipp für ${p.heightCm} cm: Etwas breiterer Stand gibt deutlich mehr Stabilität im Rumpf.`;
+  }
+  if (ex.id === "stehendes-knieheben" && p.gender === "female") {
+    return "Fokus: Beim Anheben des Knies aktiv ausatmen und den unteren Bauch sanft nach innen ziehen.";
+  }
+  if (ex.id === "wand-engel" && p.gender === "male") {
+    return "Fokus: Arme nur so weit hoch schieben, wie Handrücken und unterer Rücken Kontakt halten.";
+  }
+  if (p.floor === "tiles" && (ex.id === "marschieren-arme" || ex.id === "step-touches-rotation")) {
+    return "Fliesen-Tipp: Gedämpfte Turnschuhe anziehen und weich über den Vorfuß abrollen.";
+  }
+  return "";
+}
+
+function getExerciseById(id) {
+  const base = (db.exercises || []).find(e => e.id === id) ||
+               (FALLBACK_DB.exercises || []).find(e => e.id === id) ||
+               { id, name: id, category: "Allgemein", tip: "Kontrolliert und gelenkschonend ausführen." };
+  const p = getProfileData();
+  return Object.assign({}, base, { personalNote: getExercisePersonalNote(base, p) });
+}
+
+// ============================================================
+// SETUP SCREEN (EINRICHTUNGSBILDSCHIRM)
+// ============================================================
+function openSetupOverlay(allowCancel) {
+  const p = getProfileData();
+  tempSetupGender = p.gender || "male";
+  tempSetupFloor = p.floor || "tiles";
+
+  document.getElementById("setupName").value = p.name || "";
+  document.getElementById("setupHeight").value = p.setupDone ? p.heightCm : "";
+  document.getElementById("setupWeight").value = p.setupDone ? p.currentWeight : "";
+
+  document.querySelectorAll("#setupGenderGrid .gender-card").forEach(el => {
+    el.classList.toggle("active", el.getAttribute("data-g") === tempSetupGender);
+  });
+  document.querySelectorAll("#setupFloorGrid .floor-card").forEach(el => {
+    el.classList.toggle("active", el.getAttribute("data-f") === tempSetupFloor);
+  });
+
+  document.getElementById("setupCancelBtn").style.display = allowCancel ? "inline-block" : "none";
+  updateSetupPreview();
+  document.getElementById("setupOverlay").classList.add("open");
+}
+
+function closeSetupOverlay() {
+  document.getElementById("setupOverlay").classList.remove("open");
+}
+
+function selectSetupGender(g) {
+  tempSetupGender = g;
+  document.querySelectorAll("#setupGenderGrid .gender-card").forEach(el => {
+    el.classList.toggle("active", el.getAttribute("data-g") === g);
+  });
+  updateSetupPreview();
+}
+
+function selectSetupFloor(f) {
+  tempSetupFloor = f;
+  document.querySelectorAll("#setupFloorGrid .floor-card").forEach(el => {
+    el.classList.toggle("active", el.getAttribute("data-f") === f);
+  });
+  updateSetupPreview();
+}
+
+function updateSetupPreview() {
+  const h = parseFloat(document.getElementById("setupHeight").value) || 180;
+  const w = parseFloat(document.getElementById("setupWeight").value) || 90;
+  const bmi = w / Math.pow(h / 100, 2);
+  document.getElementById("setupBmiPill").textContent = "BMI " + bmi.toFixed(1);
+
+  const previewTips = computePersonalizedTips({
+    gender: tempSetupGender,
+    heightCm: h,
+    currentWeight: w,
+    floor: tempSetupFloor,
+    bmi
+  }).slice(0, 3);
+
+  document.getElementById("setupPreviewTips").innerHTML = previewTips.map(t => `<li>${t}</li>`).join("");
+}
+
+function saveSetupProfile() {
+  const name = (document.getElementById("setupName").value || "").trim();
+  const hRaw = parseFloat(document.getElementById("setupHeight").value);
+  const wRaw = parseFloat(document.getElementById("setupWeight").value);
+
+  if (isNaN(hRaw) || hRaw < 130 || hRaw > 230) {
+    alert("Bitte gib deine Körpergröße in cm ein (z. B. 180).");
+    return;
+  }
+  if (isNaN(wRaw) || wRaw < 35 || wRaw > 300) {
+    alert("Bitte gib dein aktuelles Gewicht in kg ein (z. B. 95.0).");
+    return;
+  }
+
+  const weightRounded = Number(wRaw.toFixed(1));
+  const heightRounded = Math.round(hRaw);
+
+  state.profile = {
+    setupDone: true,
+    name,
+    gender: tempSetupGender,
+    heightCm: heightRounded,
+    startWeight: weightRounded,
+    floor: tempSetupFloor
+  };
+
+  if (!state.weights || state.weights.length === 0) {
+    state.weights = [{ date: "Start", val: weightRounded }];
+  } else if (state.weights.length === 1 && state.weights[0].date === "Start") {
+    state.weights[0].val = weightRounded;
+  }
+
+  saveState();
+  closeSetupOverlay();
+  renderAll();
+}
+
+function renderPersonalCoach() {
+  const p = getProfileData();
+  const gLabel = p.gender === "male" ? "Mann" : (p.gender === "female" ? "Frau" : "Neutral");
+  const floorLabel = p.floor === "tiles" ? "Fliesenboden" : "Matte/Teppich";
+
+  document.getElementById("headerTitle").textContent = p.name ? `Hallo, ${p.name}!` : "Neujahrs-Fit";
+  document.getElementById("headerSubtitle").textContent = `${p.heightCm} cm · ${p.currentWeight.toFixed(1)} kg · ${floorLabel}`;
+
+  document.getElementById("coachGreeting").textContent = p.name
+    ? `Persönliche Tipps für ${p.name}`
+    : "Deine persönlichen Tipps";
+  document.getElementById("coachSummary").textContent =
+    `${gLabel} · ${p.heightCm} cm · ${p.currentWeight.toFixed(1)} kg (BMI ${p.bmi.toFixed(1)})`;
+
+  const tips = computePersonalizedTips(p);
+  document.getElementById("coachTipsList").innerHTML = tips.map(t => `<li>${t}</li>`).join("");
+
+  const pLine = document.getElementById("profileSummaryLine");
+  if (pLine) {
+    pLine.textContent = `${p.name ? p.name + " · " : ""}${gLabel} · ${p.heightCm} cm · Start ${p.startWeight.toFixed(1)} kg · ${floorLabel}`;
+  }
+}
+
+// ============================================================
+// DATABASE & WORKOUTS
+// ============================================================
 function getAllWorkouts() {
   const onlineList = (db.workouts || []).map(w => Object.assign({}, w, { isCustom: false }));
   const customList = (state.customWorkouts || []).map(w => Object.assign({}, w, { isCustom: true }));
@@ -555,6 +932,9 @@ function getWorkoutById(id) {
 
 async function initDatabase() {
   renderAll();
+  if (!state.profile || !state.profile.setupDone) {
+    openSetupOverlay(false);
+  }
   syncOnlineDb(false);
 }
 
@@ -631,12 +1011,14 @@ function renderPlan() {
     const itemsHtml = items.map((ex, i) => {
       const key = day.id + "_" + i;
       const checked = !!state.checks[key];
+      const pNoteHtml = ex.personalNote ? `<div class="ex-personal-note">${ex.personalNote}</div>` : "";
       return `
         <label class="ex-item ${checked ? 'checked' : ''}">
           <input type="checkbox" ${checked ? 'checked' : ''} onchange="toggleCheck('${key}', this)">
           <div>
             <div class="ex-name">${ex.name}</div>
             <div class="ex-tip">${ex.tip}</div>
+            ${pNoteHtml}
           </div>
         </label>
       `;
@@ -820,7 +1202,7 @@ function deleteCustomWorkout(id) {
   renderWorkouts();
 }
 
-// TIMER + NATIVE ANDROID TTS
+// TIMER + PERSONALIZED NATIVE TTS
 let activeWorkout = null;
 let tRunning = false;
 let tInterval = null;
@@ -887,9 +1269,12 @@ function toggleSound() {
 }
 
 function testVoice() {
+  const p = getProfileData();
   const prev = state.voiceOn;
   state.voiceOn = true;
-  speakText("Sprachansage aktiv. Auf geht's mit deinem Training!");
+  speakText(p.name
+    ? `Hallo ${p.name}, die Sprachansage ist aktiv. Auf geht's!`
+    : "Sprachansage aktiv. Auf geht's mit deinem Training!");
   state.voiceOn = prev;
 }
 
@@ -921,7 +1306,7 @@ function formatTime(s) {
 function updateTimerUI() {
   if (!activeWorkout) activeWorkout = getWorkoutById("baustein-a-w1");
   const exList = (activeWorkout.exerciseIds || []).map(id => getExerciseById(id));
-  const curEx = exList[tStep] || { name: "Übung", tip: "" };
+  const curEx = exList[tStep] || { name: "Übung", tip: "", personalNote: "" };
   const phEl = document.getElementById("timerPhase");
 
   document.getElementById("timerDigits").textContent = formatTime(tSec);
@@ -932,7 +1317,7 @@ function updateTimerUI() {
     phEl.textContent = tRunning ? "BELASTUNG" : "BEREIT";
     phEl.className = "timer-phase";
     document.getElementById("timerEx").textContent = curEx.name;
-    document.getElementById("timerCue").textContent = curEx.tip;
+    document.getElementById("timerCue").textContent = curEx.personalNote || curEx.tip;
     const nextName = tStep + 1 < exList.length
       ? exList[tStep + 1].name
       : (tRound < activeWorkout.rounds ? "Rundenpause" : "Fertig!");
@@ -942,7 +1327,7 @@ function updateTimerUI() {
     phEl.textContent = "PAUSE";
     phEl.className = "timer-phase rest";
     document.getElementById("timerEx").textContent = "Kurz durchatmen";
-    document.getElementById("timerCue").textContent = "Nächster Fokus: " + nextEx.tip;
+    document.getElementById("timerCue").textContent = "Nächster Fokus: " + (nextEx.personalNote || nextEx.tip);
     document.getElementById("timerNext").textContent = "Gleich: " + nextEx.name;
   } else if (tPhase === "roundRest") {
     const firstEx = exList[0] || curEx;
@@ -952,9 +1337,10 @@ function updateTimerUI() {
     document.getElementById("timerCue").textContent = "Tief durchatmen, etwas trinken.";
     document.getElementById("timerNext").textContent = "Nächste Runde: " + firstEx.name;
   } else {
+    const p = getProfileData();
     phEl.textContent = "FERTIG!";
     phEl.className = "timer-phase done";
-    document.getElementById("timerEx").textContent = "Stark durchgezogen!";
+    document.getElementById("timerEx").textContent = p.name ? `Stark durchgezogen, ${p.name}!` : "Stark durchgezogen!";
     document.getElementById("timerCue").textContent = "Einheit wurde automatisch im Verlauf gezählt.";
     document.getElementById("timerNext").textContent = "";
   }
@@ -963,6 +1349,7 @@ function updateTimerUI() {
 
 function advancePhase() {
   const exList = (activeWorkout.exerciseIds || []).map(id => getExerciseById(id));
+  const p = getProfileData();
   if (tPhase === "work") {
     if (tStep + 1 < exList.length) {
       tPhase = "rest";
@@ -980,7 +1367,7 @@ function advancePhase() {
       tRunning = false;
       clearInterval(tInterval);
       beep(880, 0.45);
-      speakText("Training geschafft! Stark gemacht.");
+      speakText(p.name ? `Training geschafft, ${p.name}! Stark gemacht.` : "Training geschafft! Stark gemacht.");
       logCompletedWorkout(true);
     }
   } else if (tPhase === "rest") {
@@ -1009,8 +1396,10 @@ function toggleTimer() {
   } else {
     tRunning = true;
     const exList = (activeWorkout.exerciseIds || []).map(id => getExerciseById(id));
+    const p = getProfileData();
     if (tPhase === "work" && tSec === activeWorkout.work && tStep === 0 && tRound === 1) {
-      speakText("Start mit " + (exList[0] ? exList[0].name : "Übung 1"));
+      const first = exList[0] ? exList[0].name : "Übung 1";
+      speakText(p.name ? `Auf geht's ${p.name}, start mit ${first}` : `Start mit ${first}`);
     }
     beep(720, 0.12);
     tInterval = setInterval(() => {
@@ -1067,6 +1456,7 @@ function filterGuideCat(cat, btn) {
 function renderGuide() {
   const q = (document.getElementById("guideSearch").value || "").toLowerCase().trim();
   const cont = document.getElementById("guideContainer");
+  const p = getProfileData();
   const list = (db.exercises || []).filter(ex => {
     const catOk = activeGuideCat === "all" || ex.category === activeGuideCat;
     const textOk = !q || ex.name.toLowerCase().includes(q) || ex.tip.toLowerCase().includes(q);
@@ -1078,19 +1468,25 @@ function renderGuide() {
     return;
   }
 
-  cont.innerHTML = list.map(ex => `
-    <div class="card">
-      <div class="card-title">
-        <span>${ex.name}</span>
-        <span class="badge badge-a">${ex.category}</span>
+  cont.innerHTML = list.map(ex => {
+    const note = getExercisePersonalNote(ex, p);
+    const noteHtml = note ? `<div class="ex-personal-note">${note}</div>` : "";
+    return `
+      <div class="card">
+        <div class="card-title">
+          <span>${ex.name}</span>
+          <span class="badge badge-a">${ex.category}</span>
+        </div>
+        <div class="ex-tip">${ex.tip}</div>
+        ${noteHtml}
       </div>
-      <div class="ex-tip">${ex.tip}</div>
-    </div>
-  `).join("");
+    `;
+  }).join("");
 }
 
 // STATS, SVG WEIGHT CHART, REMINDERS & BACKUP
 function updateStatsUI() {
+  const p = getProfileData();
   const doneCount = Object.values(state.doneDays).filter(Boolean).length;
   const pct = Math.round((doneCount / PLAN.length) * 100);
   document.getElementById("headerProgress").textContent = `${doneCount} / ${PLAN.length} Tage`;
@@ -1100,10 +1496,10 @@ function updateStatsUI() {
   document.getElementById("statDays").textContent = doneCount;
   document.getElementById("statTotalWorkouts").textContent = doneCount + (state.completedLog || []).length;
 
-  const weights = state.weights && state.weights.length ? state.weights : [{ date: "Start", val: 134.0 }];
+  const weights = state.weights && state.weights.length ? state.weights : [{ date: "Start", val: p.startWeight }];
   const lastW = Number(weights[weights.length - 1].val);
   const firstW = Number(weights[0].val);
-  const bmi = lastW / (1.93 * 1.93);
+  const bmi = lastW / Math.pow(p.heightCm / 100, 2);
   document.getElementById("statWeight").textContent = lastW.toFixed(1);
   document.getElementById("statBmi").textContent = "BMI " + bmi.toFixed(1);
 
@@ -1111,6 +1507,7 @@ function updateStatsUI() {
   const diffStr = diff === 0 ? "Start: " + firstW.toFixed(1) + " kg" : (diff > 0 ? "+" : "") + diff.toFixed(1) + " kg";
   document.getElementById("weightDeltaPill").textContent = diffStr;
 
+  renderPersonalCoach();
   renderWeightChart(weights);
   renderWeights(weights);
 }
@@ -1147,7 +1544,7 @@ function renderWeightChart(weights) {
 function addWeight() {
   const inp = document.getElementById("weightInput");
   const v = parseFloat(inp.value);
-  if (isNaN(v) || v < 40 || v > 300) return;
+  if (isNaN(v) || v < 35 || v > 300) return;
   const today = new Date().toLocaleDateString("de-DE");
   state.weights.push({ date: today, val: Number(v.toFixed(1)) });
   inp.value = "";
@@ -1262,6 +1659,7 @@ window.onNativeBackupImported = function(jsonStr) {
     state = Object.assign(loadState(), parsed);
     saveState();
     renderAll();
+    if (state.profile && state.profile.setupDone) closeSetupOverlay();
     alert("Backup erfolgreich wiederhergestellt!");
   } catch (e) {
     alert("Backup konnte nicht geladen werden: " + e.message);
@@ -1269,10 +1667,11 @@ window.onNativeBackupImported = function(jsonStr) {
 };
 
 function resetAll() {
-  if (!confirm("Wirklich alle abgehakten Tage, eigenen Workouts und Einträge löschen?")) return;
+  if (!confirm("Wirklich alle abgehakten Tage, Profil-Daten, eigenen Workouts und Einträge löschen?")) return;
   localStorage.removeItem(STORAGE_KEY);
   state = loadState();
   renderAll();
+  openSetupOverlay(false);
 }
 
 function switchTab(name, btn) {
@@ -1284,6 +1683,7 @@ function switchTab(name, btn) {
 }
 
 function renderAll() {
+  renderPersonalCoach();
   renderPlan();
   renderWorkouts();
   renderGuide();
@@ -1294,6 +1694,8 @@ function renderAll() {
   if (!activeWorkout) {
     activeWorkout = getWorkoutById("baustein-a-w1");
     resetTimer();
+  } else {
+    updateTimerUI();
   }
 }
 
