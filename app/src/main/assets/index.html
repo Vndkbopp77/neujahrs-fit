@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
 <meta name="theme-color" content="#0F1117">
-<title>Neujahrs-Fit</title>
+<title>Neujahrs-Fit v2.0</title>
 <style>
   :root {
     --bg: #0F1117;
@@ -19,6 +19,8 @@
     --blue-dim: rgba(56, 189, 248, 0.14);
     --amber: #F59E0B;
     --amber-dim: rgba(245, 158, 11, 0.14);
+    --purple: #A78BFA;
+    --purple-dim: rgba(167, 139, 250, 0.14);
     --danger: #EF4444;
     --radius: 14px;
   }
@@ -35,21 +37,21 @@
 
   header {
     position: sticky; top: 0; z-index: 20;
-    background: rgba(15, 17, 23, 0.94);
+    background: rgba(15, 17, 23, 0.95);
     backdrop-filter: blur(8px);
     border-bottom: 1px solid var(--border);
-    padding: 14px 16px 12px;
+    padding: 13px 16px 11px;
   }
-  .header-row { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
-  h1 { margin: 0; font-size: 1.2rem; font-weight: 700; letter-spacing: -0.01em; }
-  .subtitle { font-size: 0.78rem; color: var(--muted); margin-top: 2px; }
+  .header-row { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+  h1 { margin: 0; font-size: 1.18rem; font-weight: 700; letter-spacing: -0.01em; }
+  .subtitle { font-size: 0.76rem; color: var(--muted); margin-top: 2px; }
   .pill {
-    font-size: 0.72rem; font-weight: 600; padding: 4px 10px; border-radius: 999px;
+    font-size: 0.72rem; font-weight: 700; padding: 4px 10px; border-radius: 999px;
     background: var(--accent-dim); color: var(--accent); border: 1px solid rgba(16,185,129,0.3);
     white-space: nowrap;
   }
 
-  main { padding: 14px 14px 20px; max-width: 680px; margin: 0 auto; }
+  main { padding: 14px 14px 24px; max-width: 680px; margin: 0 auto; }
   .view { display: none; }
   .view.active { display: block; }
 
@@ -60,8 +62,8 @@
     padding: 14px;
     margin-bottom: 12px;
   }
-  .card-title { font-size: 1rem; font-weight: 700; margin: 0 0 6px; display: flex; align-items: center; justify-content: space-between; gap: 8px; }
-  .muted { color: var(--muted); font-size: 0.85rem; }
+  .card-title { font-size: 0.98rem; font-weight: 700; margin: 0 0 6px; display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+  .muted { color: var(--muted); font-size: 0.84rem; }
 
   .progress-wrap { margin-top: 10px; }
   .progress-bar { height: 8px; background: var(--card-2); border-radius: 999px; overflow: hidden; }
@@ -70,7 +72,7 @@
   .filter-row { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 6px; margin-bottom: 10px; }
   .chip {
     background: var(--card); color: var(--muted); border: 1px solid var(--border);
-    border-radius: 999px; padding: 7px 13px; font-size: 0.8rem; font-weight: 600; cursor: pointer;
+    border-radius: 999px; padding: 7px 12px; font-size: 0.78rem; font-weight: 600; cursor: pointer;
     white-space: nowrap;
   }
   .chip.active { background: var(--accent-dim); color: var(--accent); border-color: var(--accent); }
@@ -88,8 +90,8 @@
     display: flex; justify-content: space-between; align-items: center; gap: 10px;
     cursor: pointer; user-select: none;
   }
-  .day-date { font-size: 0.76rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.03em; }
-  .day-title { font-size: 0.96rem; font-weight: 700; margin-top: 2px; }
+  .day-date { font-size: 0.75rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.03em; }
+  .day-title { font-size: 0.95rem; font-weight: 700; margin-top: 2px; }
   .badge {
     font-size: 0.7rem; font-weight: 700; padding: 4px 8px; border-radius: 8px;
     white-space: nowrap;
@@ -97,6 +99,7 @@
   .badge-a { background: var(--accent-dim); color: var(--accent); }
   .badge-b { background: var(--blue-dim); color: var(--blue); }
   .badge-rest { background: var(--amber-dim); color: var(--amber); }
+  .badge-custom { background: var(--purple-dim); color: var(--purple); }
 
   .day-body { display: none; padding: 0 14px 14px; border-top: 1px solid var(--border); }
   .day-card.open .day-body { display: block; }
@@ -113,68 +116,82 @@
   .ex-tip { font-size: 0.8rem; color: var(--muted); margin-top: 3px; }
   .ex-item.checked .ex-name { text-decoration: line-through; color: var(--muted); }
 
-  .btn-row { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 12px; }
+  .btn-row { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 11px; }
   button.btn {
-    border: none; border-radius: 10px; padding: 11px 14px;
-    font-size: 0.88rem; font-weight: 700; cursor: pointer;
-    flex: 1; min-width: 120px;
+    border: none; border-radius: 10px; padding: 11px 13px;
+    font-size: 0.86rem; font-weight: 700; cursor: pointer;
+    flex: 1; min-width: 110px;
   }
   .btn-primary { background: var(--accent); color: #052E1E; }
   .btn-secondary { background: var(--card-2); color: var(--text); border: 1px solid var(--border); }
   .btn-danger { background: rgba(239, 68, 68, 0.16); color: #FCA5A5; border: 1px solid rgba(239, 68, 68, 0.35); }
+  .btn-sm { padding: 7px 10px; font-size: 0.78rem; min-width: auto; flex: 0 0 auto; }
 
-  textarea, input[type="number"], input[type="text"] {
+  textarea, input[type="number"], input[type="text"], input[type="password"], input[type="time"] {
     width: 100%; background: var(--card-2); color: var(--text);
     border: 1px solid var(--border); border-radius: 10px;
-    padding: 10px 12px; font-size: 0.9rem; font-family: inherit;
+    padding: 10px 12px; font-size: 0.88rem; font-family: inherit;
   }
-  textarea { resize: vertical; min-height: 62px; margin-top: 10px; }
+  textarea { resize: vertical; min-height: 60px; margin-top: 10px; }
+  label.field-lbl { display: block; font-size: 0.76rem; color: var(--muted); margin: 8px 0 4px; font-weight: 600; }
+
+  .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
 
   /* Timer */
-  .timer-box { text-align: center; padding: 18px 12px; }
+  .timer-box { text-align: center; padding: 14px 8px 10px; }
   .timer-phase {
-    display: inline-block; font-size: 0.82rem; font-weight: 800; letter-spacing: 0.08em;
+    display: inline-block; font-size: 0.8rem; font-weight: 800; letter-spacing: 0.08em;
     text-transform: uppercase; padding: 5px 14px; border-radius: 999px;
     background: var(--accent-dim); color: var(--accent);
   }
   .timer-phase.rest { background: var(--amber-dim); color: var(--amber); }
   .timer-phase.done { background: var(--blue-dim); color: var(--blue); }
-  .timer-digits { font-size: 4.2rem; font-weight: 800; font-variant-numeric: tabular-nums; margin: 10px 0 4px; letter-spacing: -0.03em; }
-  .timer-ex { font-size: 1.05rem; font-weight: 700; margin-bottom: 4px; }
-  .timer-next { font-size: 0.82rem; color: var(--muted); min-height: 20px; }
-  .timer-meta { display: flex; justify-content: center; gap: 16px; margin-top: 12px; font-size: 0.82rem; color: var(--muted); }
-
-  .preset-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 12px; }
-  .preset-btn {
-    background: var(--card-2); color: var(--text); border: 1px solid var(--border);
-    border-radius: 12px; padding: 11px 10px; text-align: left; cursor: pointer;
+  .timer-digits { font-size: 4.1rem; font-weight: 800; font-variant-numeric: tabular-nums; margin: 8px 0 4px; letter-spacing: -0.03em; }
+  .timer-ex { font-size: 1.06rem; font-weight: 700; margin-bottom: 4px; }
+  .timer-cue {
+    font-size: 0.8rem; color: var(--muted); background: var(--card-2);
+    border-radius: 10px; padding: 8px 10px; margin: 8px auto; max-width: 520px;
   }
-  .preset-btn.active { border-color: var(--accent); background: var(--accent-dim); }
-  .preset-btn strong { display: block; font-size: 0.88rem; }
-  .preset-btn span { font-size: 0.74rem; color: var(--muted); }
+  .timer-next { font-size: 0.82rem; color: var(--blue); min-height: 20px; font-weight: 600; }
+  .timer-meta { display: flex; justify-content: center; gap: 16px; margin-top: 10px; font-size: 0.82rem; color: var(--muted); }
 
+  /* Stats & Chart */
   .stat-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 12px; }
-  .stat-box { background: var(--card-2); border-radius: 12px; padding: 12px 8px; text-align: center; }
-  .stat-val { font-size: 1.35rem; font-weight: 800; color: var(--accent); }
-  .stat-lbl { font-size: 0.72rem; color: var(--muted); margin-top: 2px; }
+  .stat-box { background: var(--card-2); border-radius: 12px; padding: 11px 6px; text-align: center; }
+  .stat-val { font-size: 1.28rem; font-weight: 800; color: var(--accent); }
+  .stat-lbl { font-size: 0.7rem; color: var(--muted); margin-top: 2px; }
 
-  .weight-row { display: flex; justify-content: space-between; padding: 8px 0; border-bottom: 1px solid rgba(255,255,255,0.06); font-size: 0.88rem; }
+  .weight-row {
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 8px 0; border-bottom: 1px solid rgba(255,255,255,0.06); font-size: 0.86rem;
+  }
   .weight-row:last-child { border-bottom: none; }
+
+  .dow-row { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 6px; }
+  .dow-chip {
+    flex: 1; min-width: 38px; text-align: center; padding: 8px 4px; border-radius: 10px;
+    background: var(--card-2); border: 1px solid var(--border); color: var(--muted);
+    font-size: 0.8rem; font-weight: 700; cursor: pointer;
+  }
+  .dow-chip.active { background: var(--accent-dim); color: var(--accent); border-color: var(--accent); }
+
+  .builder-list { max-height: 240px; overflow-y: auto; border: 1px solid var(--border); border-radius: 10px; padding: 6px 10px; margin-top: 6px; background: var(--card-2); }
 
   /* Bottom Nav */
   nav {
     position: fixed; bottom: 0; left: 0; right: 0; z-index: 30;
     background: #131722;
     border-top: 1px solid var(--border);
-    display: grid; grid-template-columns: repeat(4, 1fr);
-    padding: 6px 4px 10px;
+    display: grid; grid-template-columns: repeat(5, 1fr);
+    padding: 6px 2px 10px;
   }
   nav button {
     background: none; border: none; color: var(--muted);
     display: flex; flex-direction: column; align-items: center; gap: 3px;
-    font-size: 0.72rem; font-weight: 600; padding: 6px 2px; cursor: pointer;
+    font-size: 0.68rem; font-weight: 600; padding: 5px 2px; cursor: pointer;
   }
-  nav button .ico { font-size: 1.25rem; line-height: 1; }
+  nav button .ico { font-size: 1.2rem; line-height: 1; }
   nav button.active { color: var(--accent); }
 </style>
 </head>
@@ -191,14 +208,14 @@
 </header>
 
 <main>
-  <!-- TAB 1: PLAN -->
+  <!-- TAB 1: START-PLAN -->
   <section id="view-plan" class="view active">
     <div class="card">
       <div class="card-title">
         <span>Start-Plan (1. &ndash; 17. Jan. 2027)</span>
         <span class="muted" id="pctLabel">0%</span>
       </div>
-      <div class="muted">Saubere Turnschuhe auf Fliesen tragen. Stuhl immer an die Wand stellen.</div>
+      <div class="muted">Saubere Turnschuhe tragen. Stuhl immer direkt an die Wand stellen.</div>
       <div class="progress-wrap">
         <div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
       </div>
@@ -206,44 +223,93 @@
 
     <div class="filter-row">
       <button class="chip active" onclick="filterWeeks('all', this)">Alle Tage</button>
-      <button class="chip" onclick="filterWeeks('start', this)">Neujahr (1.&ndash;3. Jan)</button>
-      <button class="chip" onclick="filterWeeks('w1', this)">Woche 1 (4.&ndash;10. Jan)</button>
-      <button class="chip" onclick="filterWeeks('w2', this)">Woche 2 (11.&ndash;17. Jan)</button>
+      <button class="chip" onclick="filterWeeks('start', this)">Neujahr (1.&ndash;3.)</button>
+      <button class="chip" onclick="filterWeeks('w1', this)">Woche 1 (4.&ndash;10.)</button>
+      <button class="chip" onclick="filterWeeks('w2', this)">Woche 2 (11.&ndash;17.)</button>
     </div>
 
     <div id="daysContainer"></div>
   </section>
 
-  <!-- TAB 2: TIMER -->
+  <!-- TAB 2: ONLINE-WORKOUTS & BAUKASTEN -->
+  <section id="view-workouts" class="view">
+    <div class="card">
+      <div class="card-title">
+        <span>Online-Trainingsdatenbank</span>
+        <span class="pill" id="dbStatusPill">Bereit</span>
+      </div>
+      <div class="muted" id="dbMetaText">Synchronisiert sich mit deinem GitHub-Repo und speichert offline.</div>
+      <div class="btn-row">
+        <button class="btn btn-secondary" onclick="syncOnlineDb(true)">Jetzt synchronisieren</button>
+        <button class="btn btn-primary" onclick="toggleBuilder()">+ Eigenes Workout</button>
+      </div>
+    </div>
+
+    <!-- WORKOUT BUILDER -->
+    <div class="card" id="builderCard" style="display:none; border-color: var(--accent);">
+      <div class="card-title">
+        <span>Eigenes Workout bauen</span>
+        <button class="chip" onclick="toggleBuilder()">Schlie&szlig;en</button>
+      </div>
+      <label class="field-lbl">Name des Workouts</label>
+      <input type="text" id="bTitle" placeholder="z. B. Abend-Rücken & Ausdauer">
+
+      <div class="grid-4">
+        <div>
+          <label class="field-lbl">Belastung (s)</label>
+          <input type="number" id="bWork" value="35" min="10" max="180">
+        </div>
+        <div>
+          <label class="field-lbl">Pause (s)</label>
+          <input type="number" id="bRest" value="20" min="5" max="120">
+        </div>
+        <div>
+          <label class="field-lbl">Rundenpause</label>
+          <input type="number" id="bRoundRest" value="60" min="15" max="180">
+        </div>
+        <div>
+          <label class="field-lbl">Runden</label>
+          <input type="number" id="bRounds" value="3" min="1" max="10">
+        </div>
+      </div>
+
+      <label class="field-lbl">&Uuml;bungen ausw&auml;hlen (mind. 1)</label>
+      <div class="builder-list" id="builderExercises"></div>
+
+      <div class="btn-row">
+        <button class="btn btn-primary" onclick="saveCustomWorkout()">Workout speichern</button>
+        <button class="btn btn-secondary" onclick="copyCustomWorkoutJson()">JSON f&uuml;r GitHub</button>
+      </div>
+    </div>
+
+    <div class="filter-row" id="workoutFilterRow">
+      <button class="chip active" onclick="filterWorkouts('all', this)">Alle</button>
+      <button class="chip" onclick="filterWorkouts('Rücken', this)">R&uuml;cken</button>
+      <button class="chip" onclick="filterWorkouts('Ausdauer', this)">Ausdauer</button>
+      <button class="chip" onclick="filterWorkouts('Rumpf & Haltung', this)">Mobilisation</button>
+      <button class="chip" onclick="filterWorkouts('custom', this)">Eigene</button>
+    </div>
+
+    <div id="workoutsList"></div>
+  </section>
+
+  <!-- TAB 3: TIMER + SPRACHAUSGABE -->
   <section id="view-timer" class="view">
     <div class="card">
       <div class="card-title">
-        <span>Intervall-Timer</span>
-        <button class="chip" id="soundToggle" onclick="toggleSound()">Ton: AN</button>
+        <span id="timerWorkoutName">Baustein A: R&uuml;cken &amp; Kraft (W1)</span>
       </div>
-      <div class="preset-grid">
-        <button class="preset-btn active" id="pre-a1" onclick="selectPreset('a1')">
-          <strong>Baustein A (W1)</strong>
-          <span>30s / 30s &middot; 2 Runden</span>
-        </button>
-        <button class="preset-btn" id="pre-a2" onclick="selectPreset('a2')">
-          <strong>Baustein A (W2)</strong>
-          <span>40s / 30s &middot; 3 Runden</span>
-        </button>
-        <button class="preset-btn" id="pre-b1" onclick="selectPreset('b1')">
-          <strong>Baustein B (W1)</strong>
-          <span>45s / 15s &middot; 3 Runden</span>
-        </button>
-        <button class="preset-btn" id="pre-b2" onclick="selectPreset('b2')">
-          <strong>Baustein B (W2)</strong>
-          <span>45s / 15s &middot; 4 Runden</span>
-        </button>
+      <div class="btn-row" style="margin-top:4px; margin-bottom:10px;">
+        <button class="chip active" id="voiceToggle" onclick="toggleVoice()">Stimme: AN</button>
+        <button class="chip active" id="soundToggle" onclick="toggleSound()">Ton: AN</button>
+        <button class="chip" onclick="testVoice()">Stimme testen</button>
       </div>
 
       <div class="timer-box">
         <div class="timer-phase" id="timerPhase">BEREIT</div>
         <div class="timer-digits" id="timerDigits">00:30</div>
         <div class="timer-ex" id="timerEx">T&uuml;rrahmen-Rudern</div>
+        <div class="timer-cue" id="timerCue">193 cm: Etwas h&ouml;her als Brustmitte greifen.</div>
         <div class="timer-next" id="timerNext">Danach: Good Mornings im Stehen</div>
         <div class="timer-meta">
           <span id="timerRound">Runde 1 / 2</span>
@@ -259,29 +325,34 @@
     </div>
 
     <div class="card">
-      <div class="card-title"><span>Freies Training protokollieren</span></div>
-      <div class="muted">Auch nach dem 17. Januar kannst du jede Einheit direkt als erledigt z&auml;hlen.</div>
+      <div class="card-title"><span>Schnellwahl</span></div>
+      <div class="muted">Jedes Workout aus dem Tab &bdquo;Workouts&ldquo; l&auml;sst sich ebenfalls direkt hierhin laden.</div>
       <div class="btn-row">
-        <button class="btn btn-secondary" onclick="logFreeSession('Baustein A (Rücken & Kraft)')">+ Baustein A</button>
-        <button class="btn btn-secondary" onclick="logFreeSession('Baustein B (Fliesen-Ausdauer)')">+ Baustein B</button>
+        <button class="btn btn-secondary" onclick="loadWorkoutIntoTimer('baustein-a-w1')">Baustein A (W1)</button>
+        <button class="btn btn-secondary" onclick="loadWorkoutIntoTimer('baustein-b-w1')">Baustein B (W1)</button>
+        <button class="btn btn-secondary" onclick="loadWorkoutIntoTimer('ruecken-express')">R&uuml;cken-Express</button>
+        <button class="btn btn-secondary" onclick="logCompletedWorkout()">+ Als erledigt z&auml;hlen</button>
       </div>
     </div>
   </section>
 
-  <!-- TAB 3: ÜBUNGEN -->
+  <!-- TAB 4: ÜBUNGS-KATALOG -->
   <section id="view-guide" class="view">
     <div class="card">
-      <div class="card-title"><span>Fliesen- &amp; 193-cm-Check</span></div>
-      <div class="muted">
-        &bull; <strong>Schuhe:</strong> Ged&auml;mpfte Turnschuhe f&uuml;r Grip &amp; Gelenkschutz.<br>
-        &bull; <strong>Kein Rutschen:</strong> Keine Socken-&Uuml;bungen; Stuhl immer direkt an die Wand.<br>
-        &bull; <strong>Aufrichtung:</strong> Bei langen Hebeln lieber kleinere Bewegung mit geradem R&uuml;cken statt Rundr&uuml;cken.
+      <div class="card-title"><span>&Uuml;bungs-Katalog (Fliesen &amp; 193 cm)</span></div>
+      <input type="text" id="guideSearch" placeholder="&Uuml;bung suchen (z. B. Wand, R&uuml;cken, Stuhl)..." oninput="renderGuide()">
+      <div class="filter-row" style="margin-top:8px; margin-bottom:0;">
+        <button class="chip active" onclick="filterGuideCat('all', this)">Alle</button>
+        <button class="chip" onclick="filterGuideCat('Rücken', this)">R&uuml;cken</button>
+        <button class="chip" onclick="filterGuideCat('Ausdauer', this)">Ausdauer</button>
+        <button class="chip" onclick="filterGuideCat('Beine & Po', this)">Beine &amp; Po</button>
+        <button class="chip" onclick="filterGuideCat('Rumpf & Haltung', this)">Rumpf</button>
       </div>
     </div>
     <div id="guideContainer"></div>
   </section>
 
-  <!-- TAB 4: VERLAUF -->
+  <!-- TAB 5: VERLAUF & EINSTELLUNGEN -->
   <section id="view-stats" class="view">
     <div class="stat-grid">
       <div class="stat-box">
@@ -289,31 +360,82 @@
         <div class="stat-lbl">Plan-Tage</div>
       </div>
       <div class="stat-box">
-        <div class="stat-val" id="statFree">0</div>
-        <div class="stat-lbl">Freie Einheiten</div>
+        <div class="stat-val" id="statTotalWorkouts">0</div>
+        <div class="stat-lbl">Workouts</div>
       </div>
       <div class="stat-box">
         <div class="stat-val" id="statWeight">134.0</div>
-        <div class="stat-lbl">Aktuell (kg)</div>
+        <div class="stat-lbl" id="statBmi">BMI 36.0</div>
       </div>
     </div>
 
+    <!-- GEWICHTS-CHART -->
     <div class="card">
-      <div class="card-title"><span>Gewicht eintragen</span></div>
-      <div class="muted">Startwert: 134,0 kg bei 193 cm. Einmal pro Woche morgens reicht v&ouml;llig.</div>
+      <div class="card-title">
+        <span>Gewichtsverlauf (193 cm)</span>
+        <span class="pill" id="weightDeltaPill">Start: 134,0 kg</span>
+      </div>
+      <div id="weightChartWrap" style="margin:8px 0;"></div>
       <div class="btn-row" style="align-items:center;">
-        <input type="number" step="0.1" id="weightInput" placeholder="z. B. 133.2" style="flex:2;">
-        <button class="btn btn-primary" onclick="addWeight()" style="flex:1; min-width:90px;">Speichern</button>
+        <input type="number" step="0.1" id="weightInput" placeholder="Neues Gewicht (kg), z. B. 133.2" style="flex:2;">
+        <button class="btn btn-primary" onclick="addWeight()" style="flex:1; min-width:95px;">Eintragen</button>
       </div>
       <div id="weightList" style="margin-top:10px;"></div>
     </div>
 
+    <!-- TRAININGS-ERINNERUNGEN -->
     <div class="card">
-      <div class="card-title"><span>Backup &amp; Zur&uuml;cksetzen</span></div>
-      <div class="muted">Alle Daten bleiben offline auf deinem Handy gespeichert.</div>
+      <div class="card-title"><span>Trainings-Erinnerungen (Push)</span></div>
+      <div class="muted">Erinnert dich direkt auf dem Handy an deine festen Trainingstage.</div>
+      <div class="grid-2" style="margin-top:8px;">
+        <div>
+          <label class="field-lbl">Status</label>
+          <button class="btn btn-secondary" id="remToggleBtn" style="width:100%;" onclick="toggleReminderState()">Aus</button>
+        </div>
+        <div>
+          <label class="field-lbl">Uhrzeit</label>
+          <input type="time" id="remTimeInput" value="10:00">
+        </div>
+      </div>
+      <label class="field-lbl">Trainingstage</label>
+      <div class="dow-row" id="dowRow">
+        <div class="dow-chip active" data-d="1" onclick="toggleDow(this)">Mo</div>
+        <div class="dow-chip" data-d="2" onclick="toggleDow(this)">Di</div>
+        <div class="dow-chip active" data-d="3" onclick="toggleDow(this)">Mi</div>
+        <div class="dow-chip" data-d="4" onclick="toggleDow(this)">Do</div>
+        <div class="dow-chip active" data-d="5" onclick="toggleDow(this)">Fr</div>
+        <div class="dow-chip" data-d="6" onclick="toggleDow(this)">Sa</div>
+        <div class="dow-chip active" data-d="7" onclick="toggleDow(this)">So</div>
+      </div>
       <div class="btn-row">
-        <button class="btn btn-secondary" onclick="exportBackup()">Backup kopieren</button>
-        <button class="btn btn-danger" onclick="resetAll()">Alles l&ouml;schen</button>
+        <button class="btn btn-primary" onclick="saveReminders()">Erinnerung speichern</button>
+        <button class="btn btn-secondary" onclick="testNotification()">Test senden</button>
+      </div>
+    </div>
+
+    <!-- ONLINE-DB KONFIGURATION -->
+    <div class="card">
+      <div class="card-title"><span>Online-Datenbank (GitHub)</span></div>
+      <div class="muted">Wenn dein Repo <strong>Private</strong> ist, trage deinen GitHub Token ein (oder stelle das Repo auf Public).</div>
+      <label class="field-lbl">JSON-URL</label>
+      <input type="text" id="dbUrlInput" placeholder="https://raw.githubusercontent.com/Vndkbopp77/neujahrs-fit/main/workouts.json">
+      <label class="field-lbl">GitHub Token (optional bei Private-Repo)</label>
+      <input type="password" id="dbTokenInput" placeholder="ghp_... (leer lassen bei Public-Repo)">
+      <div class="btn-row">
+        <button class="btn btn-primary" onclick="saveDbSettings()">Speichern &amp; Sync</button>
+      </div>
+    </div>
+
+    <!-- BACKUP -->
+    <div class="card">
+      <div class="card-title"><span>Backup &amp; Daten</span></div>
+      <div class="muted">Sichere deinen kompletten Stand als JSON-Datei auf dem Handy.</div>
+      <div class="btn-row">
+        <button class="btn btn-secondary" onclick="exportBackup()">Datei speichern</button>
+        <button class="btn btn-secondary" onclick="importBackup()">Datei laden</button>
+      </div>
+      <div class="btn-row">
+        <button class="btn btn-danger" onclick="resetAll()">Alle App-Daten zur&uuml;cksetzen</button>
       </div>
     </div>
   </section>
@@ -321,90 +443,197 @@
 
 <nav>
   <button class="active" onclick="switchTab('plan', this)"><span class="ico">&#128197;</span><span>Plan</span></button>
+  <button onclick="switchTab('workouts', this)"><span class="ico">&#9729;</span><span>Workouts</span></button>
   <button onclick="switchTab('timer', this)"><span class="ico">&#9201;</span><span>Timer</span></button>
   <button onclick="switchTab('guide', this)"><span class="ico">&#128170;</span><span>&Uuml;bungen</span></button>
-  <button onclick="switchTab('stats', this)"><span class="ico">&#128200;</span><span>Verlauf</span></button>
+  <button onclick="switchTab('stats', this)"><span class="ico">&#128200;</span><span>Mehr</span></button>
 </nav>
 
 <script>
-const EXERCISES_A = [
-  { name: "Türrahmen-Rudern", tip: "193 cm: Etwas höher als Brustmitte greifen, Füße nicht zu weit vor. Erst Schulterblätter zusammenziehen." },
-  { name: "Good Mornings im Stehen", tip: "193 cm: Knie leicht gebeugt, Po nach hinten. Kleiner Hüftwinkel reicht – stoppen bevor der Rücken rund wird." },
-  { name: "Box-Squats (hohe Sitzfläche)", tip: "Hohes Sofa oder Stuhl direkt an der Wand (rutscht nicht auf Fliesen). Kurz antippen, über Fersen hochdrücken." },
-  { name: "Wand-Engel (Wall Angels)", tip: "Füße etwas weiter von der Wand weg, bis unterer Rücken & Hinterkopf anliegen. Arme langsam W zu Y schieben." },
-  { name: "Wand-Liegestütze", tip: "Hände etwas breiter auf Schulterhöhe, Körper wie ein Brett anspannen, Hüfte nicht durchhängen lassen." }
-];
+const DEFAULT_DB_URL = "https://raw.githubusercontent.com/Vndkbopp77/neujahrs-fit/main/workouts.json";
+const STORAGE_KEY = "neujahrsfit_v2_state";
+const DB_CACHE_KEY = "neujahrsfit_v2_db_cache";
 
-const EXERCISES_B = [
-  { name: "Zügiges Marschieren mit Armeinsatz", tip: "Aufrecht bleiben, Knie moderat heben, angewinkelte Arme aktiv mitschwingen." },
-  { name: "Step-Touches mit Oberkörper-Drehung", tip: "Große Schritte seitwärts, Drehung bewusst aus der Brustwirbelsäule statt aus dem unteren Rücken." },
-  { name: "Schattenboxen im Stand", tip: "193 cm: Etwas breiterer, stabiler Stand mit leicht gebeugten Knien. Bauch fest, zügig nach vorne boxen." },
-  { name: "Halbe Kniebeuge + Arme hoch", tip: "Nur flach in die Knie gehen, beim Aufrichten Arme kontrolliert Richtung Decke strecken (kein Hohlkreuz)." }
-];
+const FALLBACK_DB = {"version": "2027.1-lokal", "updatedAt": "2026-12-29", "info": "Gelenkschonende Trainings-Datenbank (193 cm / Fliesenboden)", "workouts": [{"id": "baustein-a-w1", "title": "Baustein A: Rücken & Kraft (W1)", "category": "Rücken", "level": "Einstieg (Woche 1)", "work": 30, "rest": 30, "roundRest": 60, "rounds": 2, "exerciseIds": ["tuerrahmen-rudern", "good-mornings", "box-squats", "wand-engel", "wand-liegestuetze"]}, {"id": "baustein-a-w2", "title": "Baustein A: Rücken & Kraft (W2)", "category": "Rücken", "level": "Aufbau (Woche 2)", "work": 40, "rest": 30, "roundRest": 60, "rounds": 3, "exerciseIds": ["tuerrahmen-rudern", "good-mornings", "box-squats", "wand-engel", "wand-liegestuetze"]}, {"id": "baustein-b-w1", "title": "Baustein B: Fliesen-Ausdauer (W1)", "category": "Ausdauer", "level": "Einstieg (Woche 1)", "work": 45, "rest": 15, "roundRest": 60, "rounds": 3, "exerciseIds": ["marschieren-arme", "step-touches-rotation", "schattenboxen", "halbe-kniebeuge-reach"]}, {"id": "baustein-b-w2", "title": "Baustein B: Fliesen-Ausdauer (W2)", "category": "Ausdauer", "level": "Aufbau (Woche 2)", "work": 45, "rest": 15, "roundRest": 60, "rounds": 4, "exerciseIds": ["marschieren-arme", "step-touches-rotation", "schattenboxen", "halbe-kniebeuge-reach"]}, {"id": "ruecken-express", "title": "Rücken-Express (10 Min.)", "category": "Rücken", "level": "Zwischendurch / Schreibtisch-Reset", "work": 35, "rest": 20, "roundRest": 45, "rounds": 2, "exerciseIds": ["tuerrahmen-rudern", "wand-engel", "schulterblatt-squeeze", "good-mornings"]}, {"id": "gelenk-mobilisation", "title": "Gelenk- & Hüft-Reset", "category": "Rumpf & Haltung", "level": "Regenerationstag / Sanft", "work": 40, "rest": 15, "roundRest": 45, "rounds": 2, "exerciseIds": ["hueft-kreisen", "waden-dehnung-wand", "brustoeffner-tuer", "stehendes-knieheben"]}, {"id": "ausdauer-plus", "title": "Ausdauer-Plus (Steigerung)", "category": "Ausdauer", "level": "Ab Woche 3 / Februar", "work": 50, "rest": 15, "roundRest": 60, "rounds": 4, "exerciseIds": ["marschieren-arme", "step-touches-rotation", "schattenboxen", "seitliches-anfersen", "halbe-kniebeuge-reach"]}], "exercises": [{"id": "tuerrahmen-rudern", "name": "Türrahmen-Rudern", "category": "Rücken", "tip": "193 cm: Etwas höher als Brustmitte greifen, Füße nicht zu weit nach vorn stellen. Zuerst Schulterblätter zusammenziehen, Schultern tief lassen."}, {"id": "good-mornings", "name": "Good Mornings im Stehen", "category": "Rücken", "tip": "193 cm: Knie leicht gebeugt, Po nach hinten schieben. Kleiner Hüftwinkel reicht – sofort stoppen, bevor der untere Rücken rund wird."}, {"id": "box-squats", "name": "Box-Squats (hohe Sitzfläche)", "category": "Beine & Po", "tip": "Hohes Sofa oder Stuhl direkt an die Wand stellen (rutscht nicht auf Fliesen). Sitzfläche kurz antippen und über die Fersen hochdrücken."}, {"id": "wand-engel", "name": "Wand-Engel (Wall Angels)", "category": "Rücken", "tip": "Füße etwas weiter von der Wand weg, bis unterer Rücken und Hinterkopf anliegen. Arme langsam wie ein W nach oben ins Y schieben."}, {"id": "wand-liegestuetze", "name": "Wand-Liegestütze", "category": "Rumpf & Haltung", "tip": "Hände etwas breiter als schulterbreit auf Schulterhöhe an die Wand setzen. Körper wie ein Brett anspannen, Hüfte nicht durchhängen lassen."}, {"id": "marschieren-arme", "name": "Zügiges Marschieren mit Armeinsatz", "category": "Ausdauer", "tip": "Aufrecht bleiben, Knie moderat heben und die angewinkelten Arme kräftig mitschwingen. Gedämpfte Turnschuhe auf Fliesen nutzen."}, {"id": "step-touches-rotation", "name": "Step-Touches mit Oberkörper-Drehung", "category": "Ausdauer", "tip": "Große Schritte seitwärts auf den Fliesen, Drehung bewusst aus der Brustwirbelsäule statt aus dem unteren Rücken."}, {"id": "schattenboxen", "name": "Schattenboxen im Stand", "category": "Ausdauer", "tip": "193 cm: Etwas breiterer, stabiler Stand mit leicht gebeugten Knien. Bauch fest anspannen und zügig abwechselnd nach vorne boxen."}, {"id": "halbe-kniebeuge-reach", "name": "Halbe Kniebeuge + Arme hoch", "category": "Ausdauer", "tip": "Nur flach in die Knie gehen, beim Aufrichten beide Arme kontrolliert Richtung Decke strecken, ohne ins Hohlkreuz zu fallen."}, {"id": "schulterblatt-squeeze", "name": "Schulterblatt-Zug im Stand (W-Zug)", "category": "Rücken", "tip": "Aufrecht stehen, Ellbogen seitlich neben den Körper ziehen und die Schulterblätter für 2 Sekunden kraftvoll zusammenpressen."}, {"id": "kuechenzeilen-liegestuetze", "name": "Erhöhte Liegestütze (Tisch / Küchenzeile)", "category": "Rumpf & Haltung", "tip": "Steigerung zu Wand-Liegestützen: Hände an einer stabilen, rutschfesten Tischkante abstützen und kontrolliert absenken."}, {"id": "wadenheben-wand", "name": "Wadenheben an der Wand", "category": "Beine & Po", "tip": "Hände leicht an die Wand legen, langsam auf die Fußballen hochdrücken, oben 1 Sekunde halten und kontrolliert absenken."}, {"id": "stehendes-knieheben", "name": "Stehendes Knieheben (Standing Core)", "category": "Rumpf & Haltung", "tip": "Mit einer Hand leicht an der Wand abstützen. Abwechselnd ein Knie langsam heben und dabei bewusst den Bauch fest anspannen."}, {"id": "seitliches-anfersen", "name": "Seitliches Anfersen im Stand", "category": "Ausdauer", "tip": "Breiter Stand, Gewicht von links nach rechts verlagern und dabei jeweils die Ferse locker Richtung Po ziehen – komplett ohne Sprung."}, {"id": "hueft-kreisen", "name": "Langsames Hüft- & Beckenkreisen", "category": "Rumpf & Haltung", "tip": "Hüftbreiter Stand, Knie weich lassen und große, ruhige Kreise mit dem Becken ziehen. Löst Spannungen im unteren Rücken."}, {"id": "waden-dehnung-wand", "name": "Wadendehnung an der Wand", "category": "Beine & Po", "tip": "Hände an die Wand, großen Schritt nach hinten und die hintere Ferse fest auf den Fliesenboden drücken. Nach 20 Sekunden Seite wechseln."}, {"id": "brustoeffner-tuer", "name": "Brustöffner im Türrahmen", "category": "Rücken", "tip": "Unterarme links und rechts an den Türrahmen legen und einen kleinen Schritt nach vorne machen, bis eine angenehme Dehnung in der Brust spürbar ist."}, {"id": "ausfallschritt-flach", "name": "Flacher Schritt nach hinten (mit Wandhalt)", "category": "Beine & Po", "tip": "Mit einer Hand an der Wand oder Stuhllehne festhalten, einen kontrollierten Schritt nach hinten setzen und nur so tief gehen, wie es für die Knie angenehm ist."}]};
 
 const PLAN = [
-  { id: "2027-01-01", week: "start", date: "Fr, 1. Jan (Neujahr)", title: "Baustein A: Rücken & Kraft", type: "a", rounds: "2 Durchgänge · 30s/30s", preset: "a1", items: EXERCISES_A },
-  { id: "2027-01-02", week: "start", date: "Sa, 2. Jan", title: "Aktive Erholung / Spaziergang", type: "rest", rounds: "15–20 Min. locker gehen", items: [{ name: "15–20 Min. frische Luft oder lockeres Dehnen", tip: "Gelenke bewegen ohne Leistungsdruck." }] },
-  { id: "2027-01-03", week: "start", date: "So, 3. Jan", title: "Baustein B: Fliesen-Ausdauer", type: "b", rounds: "3 Runden · 45s/15s", preset: "b1", items: EXERCISES_B },
+  { id: "2027-01-01", week: "start", date: "Fr, 1. Jan (Neujahr)", title: "Baustein A: Rücken & Kraft", type: "a", rounds: "2 Durchgänge · 30s/30s", workoutId: "baustein-a-w1" },
+  { id: "2027-01-02", week: "start", date: "Sa, 2. Jan", title: "Aktive Erholung / Spaziergang", type: "rest", rounds: "15–20 Min. locker gehen", workoutId: "gelenk-mobilisation", customItems: [{ name: "15–20 Min. frische Luft oder Gelenk-Reset", tip: "Gelenke bewegen ohne Leistungsdruck." }] },
+  { id: "2027-01-03", week: "start", date: "So, 3. Jan", title: "Baustein B: Fliesen-Ausdauer", type: "b", rounds: "3 Runden · 45s/15s", workoutId: "baustein-b-w1" },
 
-  { id: "2027-01-04", week: "w1", date: "Mo, 4. Jan", title: "Baustein A: Rücken & Kraft", type: "a", rounds: "2–3 Durchgänge · 30s/30s", preset: "a1", items: EXERCISES_A },
-  { id: "2027-01-05", week: "w1", date: "Di, 5. Jan", title: "Spaziergang / Erholung", type: "rest", rounds: "15–30 Min. Schritte sammeln", items: [{ name: "Zügiger Spaziergang (15–30 Min.)", tip: "Fördert Fettstoffwechsel & Regeneration." }] },
-  { id: "2027-01-06", week: "w1", date: "Mi, 6. Jan", title: "Baustein B: Fliesen-Ausdauer", type: "b", rounds: "3 Runden · 45s/15s", preset: "b1", items: EXERCISES_B },
-  { id: "2027-01-07", week: "w1", date: "Do, 7. Jan", title: "Regenerationstag", type: "rest", rounds: "Pause für Sehnen & Gelenke", items: [{ name: "Bewusste Pause & genug Wasser trinken", tip: "Der Körper baut die Kraft in der Pause auf." }] },
-  { id: "2027-01-08", week: "w1", date: "Fr, 8. Jan", title: "Baustein A: Rücken & Kraft", type: "a", rounds: "2–3 Durchgänge · 30s/30s", preset: "a1", items: EXERCISES_A },
-  { id: "2027-01-09", week: "w1", date: "Sa, 9. Jan", title: "Spaziergang / Erholung", type: "rest", rounds: "20–30 Min. locker gehen", items: [{ name: "Lockerer Spaziergang", tip: "Schultern entspannt lassen, gleichmäßig atmen." }] },
-  { id: "2027-01-10", week: "w1", date: "So, 10. Jan", title: "Baustein B: Fliesen-Ausdauer", type: "b", rounds: "3 Runden · 45s/15s", preset: "b1", items: EXERCISES_B },
+  { id: "2027-01-04", week: "w1", date: "Mo, 4. Jan", title: "Baustein A: Rücken & Kraft", type: "a", rounds: "2–3 Durchgänge · 30s/30s", workoutId: "baustein-a-w1" },
+  { id: "2027-01-05", week: "w1", date: "Di, 5. Jan", title: "Spaziergang / Erholung", type: "rest", rounds: "15–30 Min. Schritte sammeln", customItems: [{ name: "Zügiger Spaziergang (15–30 Min.)", tip: "Fördert Fettstoffwechsel & Regeneration." }] },
+  { id: "2027-01-06", week: "w1", date: "Mi, 6. Jan", title: "Baustein B: Fliesen-Ausdauer", type: "b", rounds: "3 Runden · 45s/15s", workoutId: "baustein-b-w1" },
+  { id: "2027-01-07", week: "w1", date: "Do, 7. Jan", title: "Regenerationstag", type: "rest", rounds: "Pause für Sehnen & Gelenke", customItems: [{ name: "Bewusste Pause & genug Wasser trinken", tip: "Der Körper baut die Kraft in der Pause auf." }] },
+  { id: "2027-01-08", week: "w1", date: "Fr, 8. Jan", title: "Baustein A: Rücken & Kraft", type: "a", rounds: "2–3 Durchgänge · 30s/30s", workoutId: "baustein-a-w1" },
+  { id: "2027-01-09", week: "w1", date: "Sa, 9. Jan", title: "Spaziergang / Erholung", type: "rest", rounds: "20–30 Min. locker gehen", customItems: [{ name: "Lockerer Spaziergang", tip: "Schultern entspannt lassen, gleichmäßig atmen." }] },
+  { id: "2027-01-10", week: "w1", date: "So, 10. Jan", title: "Baustein B: Fliesen-Ausdauer", type: "b", rounds: "3 Runden · 45s/15s", workoutId: "baustein-b-w1" },
 
-  { id: "2027-01-11", week: "w2", date: "Mo, 11. Jan", title: "Baustein A: Rücken & Kraft (W2)", type: "a", rounds: "3 Durchgänge · 35–40s/30s", preset: "a2", items: EXERCISES_A },
-  { id: "2027-01-12", week: "w2", date: "Di, 12. Jan", title: "Spaziergang / Erholung", type: "rest", rounds: "20–30 Min. zügig gehen", items: [{ name: "Zügiger Spaziergang (20–30 Min.)", tip: "Gutes Tempo, bei dem man noch reden kann." }] },
-  { id: "2027-01-13", week: "w2", date: "Mi, 13. Jan", title: "Baustein B: Fliesen-Ausdauer (W2)", type: "b", rounds: "3–4 Runden · 45s/15s", preset: "b2", items: EXERCISES_B },
-  { id: "2027-01-14", week: "w2", date: "Do, 14. Jan", title: "Regenerationstag", type: "rest", rounds: "Pause & Mobilisation", items: [{ name: "Pause & kurz Rücken/Waden dehnen", tip: "Auf Knie- und Rückengefühl achten." }] },
-  { id: "2027-01-15", week: "w2", date: "Fr, 15. Jan", title: "Baustein A: Rücken & Kraft (W2)", type: "a", rounds: "3 Durchgänge · 35–40s/30s", preset: "a2", items: EXERCISES_A },
-  { id: "2027-01-16", week: "w2", date: "Sa, 16. Jan", title: "Spaziergang / Erholung", type: "rest", rounds: "20–30 Min. frische Luft", items: [{ name: "Spaziergang nach Tagesform", tip: "Locker bleiben." }] },
-  { id: "2027-01-17", week: "w2", date: "So, 17. Jan", title: "Baustein B: Fliesen-Ausdauer (W2)", type: "b", rounds: "4 Runden · 45s/15s", preset: "b2", items: EXERCISES_B }
+  { id: "2027-01-11", week: "w2", date: "Mo, 11. Jan", title: "Baustein A: Rücken & Kraft (W2)", type: "a", rounds: "3 Durchgänge · 35–40s/30s", workoutId: "baustein-a-w2" },
+  { id: "2027-01-12", week: "w2", date: "Di, 12. Jan", title: "Spaziergang / Erholung", type: "rest", rounds: "20–30 Min. zügig gehen", customItems: [{ name: "Zügiger Spaziergang (20–30 Min.)", tip: "Gutes Tempo, bei dem man noch reden kann." }] },
+  { id: "2027-01-13", week: "w2", date: "Mi, 13. Jan", title: "Baustein B: Fliesen-Ausdauer (W2)", type: "b", rounds: "3–4 Runden · 45s/15s", workoutId: "baustein-b-w2" },
+  { id: "2027-01-14", week: "w2", date: "Do, 14. Jan", title: "Regenerationstag", type: "rest", rounds: "Pause & Mobilisation", workoutId: "gelenk-mobilisation", customItems: [{ name: "Pause oder sanfter Gelenk- & Hüft-Reset", tip: "Auf Knie- und Rückengefühl achten." }] },
+  { id: "2027-01-15", week: "w2", date: "Fr, 15. Jan", title: "Baustein A: Rücken & Kraft (W2)", type: "a", rounds: "3 Durchgänge · 35–40s/30s", workoutId: "baustein-a-w2" },
+  { id: "2027-01-16", week: "w2", date: "Sa, 16. Jan", title: "Spaziergang / Erholung", type: "rest", rounds: "20–30 Min. frische Luft", customItems: [{ name: "Spaziergang nach Tagesform", tip: "Locker bleiben." }] },
+  { id: "2027-01-17", week: "w2", date: "So, 17. Jan", title: "Baustein B: Fliesen-Ausdauer (W2)", type: "b", rounds: "4 Runden · 45s/15s", workoutId: "baustein-b-w2" }
 ];
 
-const STORAGE_KEY = "neujahrsfit_state_v1";
 let state = loadState();
-let activeFilter = "all";
+let db = loadCachedDb();
+let activeWeekFilter = "all";
+let activeWorkoutFilter = "all";
+let activeGuideCat = "all";
 
 function loadState() {
   try {
     const raw = localStorage.getItem(STORAGE_KEY);
-    if (raw) return JSON.parse(raw);
+    if (raw) {
+      const parsed = JSON.parse(raw);
+      return Object.assign({
+        checks: {},
+        notes: {},
+        doneDays: {},
+        weights: [{ date: "Start", val: 134.0 }],
+        completedLog: [],
+        customWorkouts: [],
+        dbUrl: DEFAULT_DB_URL,
+        dbToken: "",
+        voiceOn: true,
+        soundOn: true,
+        reminder: { enabled: false, time: "10:00", days: [1, 3, 5, 7] }
+      }, parsed);
+    }
   } catch (e) {}
   return {
     checks: {},
     notes: {},
     doneDays: {},
     weights: [{ date: "Start", val: 134.0 }],
-    freeSessions: []
+    completedLog: [],
+    customWorkouts: [],
+    dbUrl: DEFAULT_DB_URL,
+    dbToken: "",
+    voiceOn: true,
+    soundOn: true,
+    reminder: { enabled: false, time: "10:00", days: [1, 3, 5, 7] }
   };
 }
+
 function saveState() {
   try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
-  updateHeaderAndStats();
+  updateStatsUI();
 }
 
+function loadCachedDb() {
+  try {
+    const raw = localStorage.getItem(DB_CACHE_KEY);
+    if (raw) {
+      const parsed = JSON.parse(raw);
+      if (parsed && Array.isArray(parsed.workouts) && Array.isArray(parsed.exercises)) {
+        return parsed;
+      }
+    }
+  } catch (e) {}
+  return FALLBACK_DB;
+}
+
+function getExerciseById(id) {
+  return (db.exercises || []).find(e => e.id === id) ||
+         (FALLBACK_DB.exercises || []).find(e => e.id === id) ||
+         { id, name: id, category: "Allgemein", tip: "Kontrolliert und gelenkschonend ausführen." };
+}
+
+function getAllWorkouts() {
+  const onlineList = (db.workouts || []).map(w => Object.assign({}, w, { isCustom: false }));
+  const customList = (state.customWorkouts || []).map(w => Object.assign({}, w, { isCustom: true }));
+  return [...customList, ...onlineList];
+}
+
+function getWorkoutById(id) {
+  return getAllWorkouts().find(w => w.id === id) || getAllWorkouts()[0];
+}
+
+async function initDatabase() {
+  renderAll();
+  syncOnlineDb(false);
+}
+
+async function syncOnlineDb(manual) {
+  const pill = document.getElementById("dbStatusPill");
+  const meta = document.getElementById("dbMetaText");
+  const url = (state.dbUrl || DEFAULT_DB_URL).trim();
+  if (!url) return;
+
+  pill.textContent = "Prüfe...";
+  try {
+    const sep = url.includes("?") ? "&" : "?";
+    const fetchUrl = url + sep + "t=" + Date.now();
+    const tok = (state.dbToken || "").trim();
+    let remote = null;
+
+    if (window.AndroidBridge && typeof window.AndroidBridge.fetchRemoteJson === "function") {
+      const resStr = window.AndroidBridge.fetchRemoteJson(fetchUrl, tok);
+      const resObj = JSON.parse(resStr);
+      if (!resObj.ok) {
+        throw new Error(resObj.error || ("HTTP " + resObj.status));
+      }
+      remote = JSON.parse(resObj.body);
+    } else {
+      const opts = tok ? { headers: { "Authorization": "token " + tok } } : {};
+      const resp = await fetch(fetchUrl, opts);
+      if (!resp.ok) throw new Error("HTTP " + resp.status);
+      remote = await resp.json();
+    }
+
+    if (!remote || !Array.isArray(remote.workouts) || !Array.isArray(remote.exercises)) {
+      throw new Error("Ungültiges JSON-Format");
+    }
+    db = remote;
+    localStorage.setItem(DB_CACHE_KEY, JSON.stringify(db));
+    const timeStr = new Date().toLocaleTimeString("de-DE", { hour: "2-digit", minute: "2-digit" });
+    pill.textContent = "Online v" + (db.version || "1");
+    meta.textContent = `Verbunden (${db.workouts.length} Workouts, ${db.exercises.length} Übungen) · Sync ${timeStr}`;
+    renderAll();
+    if (manual) alert("Online-Datenbank erfolgreich aktualisiert!");
+  } catch (err) {
+    pill.textContent = "Offline-Cache";
+    const hint = err.message.includes("404")
+      ? " (Repo ist evtl. Private – Token unter 'Mehr' eintragen)"
+      : "";
+    meta.textContent = `Offline aktiv (v${db.version || "lokal"})${hint}`;
+    if (manual) {
+      alert("Online-Abruf nicht möglich (" + err.message + "). Falls dein GitHub-Repo auf Private steht, trage unter 'Mehr' deinen Token ein oder stelle das Repo auf Public.");
+    }
+  }
+}
+
+// PLAN TAB
 function renderPlan() {
   const cont = document.getElementById("daysContainer");
   cont.innerHTML = "";
-  const list = PLAN.filter(d => activeFilter === "all" || d.week === activeFilter);
+  const list = PLAN.filter(d => activeWeekFilter === "all" || d.week === activeWeekFilter);
   list.forEach((day, idx) => {
     const isDone = !!state.doneDays[day.id];
     const badgeClass = day.type === "a" ? "badge-a" : day.type === "b" ? "badge-b" : "badge-rest";
     const badgeText = day.type === "a" ? "Baustein A" : day.type === "b" ? "Baustein B" : "Erholung";
 
+    let items = day.customItems;
+    if (!items && day.workoutId) {
+      const w = getWorkoutById(day.workoutId);
+      items = (w.exerciseIds || []).map(id => getExerciseById(id));
+    }
+    items = items || [];
+
     const card = document.createElement("div");
-    card.className = "day-card" + (isDone ? " done" : "") + (idx === 0 && activeFilter === "all" ? " open" : "");
+    card.className = "day-card" + (isDone ? " done" : "") + (idx === 0 && activeWeekFilter === "all" ? " open" : "");
     card.id = "card-" + day.id;
 
-    let itemsHtml = day.items.map((ex, i) => {
+    const itemsHtml = items.map((ex, i) => {
       const key = day.id + "_" + i;
       const checked = !!state.checks[key];
       return `
         <label class="ex-item ${checked ? 'checked' : ''}">
-          <input type="checkbox" ${checked ? 'checked' : ''} onchange="toggleCheck('${key}', '${day.id}', this)">
+          <input type="checkbox" ${checked ? 'checked' : ''} onchange="toggleCheck('${key}', this)">
           <div>
             <div class="ex-name">${ex.name}</div>
             <div class="ex-tip">${ex.tip}</div>
@@ -413,8 +642,8 @@ function renderPlan() {
       `;
     }).join("");
 
-    const timerBtn = day.preset
-      ? `<button class="btn btn-secondary" onclick="openTimerFor('${day.preset}')">Timer starten</button>`
+    const timerBtn = day.workoutId
+      ? `<button class="btn btn-secondary" onclick="loadWorkoutIntoTimer('${day.workoutId}', true)">Timer starten</button>`
       : "";
 
     card.innerHTML = `
@@ -439,7 +668,6 @@ function renderPlan() {
     `;
     cont.appendChild(card);
   });
-  updateHeaderAndStats();
 }
 
 function toggleCard(id) {
@@ -447,12 +675,12 @@ function toggleCard(id) {
   if (el) el.classList.toggle("open");
 }
 function filterWeeks(w, btn) {
-  activeFilter = w;
-  document.querySelectorAll(".filter-row .chip").forEach(c => c.classList.remove("active"));
+  activeWeekFilter = w;
+  document.querySelectorAll("#view-plan .filter-row .chip").forEach(c => c.classList.remove("active"));
   btn.classList.add("active");
   renderPlan();
 }
-function toggleCheck(key, dayId, cb) {
+function toggleCheck(key, cb) {
   state.checks[key] = cb.checked;
   cb.closest(".ex-item").classList.toggle("checked", cb.checked);
   saveState();
@@ -466,106 +694,166 @@ function toggleDone(dayId) {
   saveState();
   renderPlan();
 }
-function openTimerFor(presetKey) {
-  selectPreset(presetKey);
-  const timerBtn = document.querySelectorAll("nav button")[1];
-  switchTab("timer", timerBtn);
+
+// WORKOUTS & BUILDER TAB
+function filterWorkouts(cat, btn) {
+  activeWorkoutFilter = cat;
+  document.querySelectorAll("#workoutFilterRow .chip").forEach(c => c.classList.remove("active"));
+  btn.classList.add("active");
+  renderWorkouts();
 }
 
-function updateHeaderAndStats() {
-  const doneCount = Object.values(state.doneDays).filter(Boolean).length;
-  const pct = Math.round((doneCount / PLAN.length) * 100);
-  document.getElementById("headerProgress").textContent = `${doneCount} / ${PLAN.length} Tage`;
-  document.getElementById("pctLabel").textContent = pct + "%";
-  document.getElementById("progressFill").style.width = pct + "%";
-  document.getElementById("statDays").textContent = doneCount;
-  document.getElementById("statFree").textContent = (state.freeSessions || []).length;
-  const lastW = state.weights && state.weights.length ? state.weights[state.weights.length - 1].val : 134.0;
-  document.getElementById("statWeight").textContent = Number(lastW).toFixed(1);
-  renderWeights();
+function renderWorkouts() {
+  const cont = document.getElementById("workoutsList");
+  cont.innerHTML = "";
+  const list = getAllWorkouts().filter(w => {
+    if (activeWorkoutFilter === "all") return true;
+    if (activeWorkoutFilter === "custom") return w.isCustom;
+    return w.category === activeWorkoutFilter;
+  });
+
+  list.forEach(w => {
+    const exNames = (w.exerciseIds || []).map(id => getExerciseById(id).name);
+    const totalSec = w.rounds * (exNames.length * w.work + (exNames.length - 1) * w.rest) + (w.rounds - 1) * w.roundRest;
+    const mins = Math.max(1, Math.round(totalSec / 60));
+    const badgeCls = w.isCustom ? "badge-custom" : (w.category === "Ausdauer" ? "badge-b" : "badge-a");
+
+    const card = document.createElement("div");
+    card.className = "card";
+    card.innerHTML = `
+      <div class="card-title">
+        <span>${w.title}</span>
+        <span class="badge ${badgeCls}">${w.isCustom ? 'Eigenes' : w.category}</span>
+      </div>
+      <div class="muted">${w.level || "Individuell"} &middot; ca. ${mins} Min. (${w.rounds} Runden &middot; ${w.work}s / ${w.rest}s)</div>
+      <div class="ex-tip" style="margin-top:6px;">${exNames.join(" &bull; ")}</div>
+      <div class="btn-row">
+        <button class="btn btn-primary" onclick="loadWorkoutIntoTimer('${w.id}', true)">Im Timer starten</button>
+        ${w.isCustom ? `<button class="btn btn-danger btn-sm" onclick="deleteCustomWorkout('${w.id}')">L&ouml;schen</button>` : ''}
+      </div>
+    `;
+    cont.appendChild(card);
+  });
 }
 
-// Guide tab
-function renderGuide() {
-  const cont = document.getElementById("guideContainer");
-  cont.innerHTML = `
-    <div class="card">
-      <div class="card-title"><span>Baustein A: Rücken &amp; Kraft</span><span class="badge badge-a">Kraft</span></div>
-      ${EXERCISES_A.map((e, i) => `<div style="padding:8px 0; border-bottom:1px solid rgba(255,255,255,0.05);"><strong>${i+1}. ${e.name}</strong><div class="ex-tip">${e.tip}</div></div>`).join("")}
-    </div>
-    <div class="card">
-      <div class="card-title"><span>Baustein B: Fliesen-Ausdauer</span><span class="badge badge-b">Ausdauer</span></div>
-      ${EXERCISES_B.map((e, i) => `<div style="padding:8px 0; border-bottom:1px solid rgba(255,255,255,0.05);"><strong>${i+1}. ${e.name}</strong><div class="ex-tip">${e.tip}</div></div>`).join("")}
-    </div>
-  `;
-}
-
-// Weight & Backup
-function addWeight() {
-  const inp = document.getElementById("weightInput");
-  const v = parseFloat(inp.value);
-  if (isNaN(v) || v < 40 || v > 300) return;
-  const today = new Date().toLocaleDateString("de-DE");
-  state.weights.push({ date: today, val: v });
-  inp.value = "";
-  saveState();
-}
-function renderWeights() {
-  const el = document.getElementById("weightList");
-  if (!el) return;
-  const list = [...(state.weights || [])].reverse().slice(0, 8);
-  el.innerHTML = list.map(w => `<div class="weight-row"><span>${w.date}</span><strong>${Number(w.val).toFixed(1)} kg</strong></div>`).join("");
-}
-function logFreeSession(label) {
-  state.freeSessions = state.freeSessions || [];
-  state.freeSessions.push({ date: new Date().toLocaleDateString("de-DE"), label });
-  saveState();
-  alert("Gespeichert: " + label);
-}
-function exportBackup() {
-  const data = JSON.stringify(state);
-  if (navigator.clipboard && navigator.clipboard.writeText) {
-    navigator.clipboard.writeText(data).then(() => alert("Backup in Zwischenablage kopiert!"));
-  } else {
-    prompt("Backup kopieren:", data);
+function toggleBuilder() {
+  const el = document.getElementById("builderCard");
+  const opening = el.style.display === "none";
+  el.style.display = opening ? "block" : "none";
+  if (opening) {
+    const listEl = document.getElementById("builderExercises");
+    listEl.innerHTML = (db.exercises || []).map(ex => `
+      <label class="ex-item" style="padding:7px 0;">
+        <input type="checkbox" value="${ex.id}">
+        <div>
+          <div class="ex-name" style="font-size:0.86rem;">${ex.name}</div>
+          <div class="ex-tip" style="font-size:0.74rem;">${ex.category}</div>
+        </div>
+      </label>
+    `).join("");
   }
 }
-function resetAll() {
-  if (!confirm("Wirklich alle abgehakten Tage und Einträge löschen?")) return;
-  localStorage.removeItem(STORAGE_KEY);
-  state = loadState();
-  renderPlan();
+
+function readBuilderForm() {
+  const title = (document.getElementById("bTitle").value || "").trim() || "Mein Fliesen-Workout";
+  const work = Math.max(10, parseInt(document.getElementById("bWork").value, 10) || 35);
+  const rest = Math.max(5, parseInt(document.getElementById("bRest").value, 10) || 20);
+  const roundRest = Math.max(10, parseInt(document.getElementById("bRoundRest").value, 10) || 60);
+  const rounds = Math.max(1, parseInt(document.getElementById("bRounds").value, 10) || 3);
+  const exerciseIds = Array.from(document.querySelectorAll("#builderExercises input:checked")).map(cb => cb.value);
+  return { title, work, rest, roundRest, rounds, exerciseIds };
 }
 
-// Navigation
-function switchTab(name, btn) {
-  document.querySelectorAll(".view").forEach(v => v.classList.remove("active"));
-  document.getElementById("view-" + name).classList.add("active");
-  document.querySelectorAll("nav button").forEach(b => b.classList.remove("active"));
-  if (btn) btn.classList.add("active");
-  window.scrollTo(0, 0);
+function saveCustomWorkout() {
+  const data = readBuilderForm();
+  if (data.exerciseIds.length === 0) {
+    alert("Bitte wähle mindestens eine Übung aus.");
+    return;
+  }
+  const newW = {
+    id: "custom-" + Date.now(),
+    title: data.title,
+    category: "Eigenes",
+    level: "Individuell",
+    work: data.work,
+    rest: data.rest,
+    roundRest: data.roundRest,
+    rounds: data.rounds,
+    exerciseIds: data.exerciseIds
+  };
+  state.customWorkouts = state.customWorkouts || [];
+  state.customWorkouts.unshift(newW);
+  saveState();
+  document.getElementById("bTitle").value = "";
+  document.getElementById("builderCard").style.display = "none";
+  renderWorkouts();
 }
 
-// Interval Timer with Web Audio API
-const PRESETS = {
-  a1: { work: 30, rest: 30, roundRest: 60, rounds: 2, list: EXERCISES_A.map(e => e.name) },
-  a2: { work: 40, rest: 30, roundRest: 60, rounds: 3, list: EXERCISES_A.map(e => e.name) },
-  b1: { work: 45, rest: 15, roundRest: 60, rounds: 3, list: EXERCISES_B.map(e => e.name) },
-  b2: { work: 45, rest: 15, roundRest: 60, rounds: 4, list: EXERCISES_B.map(e => e.name) }
-};
+function copyCustomWorkoutJson() {
+  const data = readBuilderForm();
+  if (data.exerciseIds.length === 0) {
+    alert("Bitte wähle zuerst mindestens eine Übung aus.");
+    return;
+  }
+  const obj = {
+    id: data.title.toLowerCase().replace(/[^a-z0-9]+/g, "-"),
+    title: data.title,
+    category: "Rücken",
+    level: "Individuell",
+    work: data.work,
+    rest: data.rest,
+    roundRest: data.roundRest,
+    rounds: data.rounds,
+    exerciseIds: data.exerciseIds
+  };
+  const snippet = JSON.stringify(obj, null, 2);
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(snippet).then(() => alert("JSON-Block kopiert! Du kannst ihn direkt in workouts.json auf GitHub einfügen."));
+  } else {
+    prompt("JSON-Block kopieren:", snippet);
+  }
+}
 
-let currentPreset = "a1";
+function deleteCustomWorkout(id) {
+  state.customWorkouts = (state.customWorkouts || []).filter(w => w.id !== id);
+  saveState();
+  renderWorkouts();
+}
+
+// TIMER + NATIVE ANDROID TTS
+let activeWorkout = null;
 let tRunning = false;
 let tInterval = null;
-let tPhase = "work"; // work | rest | roundRest | done
+let tPhase = "work";
 let tRound = 1;
 let tStep = 0;
 let tSec = 30;
-let soundOn = true;
 let audioCtx = null;
 
+function speakText(text) {
+  if (!state.voiceOn || !text) return;
+  if (window.AndroidBridge && typeof window.AndroidBridge.speak === "function") {
+    window.AndroidBridge.speak(text);
+  } else if ("speechSynthesis" in window) {
+    try {
+      window.speechSynthesis.cancel();
+      const u = new SpeechSynthesisUtterance(text);
+      u.lang = "de-DE";
+      window.speechSynthesis.speak(u);
+    } catch (e) {}
+  }
+}
+
+function stopSpeech() {
+  if (window.AndroidBridge && typeof window.AndroidBridge.stopSpeech === "function") {
+    window.AndroidBridge.stopSpeech();
+  } else if ("speechSynthesis" in window) {
+    try { window.speechSynthesis.cancel(); } catch (e) {}
+  }
+}
+
 function beep(freq = 660, dur = 0.14) {
-  if (!soundOn) return;
+  if (!state.soundOn) return;
   try {
     if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
     if (audioCtx.state === "suspended") audioCtx.resume();
@@ -585,16 +873,43 @@ function beep(freq = 660, dur = 0.14) {
   }
 }
 
-function toggleSound() {
-  soundOn = !soundOn;
-  document.getElementById("soundToggle").textContent = "Ton: " + (soundOn ? "AN" : "AUS");
+function toggleVoice() {
+  state.voiceOn = !state.voiceOn;
+  if (!state.voiceOn) stopSpeech();
+  saveState();
+  syncToggleButtons();
 }
 
-function selectPreset(key) {
-  currentPreset = key;
-  document.querySelectorAll(".preset-btn").forEach(b => b.classList.remove("active"));
-  document.getElementById("pre-" + key).classList.add("active");
+function toggleSound() {
+  state.soundOn = !state.soundOn;
+  saveState();
+  syncToggleButtons();
+}
+
+function testVoice() {
+  const prev = state.voiceOn;
+  state.voiceOn = true;
+  speakText("Sprachansage aktiv. Auf geht's mit deinem Training!");
+  state.voiceOn = prev;
+}
+
+function syncToggleButtons() {
+  const vBtn = document.getElementById("voiceToggle");
+  const sBtn = document.getElementById("soundToggle");
+  vBtn.textContent = "Stimme: " + (state.voiceOn ? "AN" : "AUS");
+  vBtn.classList.toggle("active", state.voiceOn);
+  sBtn.textContent = "Ton: " + (state.soundOn ? "AN" : "AUS");
+  sBtn.classList.toggle("active", state.soundOn);
+}
+
+function loadWorkoutIntoTimer(workoutId, switchView) {
+  activeWorkout = getWorkoutById(workoutId);
+  document.getElementById("timerWorkoutName").textContent = activeWorkout.title;
   resetTimer();
+  if (switchView) {
+    const timerBtn = document.querySelectorAll("nav button")[2];
+    switchTab("timer", timerBtn);
+  }
 }
 
 function formatTime(s) {
@@ -604,66 +919,83 @@ function formatTime(s) {
 }
 
 function updateTimerUI() {
-  const p = PRESETS[currentPreset];
+  if (!activeWorkout) activeWorkout = getWorkoutById("baustein-a-w1");
+  const exList = (activeWorkout.exerciseIds || []).map(id => getExerciseById(id));
+  const curEx = exList[tStep] || { name: "Übung", tip: "" };
   const phEl = document.getElementById("timerPhase");
+
   document.getElementById("timerDigits").textContent = formatTime(tSec);
-  document.getElementById("timerRound").textContent = `Runde ${tRound} / ${p.rounds}`;
-  document.getElementById("timerStep").textContent = `Übung ${tStep + 1} / ${p.list.length}`;
+  document.getElementById("timerRound").textContent = `Runde ${tRound} / ${activeWorkout.rounds}`;
+  document.getElementById("timerStep").textContent = `Übung ${tStep + 1} / ${exList.length}`;
 
   if (tPhase === "work") {
     phEl.textContent = tRunning ? "BELASTUNG" : "BEREIT";
     phEl.className = "timer-phase";
-    document.getElementById("timerEx").textContent = p.list[tStep];
-    const nextName = tStep + 1 < p.list.length ? p.list[tStep + 1] : (tRound < p.rounds ? "Rundenpause" : "Fertig!");
+    document.getElementById("timerEx").textContent = curEx.name;
+    document.getElementById("timerCue").textContent = curEx.tip;
+    const nextName = tStep + 1 < exList.length
+      ? exList[tStep + 1].name
+      : (tRound < activeWorkout.rounds ? "Rundenpause" : "Fertig!");
     document.getElementById("timerNext").textContent = "Danach: " + nextName;
   } else if (tPhase === "rest") {
+    const nextEx = exList[tStep + 1] || curEx;
     phEl.textContent = "PAUSE";
     phEl.className = "timer-phase rest";
     document.getElementById("timerEx").textContent = "Kurz durchatmen";
-    document.getElementById("timerNext").textContent = "Gleich: " + p.list[tStep + 1];
+    document.getElementById("timerCue").textContent = "Nächster Fokus: " + nextEx.tip;
+    document.getElementById("timerNext").textContent = "Gleich: " + nextEx.name;
   } else if (tPhase === "roundRest") {
+    const firstEx = exList[0] || curEx;
     phEl.textContent = "RUNDENPAUSE";
     phEl.className = "timer-phase rest";
-    document.getElementById("timerEx").textContent = "1 Minute erholen";
-    document.getElementById("timerNext").textContent = `Nächste Runde: ${p.list[0]}`;
+    document.getElementById("timerEx").textContent = "Erholen & kurz lockern";
+    document.getElementById("timerCue").textContent = "Tief durchatmen, etwas trinken.";
+    document.getElementById("timerNext").textContent = "Nächste Runde: " + firstEx.name;
   } else {
     phEl.textContent = "FERTIG!";
     phEl.className = "timer-phase done";
     document.getElementById("timerEx").textContent = "Stark durchgezogen!";
-    document.getElementById("timerNext").textContent = "Vergiss nicht, den Tag abzuhaken.";
+    document.getElementById("timerCue").textContent = "Einheit wurde automatisch im Verlauf gezählt.";
+    document.getElementById("timerNext").textContent = "";
   }
   document.getElementById("startBtn").textContent = tRunning ? "Pause" : "Start";
 }
 
 function advancePhase() {
-  const p = PRESETS[currentPreset];
+  const exList = (activeWorkout.exerciseIds || []).map(id => getExerciseById(id));
   if (tPhase === "work") {
-    if (tStep + 1 < p.list.length) {
+    if (tStep + 1 < exList.length) {
       tPhase = "rest";
-      tSec = p.rest;
+      tSec = activeWorkout.rest;
       beep(440, 0.22);
-    } else if (tRound < p.rounds) {
+      speakText("Pause. Als Nächstes: " + exList[tStep + 1].name);
+    } else if (tRound < activeWorkout.rounds) {
       tPhase = "roundRest";
-      tSec = p.roundRest;
+      tSec = activeWorkout.roundRest;
       beep(520, 0.3);
+      speakText("Runde geschafft. Rundenpause.");
     } else {
       tPhase = "done";
       tSec = 0;
       tRunning = false;
       clearInterval(tInterval);
       beep(880, 0.45);
+      speakText("Training geschafft! Stark gemacht.");
+      logCompletedWorkout(true);
     }
   } else if (tPhase === "rest") {
     tStep++;
     tPhase = "work";
-    tSec = p.work;
+    tSec = activeWorkout.work;
     beep(780, 0.22);
+    speakText("Los: " + exList[tStep].name);
   } else if (tPhase === "roundRest") {
     tRound++;
     tStep = 0;
     tPhase = "work";
-    tSec = p.work;
+    tSec = activeWorkout.work;
     beep(780, 0.25);
+    speakText("Runde " + tRound + ". Los: " + exList[0].name);
   }
   updateTimerUI();
 }
@@ -673,12 +1005,20 @@ function toggleTimer() {
   if (tRunning) {
     tRunning = false;
     clearInterval(tInterval);
+    stopSpeech();
   } else {
     tRunning = true;
+    const exList = (activeWorkout.exerciseIds || []).map(id => getExerciseById(id));
+    if (tPhase === "work" && tSec === activeWorkout.work && tStep === 0 && tRound === 1) {
+      speakText("Start mit " + (exList[0] ? exList[0].name : "Übung 1"));
+    }
     beep(720, 0.12);
     tInterval = setInterval(() => {
       if (tSec > 1) {
         tSec--;
+        if (tSec === 3) speakText("Drei");
+        else if (tSec === 2) speakText("Zwei");
+        else if (tSec === 1) speakText("Eins");
         if (tSec <= 3) beep(540, 0.08);
         updateTimerUI();
       } else {
@@ -696,17 +1036,268 @@ function skipPhase() {
 
 function resetTimer() {
   clearInterval(tInterval);
+  stopSpeech();
   tRunning = false;
   tPhase = "work";
   tRound = 1;
   tStep = 0;
-  tSec = PRESETS[currentPreset].work;
+  if (!activeWorkout) activeWorkout = getWorkoutById("baustein-a-w1");
+  tSec = activeWorkout.work;
   updateTimerUI();
 }
 
-renderPlan();
-renderGuide();
-resetTimer();
+function logCompletedWorkout(silent) {
+  state.completedLog = state.completedLog || [];
+  state.completedLog.push({
+    date: new Date().toLocaleDateString("de-DE"),
+    title: activeWorkout ? activeWorkout.title : "Training"
+  });
+  saveState();
+  if (!silent) alert("Einheit im Verlauf gezählt: " + (activeWorkout ? activeWorkout.title : "Training"));
+}
+
+// EXERCISE CATALOG TAB
+function filterGuideCat(cat, btn) {
+  activeGuideCat = cat;
+  document.querySelectorAll("#view-guide .filter-row .chip").forEach(c => c.classList.remove("active"));
+  btn.classList.add("active");
+  renderGuide();
+}
+
+function renderGuide() {
+  const q = (document.getElementById("guideSearch").value || "").toLowerCase().trim();
+  const cont = document.getElementById("guideContainer");
+  const list = (db.exercises || []).filter(ex => {
+    const catOk = activeGuideCat === "all" || ex.category === activeGuideCat;
+    const textOk = !q || ex.name.toLowerCase().includes(q) || ex.tip.toLowerCase().includes(q);
+    return catOk && textOk;
+  });
+
+  if (list.length === 0) {
+    cont.innerHTML = `<div class="card"><div class="muted">Keine Übung für diesen Filter gefunden.</div></div>`;
+    return;
+  }
+
+  cont.innerHTML = list.map(ex => `
+    <div class="card">
+      <div class="card-title">
+        <span>${ex.name}</span>
+        <span class="badge badge-a">${ex.category}</span>
+      </div>
+      <div class="ex-tip">${ex.tip}</div>
+    </div>
+  `).join("");
+}
+
+// STATS, SVG WEIGHT CHART, REMINDERS & BACKUP
+function updateStatsUI() {
+  const doneCount = Object.values(state.doneDays).filter(Boolean).length;
+  const pct = Math.round((doneCount / PLAN.length) * 100);
+  document.getElementById("headerProgress").textContent = `${doneCount} / ${PLAN.length} Tage`;
+  document.getElementById("pctLabel").textContent = pct + "%";
+  document.getElementById("progressFill").style.width = pct + "%";
+
+  document.getElementById("statDays").textContent = doneCount;
+  document.getElementById("statTotalWorkouts").textContent = doneCount + (state.completedLog || []).length;
+
+  const weights = state.weights && state.weights.length ? state.weights : [{ date: "Start", val: 134.0 }];
+  const lastW = Number(weights[weights.length - 1].val);
+  const firstW = Number(weights[0].val);
+  const bmi = lastW / (1.93 * 1.93);
+  document.getElementById("statWeight").textContent = lastW.toFixed(1);
+  document.getElementById("statBmi").textContent = "BMI " + bmi.toFixed(1);
+
+  const diff = lastW - firstW;
+  const diffStr = diff === 0 ? "Start: " + firstW.toFixed(1) + " kg" : (diff > 0 ? "+" : "") + diff.toFixed(1) + " kg";
+  document.getElementById("weightDeltaPill").textContent = diffStr;
+
+  renderWeightChart(weights);
+  renderWeights(weights);
+}
+
+function renderWeightChart(weights) {
+  const wrap = document.getElementById("weightChartWrap");
+  if (!wrap) return;
+  if (weights.length < 2) {
+    wrap.innerHTML = `<div class="muted" style="font-size:0.78rem; padding:6px 0;">Trage deinen nächsten Messwert ein, um die Verlaufskurve zu sehen.</div>`;
+    return;
+  }
+  const vals = weights.map(w => Number(w.val));
+  const minV = Math.min(...vals) - 0.8;
+  const maxV = Math.max(...vals) + 0.8;
+  const range = Math.max(1, maxV - minV);
+  const W = 320, H = 110, padX = 16, padY = 14;
+
+  const pts = vals.map((v, i) => {
+    const x = padX + (i / (vals.length - 1)) * (W - 2 * padX);
+    const y = H - padY - ((v - minV) / range) * (H - 2 * padY);
+    return [x.toFixed(1), y.toFixed(1)];
+  });
+  const poly = pts.map(p => p.join(",")).join(" ");
+  const circles = pts.map(p => `<circle cx="${p[0]}" cy="${p[1]}" r="3.5" fill="#10B981" />`).join("");
+
+  wrap.innerHTML = `
+    <svg viewBox="0 0 ${W} ${H}" style="width:100%; height:110px; background:#202636; border-radius:10px; display:block;">
+      <polyline fill="none" stroke="#10B981" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" points="${poly}" />
+      ${circles}
+    </svg>
+  `;
+}
+
+function addWeight() {
+  const inp = document.getElementById("weightInput");
+  const v = parseFloat(inp.value);
+  if (isNaN(v) || v < 40 || v > 300) return;
+  const today = new Date().toLocaleDateString("de-DE");
+  state.weights.push({ date: today, val: Number(v.toFixed(1)) });
+  inp.value = "";
+  saveState();
+}
+
+function deleteWeight(idx) {
+  if (state.weights.length <= 1) return;
+  state.weights.splice(idx, 1);
+  saveState();
+}
+
+function renderWeights(weights) {
+  const el = document.getElementById("weightList");
+  if (!el) return;
+  const indexed = weights.map((w, idx) => ({ w, idx })).reverse().slice(0, 8);
+  el.innerHTML = indexed.map(({ w, idx }) => `
+    <div class="weight-row">
+      <span>${w.date}</span>
+      <div>
+        <strong>${Number(w.val).toFixed(1)} kg</strong>
+        ${idx > 0 ? `<button class="chip" style="margin-left:8px; padding:2px 8px;" onclick="deleteWeight(${idx})">&times;</button>` : ''}
+      </div>
+    </div>
+  `).join("");
+}
+
+// REMINDERS
+function syncReminderUI() {
+  const r = state.reminder || { enabled: false, time: "10:00", days: [1, 3, 5, 7] };
+  const btn = document.getElementById("remToggleBtn");
+  btn.textContent = r.enabled ? "AN (Aktiv)" : "AUS";
+  btn.style.borderColor = r.enabled ? "var(--accent)" : "var(--border)";
+  btn.style.color = r.enabled ? "var(--accent)" : "var(--text)";
+  document.getElementById("remTimeInput").value = r.time || "10:00";
+  document.querySelectorAll("#dowRow .dow-chip").forEach(chip => {
+    const d = parseInt(chip.getAttribute("data-d"), 10);
+    chip.classList.toggle("active", (r.days || []).includes(d));
+  });
+}
+
+function toggleReminderState() {
+  state.reminder.enabled = !state.reminder.enabled;
+  syncReminderUI();
+}
+
+function toggleDow(chip) {
+  chip.classList.toggle("active");
+}
+
+function saveReminders() {
+  const timeStr = document.getElementById("remTimeInput").value || "10:00";
+  const parts = timeStr.split(":");
+  const hour = parseInt(parts[0], 10) || 10;
+  const minute = parseInt(parts[1], 10) || 0;
+  const days = Array.from(document.querySelectorAll("#dowRow .dow-chip.active"))
+    .map(c => parseInt(c.getAttribute("data-d"), 10));
+
+  state.reminder = { enabled: !!state.reminder.enabled, time: timeStr, days };
+  saveState();
+
+  if (window.AndroidBridge && typeof window.AndroidBridge.scheduleReminders === "function") {
+    window.AndroidBridge.scheduleReminders(state.reminder.enabled, hour, minute, days.join(","));
+  } else {
+    alert("Erinnerungs-Einstellungen gespeichert.");
+  }
+}
+
+function testNotification() {
+  if (window.AndroidBridge && typeof window.AndroidBridge.sendTestNotification === "function") {
+    window.AndroidBridge.sendTestNotification();
+  } else {
+    alert("Test-Benachrichtigung funktioniert direkt in der installierten Android-APK.");
+  }
+}
+
+// DB SETTINGS & BACKUP
+function syncDbSettingsUI() {
+  document.getElementById("dbUrlInput").value = state.dbUrl || DEFAULT_DB_URL;
+  document.getElementById("dbTokenInput").value = state.dbToken || "";
+}
+
+function saveDbSettings() {
+  state.dbUrl = (document.getElementById("dbUrlInput").value || DEFAULT_DB_URL).trim();
+  state.dbToken = (document.getElementById("dbTokenInput").value || "").trim();
+  saveState();
+  syncOnlineDb(true);
+}
+
+function exportBackup() {
+  const payload = JSON.stringify(state, null, 2);
+  if (window.AndroidBridge && typeof window.AndroidBridge.exportBackupFile === "function") {
+    window.AndroidBridge.exportBackupFile(payload);
+  } else if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(payload).then(() => alert("Backup in Zwischenablage kopiert!"));
+  }
+}
+
+function importBackup() {
+  if (window.AndroidBridge && typeof window.AndroidBridge.importBackupFile === "function") {
+    window.AndroidBridge.importBackupFile();
+  } else {
+    const raw = prompt("Backup-JSON hier einfügen:");
+    if (raw) window.onNativeBackupImported(raw);
+  }
+}
+
+window.onNativeBackupImported = function(jsonStr) {
+  try {
+    const parsed = JSON.parse(jsonStr);
+    if (!parsed || typeof parsed !== "object") throw new Error("Ungültige Datei");
+    state = Object.assign(loadState(), parsed);
+    saveState();
+    renderAll();
+    alert("Backup erfolgreich wiederhergestellt!");
+  } catch (e) {
+    alert("Backup konnte nicht geladen werden: " + e.message);
+  }
+};
+
+function resetAll() {
+  if (!confirm("Wirklich alle abgehakten Tage, eigenen Workouts und Einträge löschen?")) return;
+  localStorage.removeItem(STORAGE_KEY);
+  state = loadState();
+  renderAll();
+}
+
+function switchTab(name, btn) {
+  document.querySelectorAll(".view").forEach(v => v.classList.remove("active"));
+  document.getElementById("view-" + name).classList.add("active");
+  document.querySelectorAll("nav button").forEach(b => b.classList.remove("active"));
+  if (btn) btn.classList.add("active");
+  window.scrollTo(0, 0);
+}
+
+function renderAll() {
+  renderPlan();
+  renderWorkouts();
+  renderGuide();
+  syncToggleButtons();
+  syncReminderUI();
+  syncDbSettingsUI();
+  updateStatsUI();
+  if (!activeWorkout) {
+    activeWorkout = getWorkoutById("baustein-a-w1");
+    resetTimer();
+  }
+}
+
+initDatabase();
 </script>
 </body>
 </html>
