@@ -1,0 +1,712 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="theme-color" content="#0F1117">
+<title>Neujahrs-Fit</title>
+<style>
+  :root {
+    --bg: #0F1117;
+    --card: #181C26;
+    --card-2: #202636;
+    --border: #2B3347;
+    --text: #F1F5F9;
+    --muted: #94A3B8;
+    --accent: #10B981;
+    --accent-dim: rgba(16, 185, 129, 0.14);
+    --blue: #38BDF8;
+    --blue-dim: rgba(56, 189, 248, 0.14);
+    --amber: #F59E0B;
+    --amber-dim: rgba(245, 158, 11, 0.14);
+    --danger: #EF4444;
+    --radius: 14px;
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html, body {
+    margin: 0; padding: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    line-height: 1.45;
+    overscroll-behavior: none;
+  }
+  body { padding-bottom: 84px; }
+
+  header {
+    position: sticky; top: 0; z-index: 20;
+    background: rgba(15, 17, 23, 0.94);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--border);
+    padding: 14px 16px 12px;
+  }
+  .header-row { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+  h1 { margin: 0; font-size: 1.2rem; font-weight: 700; letter-spacing: -0.01em; }
+  .subtitle { font-size: 0.78rem; color: var(--muted); margin-top: 2px; }
+  .pill {
+    font-size: 0.72rem; font-weight: 600; padding: 4px 10px; border-radius: 999px;
+    background: var(--accent-dim); color: var(--accent); border: 1px solid rgba(16,185,129,0.3);
+    white-space: nowrap;
+  }
+
+  main { padding: 14px 14px 20px; max-width: 680px; margin: 0 auto; }
+  .view { display: none; }
+  .view.active { display: block; }
+
+  .card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 14px;
+    margin-bottom: 12px;
+  }
+  .card-title { font-size: 1rem; font-weight: 700; margin: 0 0 6px; display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+  .muted { color: var(--muted); font-size: 0.85rem; }
+
+  .progress-wrap { margin-top: 10px; }
+  .progress-bar { height: 8px; background: var(--card-2); border-radius: 999px; overflow: hidden; }
+  .progress-fill { height: 100%; background: var(--accent); width: 0%; transition: width 0.3s ease; }
+
+  .filter-row { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 6px; margin-bottom: 10px; }
+  .chip {
+    background: var(--card); color: var(--muted); border: 1px solid var(--border);
+    border-radius: 999px; padding: 7px 13px; font-size: 0.8rem; font-weight: 600; cursor: pointer;
+    white-space: nowrap;
+  }
+  .chip.active { background: var(--accent-dim); color: var(--accent); border-color: var(--accent); }
+
+  .day-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    margin-bottom: 10px;
+    overflow: hidden;
+  }
+  .day-card.done { border-color: rgba(16, 185, 129, 0.55); }
+  .day-header {
+    padding: 13px 14px;
+    display: flex; justify-content: space-between; align-items: center; gap: 10px;
+    cursor: pointer; user-select: none;
+  }
+  .day-date { font-size: 0.76rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.03em; }
+  .day-title { font-size: 0.96rem; font-weight: 700; margin-top: 2px; }
+  .badge {
+    font-size: 0.7rem; font-weight: 700; padding: 4px 8px; border-radius: 8px;
+    white-space: nowrap;
+  }
+  .badge-a { background: var(--accent-dim); color: var(--accent); }
+  .badge-b { background: var(--blue-dim); color: var(--blue); }
+  .badge-rest { background: var(--amber-dim); color: var(--amber); }
+
+  .day-body { display: none; padding: 0 14px 14px; border-top: 1px solid var(--border); }
+  .day-card.open .day-body { display: block; }
+
+  .ex-item {
+    display: flex; align-items: flex-start; gap: 10px;
+    padding: 10px 0; border-bottom: 1px solid rgba(255,255,255,0.05);
+  }
+  .ex-item:last-of-type { border-bottom: none; }
+  .ex-item input[type="checkbox"] {
+    width: 22px; height: 22px; margin-top: 2px; accent-color: var(--accent); flex-shrink: 0;
+  }
+  .ex-name { font-weight: 600; font-size: 0.92rem; }
+  .ex-tip { font-size: 0.8rem; color: var(--muted); margin-top: 3px; }
+  .ex-item.checked .ex-name { text-decoration: line-through; color: var(--muted); }
+
+  .btn-row { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 12px; }
+  button.btn {
+    border: none; border-radius: 10px; padding: 11px 14px;
+    font-size: 0.88rem; font-weight: 700; cursor: pointer;
+    flex: 1; min-width: 120px;
+  }
+  .btn-primary { background: var(--accent); color: #052E1E; }
+  .btn-secondary { background: var(--card-2); color: var(--text); border: 1px solid var(--border); }
+  .btn-danger { background: rgba(239, 68, 68, 0.16); color: #FCA5A5; border: 1px solid rgba(239, 68, 68, 0.35); }
+
+  textarea, input[type="number"], input[type="text"] {
+    width: 100%; background: var(--card-2); color: var(--text);
+    border: 1px solid var(--border); border-radius: 10px;
+    padding: 10px 12px; font-size: 0.9rem; font-family: inherit;
+  }
+  textarea { resize: vertical; min-height: 62px; margin-top: 10px; }
+
+  /* Timer */
+  .timer-box { text-align: center; padding: 18px 12px; }
+  .timer-phase {
+    display: inline-block; font-size: 0.82rem; font-weight: 800; letter-spacing: 0.08em;
+    text-transform: uppercase; padding: 5px 14px; border-radius: 999px;
+    background: var(--accent-dim); color: var(--accent);
+  }
+  .timer-phase.rest { background: var(--amber-dim); color: var(--amber); }
+  .timer-phase.done { background: var(--blue-dim); color: var(--blue); }
+  .timer-digits { font-size: 4.2rem; font-weight: 800; font-variant-numeric: tabular-nums; margin: 10px 0 4px; letter-spacing: -0.03em; }
+  .timer-ex { font-size: 1.05rem; font-weight: 700; margin-bottom: 4px; }
+  .timer-next { font-size: 0.82rem; color: var(--muted); min-height: 20px; }
+  .timer-meta { display: flex; justify-content: center; gap: 16px; margin-top: 12px; font-size: 0.82rem; color: var(--muted); }
+
+  .preset-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 12px; }
+  .preset-btn {
+    background: var(--card-2); color: var(--text); border: 1px solid var(--border);
+    border-radius: 12px; padding: 11px 10px; text-align: left; cursor: pointer;
+  }
+  .preset-btn.active { border-color: var(--accent); background: var(--accent-dim); }
+  .preset-btn strong { display: block; font-size: 0.88rem; }
+  .preset-btn span { font-size: 0.74rem; color: var(--muted); }
+
+  .stat-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 12px; }
+  .stat-box { background: var(--card-2); border-radius: 12px; padding: 12px 8px; text-align: center; }
+  .stat-val { font-size: 1.35rem; font-weight: 800; color: var(--accent); }
+  .stat-lbl { font-size: 0.72rem; color: var(--muted); margin-top: 2px; }
+
+  .weight-row { display: flex; justify-content: space-between; padding: 8px 0; border-bottom: 1px solid rgba(255,255,255,0.06); font-size: 0.88rem; }
+  .weight-row:last-child { border-bottom: none; }
+
+  /* Bottom Nav */
+  nav {
+    position: fixed; bottom: 0; left: 0; right: 0; z-index: 30;
+    background: #131722;
+    border-top: 1px solid var(--border);
+    display: grid; grid-template-columns: repeat(4, 1fr);
+    padding: 6px 4px 10px;
+  }
+  nav button {
+    background: none; border: none; color: var(--muted);
+    display: flex; flex-direction: column; align-items: center; gap: 3px;
+    font-size: 0.72rem; font-weight: 600; padding: 6px 2px; cursor: pointer;
+  }
+  nav button .ico { font-size: 1.25rem; line-height: 1; }
+  nav button.active { color: var(--accent); }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-row">
+    <div>
+      <h1>Neujahrs-Fit</h1>
+      <div class="subtitle">193 cm &middot; Fliesen- &amp; Gelenkschonend</div>
+    </div>
+    <div class="pill" id="headerProgress">0 / 17 Tage</div>
+  </div>
+</header>
+
+<main>
+  <!-- TAB 1: PLAN -->
+  <section id="view-plan" class="view active">
+    <div class="card">
+      <div class="card-title">
+        <span>Start-Plan (1. &ndash; 17. Jan. 2027)</span>
+        <span class="muted" id="pctLabel">0%</span>
+      </div>
+      <div class="muted">Saubere Turnschuhe auf Fliesen tragen. Stuhl immer an die Wand stellen.</div>
+      <div class="progress-wrap">
+        <div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
+      </div>
+    </div>
+
+    <div class="filter-row">
+      <button class="chip active" onclick="filterWeeks('all', this)">Alle Tage</button>
+      <button class="chip" onclick="filterWeeks('start', this)">Neujahr (1.&ndash;3. Jan)</button>
+      <button class="chip" onclick="filterWeeks('w1', this)">Woche 1 (4.&ndash;10. Jan)</button>
+      <button class="chip" onclick="filterWeeks('w2', this)">Woche 2 (11.&ndash;17. Jan)</button>
+    </div>
+
+    <div id="daysContainer"></div>
+  </section>
+
+  <!-- TAB 2: TIMER -->
+  <section id="view-timer" class="view">
+    <div class="card">
+      <div class="card-title">
+        <span>Intervall-Timer</span>
+        <button class="chip" id="soundToggle" onclick="toggleSound()">Ton: AN</button>
+      </div>
+      <div class="preset-grid">
+        <button class="preset-btn active" id="pre-a1" onclick="selectPreset('a1')">
+          <strong>Baustein A (W1)</strong>
+          <span>30s / 30s &middot; 2 Runden</span>
+        </button>
+        <button class="preset-btn" id="pre-a2" onclick="selectPreset('a2')">
+          <strong>Baustein A (W2)</strong>
+          <span>40s / 30s &middot; 3 Runden</span>
+        </button>
+        <button class="preset-btn" id="pre-b1" onclick="selectPreset('b1')">
+          <strong>Baustein B (W1)</strong>
+          <span>45s / 15s &middot; 3 Runden</span>
+        </button>
+        <button class="preset-btn" id="pre-b2" onclick="selectPreset('b2')">
+          <strong>Baustein B (W2)</strong>
+          <span>45s / 15s &middot; 4 Runden</span>
+        </button>
+      </div>
+
+      <div class="timer-box">
+        <div class="timer-phase" id="timerPhase">BEREIT</div>
+        <div class="timer-digits" id="timerDigits">00:30</div>
+        <div class="timer-ex" id="timerEx">T&uuml;rrahmen-Rudern</div>
+        <div class="timer-next" id="timerNext">Danach: Good Mornings im Stehen</div>
+        <div class="timer-meta">
+          <span id="timerRound">Runde 1 / 2</span>
+          <span id="timerStep">&Uuml;bung 1 / 5</span>
+        </div>
+      </div>
+
+      <div class="btn-row">
+        <button class="btn btn-primary" id="startBtn" onclick="toggleTimer()">Start</button>
+        <button class="btn btn-secondary" onclick="skipPhase()">Weiter &raquo;</button>
+        <button class="btn btn-secondary" onclick="resetTimer()">Reset</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title"><span>Freies Training protokollieren</span></div>
+      <div class="muted">Auch nach dem 17. Januar kannst du jede Einheit direkt als erledigt z&auml;hlen.</div>
+      <div class="btn-row">
+        <button class="btn btn-secondary" onclick="logFreeSession('Baustein A (Rücken & Kraft)')">+ Baustein A</button>
+        <button class="btn btn-secondary" onclick="logFreeSession('Baustein B (Fliesen-Ausdauer)')">+ Baustein B</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- TAB 3: ÜBUNGEN -->
+  <section id="view-guide" class="view">
+    <div class="card">
+      <div class="card-title"><span>Fliesen- &amp; 193-cm-Check</span></div>
+      <div class="muted">
+        &bull; <strong>Schuhe:</strong> Ged&auml;mpfte Turnschuhe f&uuml;r Grip &amp; Gelenkschutz.<br>
+        &bull; <strong>Kein Rutschen:</strong> Keine Socken-&Uuml;bungen; Stuhl immer direkt an die Wand.<br>
+        &bull; <strong>Aufrichtung:</strong> Bei langen Hebeln lieber kleinere Bewegung mit geradem R&uuml;cken statt Rundr&uuml;cken.
+      </div>
+    </div>
+    <div id="guideContainer"></div>
+  </section>
+
+  <!-- TAB 4: VERLAUF -->
+  <section id="view-stats" class="view">
+    <div class="stat-grid">
+      <div class="stat-box">
+        <div class="stat-val" id="statDays">0</div>
+        <div class="stat-lbl">Plan-Tage</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-val" id="statFree">0</div>
+        <div class="stat-lbl">Freie Einheiten</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-val" id="statWeight">134.0</div>
+        <div class="stat-lbl">Aktuell (kg)</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title"><span>Gewicht eintragen</span></div>
+      <div class="muted">Startwert: 134,0 kg bei 193 cm. Einmal pro Woche morgens reicht v&ouml;llig.</div>
+      <div class="btn-row" style="align-items:center;">
+        <input type="number" step="0.1" id="weightInput" placeholder="z. B. 133.2" style="flex:2;">
+        <button class="btn btn-primary" onclick="addWeight()" style="flex:1; min-width:90px;">Speichern</button>
+      </div>
+      <div id="weightList" style="margin-top:10px;"></div>
+    </div>
+
+    <div class="card">
+      <div class="card-title"><span>Backup &amp; Zur&uuml;cksetzen</span></div>
+      <div class="muted">Alle Daten bleiben offline auf deinem Handy gespeichert.</div>
+      <div class="btn-row">
+        <button class="btn btn-secondary" onclick="exportBackup()">Backup kopieren</button>
+        <button class="btn btn-danger" onclick="resetAll()">Alles l&ouml;schen</button>
+      </div>
+    </div>
+  </section>
+</main>
+
+<nav>
+  <button class="active" onclick="switchTab('plan', this)"><span class="ico">&#128197;</span><span>Plan</span></button>
+  <button onclick="switchTab('timer', this)"><span class="ico">&#9201;</span><span>Timer</span></button>
+  <button onclick="switchTab('guide', this)"><span class="ico">&#128170;</span><span>&Uuml;bungen</span></button>
+  <button onclick="switchTab('stats', this)"><span class="ico">&#128200;</span><span>Verlauf</span></button>
+</nav>
+
+<script>
+const EXERCISES_A = [
+  { name: "Türrahmen-Rudern", tip: "193 cm: Etwas höher als Brustmitte greifen, Füße nicht zu weit vor. Erst Schulterblätter zusammenziehen." },
+  { name: "Good Mornings im Stehen", tip: "193 cm: Knie leicht gebeugt, Po nach hinten. Kleiner Hüftwinkel reicht – stoppen bevor der Rücken rund wird." },
+  { name: "Box-Squats (hohe Sitzfläche)", tip: "Hohes Sofa oder Stuhl direkt an der Wand (rutscht nicht auf Fliesen). Kurz antippen, über Fersen hochdrücken." },
+  { name: "Wand-Engel (Wall Angels)", tip: "Füße etwas weiter von der Wand weg, bis unterer Rücken & Hinterkopf anliegen. Arme langsam W zu Y schieben." },
+  { name: "Wand-Liegestütze", tip: "Hände etwas breiter auf Schulterhöhe, Körper wie ein Brett anspannen, Hüfte nicht durchhängen lassen." }
+];
+
+const EXERCISES_B = [
+  { name: "Zügiges Marschieren mit Armeinsatz", tip: "Aufrecht bleiben, Knie moderat heben, angewinkelte Arme aktiv mitschwingen." },
+  { name: "Step-Touches mit Oberkörper-Drehung", tip: "Große Schritte seitwärts, Drehung bewusst aus der Brustwirbelsäule statt aus dem unteren Rücken." },
+  { name: "Schattenboxen im Stand", tip: "193 cm: Etwas breiterer, stabiler Stand mit leicht gebeugten Knien. Bauch fest, zügig nach vorne boxen." },
+  { name: "Halbe Kniebeuge + Arme hoch", tip: "Nur flach in die Knie gehen, beim Aufrichten Arme kontrolliert Richtung Decke strecken (kein Hohlkreuz)." }
+];
+
+const PLAN = [
+  { id: "2027-01-01", week: "start", date: "Fr, 1. Jan (Neujahr)", title: "Baustein A: Rücken & Kraft", type: "a", rounds: "2 Durchgänge · 30s/30s", preset: "a1", items: EXERCISES_A },
+  { id: "2027-01-02", week: "start", date: "Sa, 2. Jan", title: "Aktive Erholung / Spaziergang", type: "rest", rounds: "15–20 Min. locker gehen", items: [{ name: "15–20 Min. frische Luft oder lockeres Dehnen", tip: "Gelenke bewegen ohne Leistungsdruck." }] },
+  { id: "2027-01-03", week: "start", date: "So, 3. Jan", title: "Baustein B: Fliesen-Ausdauer", type: "b", rounds: "3 Runden · 45s/15s", preset: "b1", items: EXERCISES_B },
+
+  { id: "2027-01-04", week: "w1", date: "Mo, 4. Jan", title: "Baustein A: Rücken & Kraft", type: "a", rounds: "2–3 Durchgänge · 30s/30s", preset: "a1", items: EXERCISES_A },
+  { id: "2027-01-05", week: "w1", date: "Di, 5. Jan", title: "Spaziergang / Erholung", type: "rest", rounds: "15–30 Min. Schritte sammeln", items: [{ name: "Zügiger Spaziergang (15–30 Min.)", tip: "Fördert Fettstoffwechsel & Regeneration." }] },
+  { id: "2027-01-06", week: "w1", date: "Mi, 6. Jan", title: "Baustein B: Fliesen-Ausdauer", type: "b", rounds: "3 Runden · 45s/15s", preset: "b1", items: EXERCISES_B },
+  { id: "2027-01-07", week: "w1", date: "Do, 7. Jan", title: "Regenerationstag", type: "rest", rounds: "Pause für Sehnen & Gelenke", items: [{ name: "Bewusste Pause & genug Wasser trinken", tip: "Der Körper baut die Kraft in der Pause auf." }] },
+  { id: "2027-01-08", week: "w1", date: "Fr, 8. Jan", title: "Baustein A: Rücken & Kraft", type: "a", rounds: "2–3 Durchgänge · 30s/30s", preset: "a1", items: EXERCISES_A },
+  { id: "2027-01-09", week: "w1", date: "Sa, 9. Jan", title: "Spaziergang / Erholung", type: "rest", rounds: "20–30 Min. locker gehen", items: [{ name: "Lockerer Spaziergang", tip: "Schultern entspannt lassen, gleichmäßig atmen." }] },
+  { id: "2027-01-10", week: "w1", date: "So, 10. Jan", title: "Baustein B: Fliesen-Ausdauer", type: "b", rounds: "3 Runden · 45s/15s", preset: "b1", items: EXERCISES_B },
+
+  { id: "2027-01-11", week: "w2", date: "Mo, 11. Jan", title: "Baustein A: Rücken & Kraft (W2)", type: "a", rounds: "3 Durchgänge · 35–40s/30s", preset: "a2", items: EXERCISES_A },
+  { id: "2027-01-12", week: "w2", date: "Di, 12. Jan", title: "Spaziergang / Erholung", type: "rest", rounds: "20–30 Min. zügig gehen", items: [{ name: "Zügiger Spaziergang (20–30 Min.)", tip: "Gutes Tempo, bei dem man noch reden kann." }] },
+  { id: "2027-01-13", week: "w2", date: "Mi, 13. Jan", title: "Baustein B: Fliesen-Ausdauer (W2)", type: "b", rounds: "3–4 Runden · 45s/15s", preset: "b2", items: EXERCISES_B },
+  { id: "2027-01-14", week: "w2", date: "Do, 14. Jan", title: "Regenerationstag", type: "rest", rounds: "Pause & Mobilisation", items: [{ name: "Pause & kurz Rücken/Waden dehnen", tip: "Auf Knie- und Rückengefühl achten." }] },
+  { id: "2027-01-15", week: "w2", date: "Fr, 15. Jan", title: "Baustein A: Rücken & Kraft (W2)", type: "a", rounds: "3 Durchgänge · 35–40s/30s", preset: "a2", items: EXERCISES_A },
+  { id: "2027-01-16", week: "w2", date: "Sa, 16. Jan", title: "Spaziergang / Erholung", type: "rest", rounds: "20–30 Min. frische Luft", items: [{ name: "Spaziergang nach Tagesform", tip: "Locker bleiben." }] },
+  { id: "2027-01-17", week: "w2", date: "So, 17. Jan", title: "Baustein B: Fliesen-Ausdauer (W2)", type: "b", rounds: "4 Runden · 45s/15s", preset: "b2", items: EXERCISES_B }
+];
+
+const STORAGE_KEY = "neujahrsfit_state_v1";
+let state = loadState();
+let activeFilter = "all";
+
+function loadState() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (raw) return JSON.parse(raw);
+  } catch (e) {}
+  return {
+    checks: {},
+    notes: {},
+    doneDays: {},
+    weights: [{ date: "Start", val: 134.0 }],
+    freeSessions: []
+  };
+}
+function saveState() {
+  try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
+  updateHeaderAndStats();
+}
+
+function renderPlan() {
+  const cont = document.getElementById("daysContainer");
+  cont.innerHTML = "";
+  const list = PLAN.filter(d => activeFilter === "all" || d.week === activeFilter);
+  list.forEach((day, idx) => {
+    const isDone = !!state.doneDays[day.id];
+    const badgeClass = day.type === "a" ? "badge-a" : day.type === "b" ? "badge-b" : "badge-rest";
+    const badgeText = day.type === "a" ? "Baustein A" : day.type === "b" ? "Baustein B" : "Erholung";
+
+    const card = document.createElement("div");
+    card.className = "day-card" + (isDone ? " done" : "") + (idx === 0 && activeFilter === "all" ? " open" : "");
+    card.id = "card-" + day.id;
+
+    let itemsHtml = day.items.map((ex, i) => {
+      const key = day.id + "_" + i;
+      const checked = !!state.checks[key];
+      return `
+        <label class="ex-item ${checked ? 'checked' : ''}">
+          <input type="checkbox" ${checked ? 'checked' : ''} onchange="toggleCheck('${key}', '${day.id}', this)">
+          <div>
+            <div class="ex-name">${ex.name}</div>
+            <div class="ex-tip">${ex.tip}</div>
+          </div>
+        </label>
+      `;
+    }).join("");
+
+    const timerBtn = day.preset
+      ? `<button class="btn btn-secondary" onclick="openTimerFor('${day.preset}')">Timer starten</button>`
+      : "";
+
+    card.innerHTML = `
+      <div class="day-header" onclick="toggleCard('${day.id}')">
+        <div>
+          <div class="day-date">${day.date} ${isDone ? ' &middot; &#10004; Erledigt' : ''}</div>
+          <div class="day-title">${day.title}</div>
+          <div class="muted" style="font-size:0.78rem;">${day.rounds}</div>
+        </div>
+        <span class="badge ${badgeClass}">${badgeText}</span>
+      </div>
+      <div class="day-body">
+        ${itemsHtml}
+        <textarea placeholder="Notiz (z. B. Knie, Rücken, Gefühl)..." oninput="saveNote('${day.id}', this.value)">${state.notes[day.id] || ""}</textarea>
+        <div class="btn-row">
+          ${timerBtn}
+          <button class="btn ${isDone ? 'btn-secondary' : 'btn-primary'}" onclick="toggleDone('${day.id}')">
+            ${isDone ? 'Als offen markieren' : 'Tag abschließen'}
+          </button>
+        </div>
+      </div>
+    `;
+    cont.appendChild(card);
+  });
+  updateHeaderAndStats();
+}
+
+function toggleCard(id) {
+  const el = document.getElementById("card-" + id);
+  if (el) el.classList.toggle("open");
+}
+function filterWeeks(w, btn) {
+  activeFilter = w;
+  document.querySelectorAll(".filter-row .chip").forEach(c => c.classList.remove("active"));
+  btn.classList.add("active");
+  renderPlan();
+}
+function toggleCheck(key, dayId, cb) {
+  state.checks[key] = cb.checked;
+  cb.closest(".ex-item").classList.toggle("checked", cb.checked);
+  saveState();
+}
+function saveNote(dayId, val) {
+  state.notes[dayId] = val;
+  saveState();
+}
+function toggleDone(dayId) {
+  state.doneDays[dayId] = !state.doneDays[dayId];
+  saveState();
+  renderPlan();
+}
+function openTimerFor(presetKey) {
+  selectPreset(presetKey);
+  const timerBtn = document.querySelectorAll("nav button")[1];
+  switchTab("timer", timerBtn);
+}
+
+function updateHeaderAndStats() {
+  const doneCount = Object.values(state.doneDays).filter(Boolean).length;
+  const pct = Math.round((doneCount / PLAN.length) * 100);
+  document.getElementById("headerProgress").textContent = `${doneCount} / ${PLAN.length} Tage`;
+  document.getElementById("pctLabel").textContent = pct + "%";
+  document.getElementById("progressFill").style.width = pct + "%";
+  document.getElementById("statDays").textContent = doneCount;
+  document.getElementById("statFree").textContent = (state.freeSessions || []).length;
+  const lastW = state.weights && state.weights.length ? state.weights[state.weights.length - 1].val : 134.0;
+  document.getElementById("statWeight").textContent = Number(lastW).toFixed(1);
+  renderWeights();
+}
+
+// Guide tab
+function renderGuide() {
+  const cont = document.getElementById("guideContainer");
+  cont.innerHTML = `
+    <div class="card">
+      <div class="card-title"><span>Baustein A: Rücken &amp; Kraft</span><span class="badge badge-a">Kraft</span></div>
+      ${EXERCISES_A.map((e, i) => `<div style="padding:8px 0; border-bottom:1px solid rgba(255,255,255,0.05);"><strong>${i+1}. ${e.name}</strong><div class="ex-tip">${e.tip}</div></div>`).join("")}
+    </div>
+    <div class="card">
+      <div class="card-title"><span>Baustein B: Fliesen-Ausdauer</span><span class="badge badge-b">Ausdauer</span></div>
+      ${EXERCISES_B.map((e, i) => `<div style="padding:8px 0; border-bottom:1px solid rgba(255,255,255,0.05);"><strong>${i+1}. ${e.name}</strong><div class="ex-tip">${e.tip}</div></div>`).join("")}
+    </div>
+  `;
+}
+
+// Weight & Backup
+function addWeight() {
+  const inp = document.getElementById("weightInput");
+  const v = parseFloat(inp.value);
+  if (isNaN(v) || v < 40 || v > 300) return;
+  const today = new Date().toLocaleDateString("de-DE");
+  state.weights.push({ date: today, val: v });
+  inp.value = "";
+  saveState();
+}
+function renderWeights() {
+  const el = document.getElementById("weightList");
+  if (!el) return;
+  const list = [...(state.weights || [])].reverse().slice(0, 8);
+  el.innerHTML = list.map(w => `<div class="weight-row"><span>${w.date}</span><strong>${Number(w.val).toFixed(1)} kg</strong></div>`).join("");
+}
+function logFreeSession(label) {
+  state.freeSessions = state.freeSessions || [];
+  state.freeSessions.push({ date: new Date().toLocaleDateString("de-DE"), label });
+  saveState();
+  alert("Gespeichert: " + label);
+}
+function exportBackup() {
+  const data = JSON.stringify(state);
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(data).then(() => alert("Backup in Zwischenablage kopiert!"));
+  } else {
+    prompt("Backup kopieren:", data);
+  }
+}
+function resetAll() {
+  if (!confirm("Wirklich alle abgehakten Tage und Einträge löschen?")) return;
+  localStorage.removeItem(STORAGE_KEY);
+  state = loadState();
+  renderPlan();
+}
+
+// Navigation
+function switchTab(name, btn) {
+  document.querySelectorAll(".view").forEach(v => v.classList.remove("active"));
+  document.getElementById("view-" + name).classList.add("active");
+  document.querySelectorAll("nav button").forEach(b => b.classList.remove("active"));
+  if (btn) btn.classList.add("active");
+  window.scrollTo(0, 0);
+}
+
+// Interval Timer with Web Audio API
+const PRESETS = {
+  a1: { work: 30, rest: 30, roundRest: 60, rounds: 2, list: EXERCISES_A.map(e => e.name) },
+  a2: { work: 40, rest: 30, roundRest: 60, rounds: 3, list: EXERCISES_A.map(e => e.name) },
+  b1: { work: 45, rest: 15, roundRest: 60, rounds: 3, list: EXERCISES_B.map(e => e.name) },
+  b2: { work: 45, rest: 15, roundRest: 60, rounds: 4, list: EXERCISES_B.map(e => e.name) }
+};
+
+let currentPreset = "a1";
+let tRunning = false;
+let tInterval = null;
+let tPhase = "work"; // work | rest | roundRest | done
+let tRound = 1;
+let tStep = 0;
+let tSec = 30;
+let soundOn = true;
+let audioCtx = null;
+
+function beep(freq = 660, dur = 0.14) {
+  if (!soundOn) return;
+  try {
+    if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+    if (audioCtx.state === "suspended") audioCtx.resume();
+    const osc = audioCtx.createOscillator();
+    const gain = audioCtx.createGain();
+    osc.type = "sine";
+    osc.frequency.value = freq;
+    gain.gain.setValueAtTime(0.18, audioCtx.currentTime);
+    gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + dur);
+    osc.connect(gain);
+    gain.connect(audioCtx.destination);
+    osc.start();
+    osc.stop(audioCtx.currentTime + dur);
+  } catch (e) {}
+  if (navigator.vibrate) {
+    try { navigator.vibrate(dur > 0.2 ? 200 : 60); } catch (e) {}
+  }
+}
+
+function toggleSound() {
+  soundOn = !soundOn;
+  document.getElementById("soundToggle").textContent = "Ton: " + (soundOn ? "AN" : "AUS");
+}
+
+function selectPreset(key) {
+  currentPreset = key;
+  document.querySelectorAll(".preset-btn").forEach(b => b.classList.remove("active"));
+  document.getElementById("pre-" + key).classList.add("active");
+  resetTimer();
+}
+
+function formatTime(s) {
+  const m = Math.floor(s / 60);
+  const r = s % 60;
+  return String(m).padStart(2, "0") + ":" + String(r).padStart(2, "0");
+}
+
+function updateTimerUI() {
+  const p = PRESETS[currentPreset];
+  const phEl = document.getElementById("timerPhase");
+  document.getElementById("timerDigits").textContent = formatTime(tSec);
+  document.getElementById("timerRound").textContent = `Runde ${tRound} / ${p.rounds}`;
+  document.getElementById("timerStep").textContent = `Übung ${tStep + 1} / ${p.list.length}`;
+
+  if (tPhase === "work") {
+    phEl.textContent = tRunning ? "BELASTUNG" : "BEREIT";
+    phEl.className = "timer-phase";
+    document.getElementById("timerEx").textContent = p.list[tStep];
+    const nextName = tStep + 1 < p.list.length ? p.list[tStep + 1] : (tRound < p.rounds ? "Rundenpause" : "Fertig!");
+    document.getElementById("timerNext").textContent = "Danach: " + nextName;
+  } else if (tPhase === "rest") {
+    phEl.textContent = "PAUSE";
+    phEl.className = "timer-phase rest";
+    document.getElementById("timerEx").textContent = "Kurz durchatmen";
+    document.getElementById("timerNext").textContent = "Gleich: " + p.list[tStep + 1];
+  } else if (tPhase === "roundRest") {
+    phEl.textContent = "RUNDENPAUSE";
+    phEl.className = "timer-phase rest";
+    document.getElementById("timerEx").textContent = "1 Minute erholen";
+    document.getElementById("timerNext").textContent = `Nächste Runde: ${p.list[0]}`;
+  } else {
+    phEl.textContent = "FERTIG!";
+    phEl.className = "timer-phase done";
+    document.getElementById("timerEx").textContent = "Stark durchgezogen!";
+    document.getElementById("timerNext").textContent = "Vergiss nicht, den Tag abzuhaken.";
+  }
+  document.getElementById("startBtn").textContent = tRunning ? "Pause" : "Start";
+}
+
+function advancePhase() {
+  const p = PRESETS[currentPreset];
+  if (tPhase === "work") {
+    if (tStep + 1 < p.list.length) {
+      tPhase = "rest";
+      tSec = p.rest;
+      beep(440, 0.22);
+    } else if (tRound < p.rounds) {
+      tPhase = "roundRest";
+      tSec = p.roundRest;
+      beep(520, 0.3);
+    } else {
+      tPhase = "done";
+      tSec = 0;
+      tRunning = false;
+      clearInterval(tInterval);
+      beep(880, 0.45);
+    }
+  } else if (tPhase === "rest") {
+    tStep++;
+    tPhase = "work";
+    tSec = p.work;
+    beep(780, 0.22);
+  } else if (tPhase === "roundRest") {
+    tRound++;
+    tStep = 0;
+    tPhase = "work";
+    tSec = p.work;
+    beep(780, 0.25);
+  }
+  updateTimerUI();
+}
+
+function toggleTimer() {
+  if (tPhase === "done") resetTimer();
+  if (tRunning) {
+    tRunning = false;
+    clearInterval(tInterval);
+  } else {
+    tRunning = true;
+    beep(720, 0.12);
+    tInterval = setInterval(() => {
+      if (tSec > 1) {
+        tSec--;
+        if (tSec <= 3) beep(540, 0.08);
+        updateTimerUI();
+      } else {
+        advancePhase();
+      }
+    }, 1000);
+  }
+  updateTimerUI();
+}
+
+function skipPhase() {
+  if (tPhase === "done") return;
+  advancePhase();
+}
+
+function resetTimer() {
+  clearInterval(tInterval);
+  tRunning = false;
+  tPhase = "work";
+  tRound = 1;
+  tStep = 0;
+  tSec = PRESETS[currentPreset].work;
+  updateTimerUI();
+}
+
+renderPlan();
+renderGuide();
+resetTimer();
+</script>
+</body>
+</html>
