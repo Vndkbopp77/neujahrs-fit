@@ -1,7 +1,7 @@
 {
-  "version": "0.9.0",
+  "version": "0.9.5",
   "updatedAt": "2026-12-29",
-  "info": "Trainings-Datenbank (84 Übungen, 16 Workouts, mit und ohne Geräte)",
+  "info": "Offene deutsche Trainings-Datenbank (153 Übungen, 24 Workouts, mit & ohne Geräte)",
   "ladders": {
     "pull": [
       "schulterblatt-squeeze",
@@ -140,6 +140,116 @@
       "mat-childs-pose",
       "mat-knie-zur-brust",
       "mat-wirbelsaeulen-twist"
+    ],
+    "glutes_stand": [
+      "po-anspannen-stand",
+      "stand-kickbacks-puls",
+      "einbein-rdl-wand"
+    ],
+    "sumo_legs": [
+      "sumo-box-squat",
+      "sumo-kniebeuge",
+      "sumo-squat-waden"
+    ],
+    "side_core": [
+      "seitneigen-stand",
+      "stehender-side-crunch",
+      "wand-seitstuetz"
+    ],
+    "back_ext_stand": [
+      "y-t-w-stand",
+      "tisch-rudern-handtuch",
+      "schwimmer-stand"
+    ],
+    "cardio_low_5": [
+      "fersen-tippen-vor",
+      "v-step-ausdauer",
+      "low-impact-hampelmann"
+    ],
+    "cardio_low_6": [
+      "knie-zu-hand-taps",
+      "boxen-aufwaerts",
+      "holzhacker-stand"
+    ],
+    "arms_no_eq": [
+      "handflaechen-press",
+      "tisch-dips-sanft",
+      "wand-liegestuetz-eng"
+    ],
+    "mobility_extra": [
+      "fussgelenk-kreisen",
+      "brustwirbel-oeffner-wand",
+      "beinrueckseite-stuhl"
+    ],
+    "hinge_bands": [
+      "band-good-mornings",
+      "band-kreuzheben",
+      "band-pull-through"
+    ],
+    "core_bands": [
+      "band-pallof-press",
+      "band-woodchop",
+      "band-standing-crunch"
+    ],
+    "arms_bands": [
+      "band-trizeps-pushdown",
+      "band-hammer-curls",
+      "band-trizeps-ueberkopf"
+    ],
+    "back_bands_2": [
+      "band-latzug-stand",
+      "band-einarm-rudern",
+      "band-reverse-fly"
+    ],
+    "glutes_bands": [
+      "band-glute-kickback",
+      "band-abduktion-stand",
+      "band-sumo-squat"
+    ],
+    "chest_dumbbells": [
+      "kh-floor-press",
+      "kh-frontheben",
+      "kh-shrugs"
+    ],
+    "core_dumbbells": [
+      "kh-suitcase-hold",
+      "kh-seitneigen",
+      "kh-holzhacker"
+    ],
+    "legs_dumbbells_2": [
+      "kh-wadenheben",
+      "kh-sumo-squat",
+      "kh-split-squat"
+    ],
+    "back_dumbbells_2": [
+      "kh-reverse-fly",
+      "kh-pullover-stand",
+      "kh-renegade-tisch"
+    ],
+    "arms_dumbbells_2": [
+      "kh-bizeps-klassisch",
+      "kh-konzentrations-curl",
+      "kh-trizeps-ueberkopf"
+    ],
+    "glutes_mat": [
+      "mat-muschel",
+      "mat-seit-beinheben",
+      "mat-glute-bridge-marsch"
+    ],
+    "back_mat_2": [
+      "mat-kobra-sanft",
+      "mat-schwimmer",
+      "mat-w-heben-bauch"
+    ],
+    "core_mat_2": [
+      "mat-fersen-tippen",
+      "mat-seitstuetz-knie",
+      "mat-baeren-hold"
+    ],
+    "stretch_mat_2": [
+      "mat-nadel-oehr",
+      "mat-piriformis-dehnung",
+      "mat-hueftoeffner-knie"
     ]
   },
   "workouts": [
@@ -496,6 +606,186 @@
         "mat-glute-bridge",
         "mat-bird-dog",
         "mat-dead-bug",
+        "mat-childs-pose"
+      ]
+    },
+    {
+      "id": "ruecken-intensiv",
+      "title": "Rücken-Kraft Intensiv",
+      "emoji": "🦍",
+      "category": "Rücken",
+      "level": "Dynamisch angepasst",
+      "requiredEquipment": [],
+      "work": 40,
+      "rest": 20,
+      "roundRest": 60,
+      "rounds": 3,
+      "adaptLadders": [
+        "pull",
+        "back_ext_stand",
+        "hinge",
+        "posture"
+      ],
+      "exerciseIds": [
+        "tuerrahmen-rudern",
+        "y-t-w-stand",
+        "good-mornings",
+        "wand-engel"
+      ]
+    },
+    {
+      "id": "po-beine-gelenkfreundlich",
+      "title": "Beine & Po (Knie-freundlich)",
+      "emoji": "🍑",
+      "category": "Beine & Po",
+      "level": "Dynamisch angepasst",
+      "requiredEquipment": [],
+      "work": 35,
+      "rest": 25,
+      "roundRest": 60,
+      "rounds": 3,
+      "adaptLadders": [
+        "sumo_legs",
+        "glutes_stand",
+        "balance",
+        "cardio4"
+      ],
+      "exerciseIds": [
+        "sumo-box-squat",
+        "po-anspannen-stand",
+        "einbeinstand-wand",
+        "wadenheben-wand"
+      ]
+    },
+    {
+      "id": "cardio-fliesen-mix",
+      "title": "Cardio-Mix ohne Sprünge",
+      "emoji": "⚡",
+      "category": "Ausdauer",
+      "level": "Fettverbrennung im Stand",
+      "requiredEquipment": [],
+      "work": 45,
+      "rest": 15,
+      "roundRest": 60,
+      "rounds": 3,
+      "adaptLadders": [
+        "cardio_low_5",
+        "cardio3",
+        "cardio_low_6",
+        "cardio2"
+      ],
+      "exerciseIds": [
+        "v-step-ausdauer",
+        "schattenboxen",
+        "boxen-aufwaerts",
+        "step-touches-rotation"
+      ]
+    },
+    {
+      "id": "taille-rumpf-stand",
+      "title": "Taille & Rumpf im Stehen",
+      "emoji": "🛡️",
+      "category": "Rumpf & Haltung",
+      "level": "Ohne Bodenkontakt",
+      "requiredEquipment": [],
+      "work": 35,
+      "rest": 20,
+      "roundRest": 45,
+      "rounds": 3,
+      "adaptLadders": [
+        "core",
+        "side_core",
+        "hinge",
+        "posture"
+      ],
+      "exerciseIds": [
+        "stehendes-knieheben",
+        "seitneigen-stand",
+        "good-mornings",
+        "wand-engel"
+      ]
+    },
+    {
+      "id": "buero-nacken-komplett",
+      "title": "Schreibtisch- & Nacken-Kur",
+      "emoji": "🦒",
+      "category": "Dehnen & Mobilität",
+      "level": "10 Min. Haltungs-Reset",
+      "requiredEquipment": [],
+      "work": 35,
+      "rest": 10,
+      "roundRest": 30,
+      "rounds": 2,
+      "exerciseIds": [
+        "kinn-einziehen",
+        "nacken-seitneigung",
+        "brustwirbel-oeffner-wand",
+        "handgelenk-mobilisation",
+        "ruecken-aushaengen-tisch",
+        "atem-box-4444"
+      ]
+    },
+    {
+      "id": "band-ruecken-schultern",
+      "title": "Band: Rücken & Schultern",
+      "emoji": "🎗️",
+      "category": "Rücken",
+      "level": "Spezial: Widerstandsband",
+      "requiredEquipment": [
+        "bands"
+      ],
+      "work": 40,
+      "rest": 20,
+      "roundRest": 60,
+      "rounds": 3,
+      "exerciseIds": [
+        "band-latzug-stand",
+        "band-rudern-stand",
+        "band-face-pulls",
+        "band-reverse-fly",
+        "band-pallof-press"
+      ]
+    },
+    {
+      "id": "hantel-beine-rumpf",
+      "title": "Kurzhantel: Beine & Rumpf",
+      "emoji": "🏋️",
+      "category": "Beine & Po",
+      "level": "Spezial: Kurzhanteln",
+      "requiredEquipment": [
+        "dumbbells"
+      ],
+      "work": 40,
+      "rest": 25,
+      "roundRest": 60,
+      "rounds": 3,
+      "exerciseIds": [
+        "kh-sumo-squat",
+        "kh-rumaenisches-kreuzheben",
+        "kh-suitcase-hold",
+        "kh-wadenheben",
+        "kh-holzhacker"
+      ]
+    },
+    {
+      "id": "matte-stretch-entspannung",
+      "title": "Matten-Dehnen & Rücken-Ruhe",
+      "emoji": "🌙",
+      "category": "Dehnen & Mobilität",
+      "level": "Spezial: Fitnessmatte",
+      "requiredEquipment": [
+        "mat"
+      ],
+      "work": 45,
+      "rest": 10,
+      "roundRest": 30,
+      "rounds": 1,
+      "exerciseIds": [
+        "mat-katze-kuh",
+        "mat-nadel-oehr",
+        "mat-kobra-sanft",
+        "mat-piriformis-dehnung",
+        "mat-wirbelsaeulen-twist",
         "mat-childs-pose"
       ]
     }
@@ -1508,6 +1798,834 @@
       "easierId": "",
       "harderId": "",
       "tip": "In Rückenlage angewinkelte Knie sanft zu einer Seite ablegen, beide Schultern bleiben locker auf der Matte."
+    },
+    {
+      "id": "po-anspannen-stand",
+      "emoji": "🍑",
+      "name": "Stand-Kickbacks (klein)",
+      "category": "Beine & Po",
+      "equipment": "none",
+      "tier": 1,
+      "ladder": "glutes_stand",
+      "easierId": "",
+      "harderId": "stand-kickbacks-puls",
+      "tip": "Hände an Wand oder Stuhllehne, ein gestrecktes Bein kontrolliert nach hinten anheben und Po kurz anspannen."
+    },
+    {
+      "id": "stand-kickbacks-puls",
+      "emoji": "🦵",
+      "name": "Stand-Kickbacks mit Puls",
+      "category": "Beine & Po",
+      "equipment": "none",
+      "tier": 2,
+      "ladder": "glutes_stand",
+      "easierId": "po-anspannen-stand",
+      "harderId": "einbein-rdl-wand",
+      "tip": "Leicht an der Wand abstützen, Bein nach hinten strecken und oben 2 kleine kontrollierte Impulse setzen ohne Hohlkreuz."
+    },
+    {
+      "id": "einbein-rdl-wand",
+      "emoji": "🦩",
+      "name": "Standwaage (mit Wandhalt)",
+      "category": "Beine & Po",
+      "equipment": "none",
+      "tier": 3,
+      "ladder": "glutes_stand",
+      "easierId": "stand-kickbacks-puls",
+      "harderId": "",
+      "tip": "Mit einer Hand leicht an der Wand sichern, geraden Oberkörper vorbeugen während ein Bein gestreckt nach hinten steigt."
+    },
+    {
+      "id": "sumo-box-squat",
+      "emoji": "🪑",
+      "name": "Breite Box-Squats (Sumo)",
+      "category": "Beine & Po",
+      "equipment": "none",
+      "tier": 1,
+      "ladder": "sumo_legs",
+      "easierId": "",
+      "harderId": "sumo-kniebeuge",
+      "tip": "Weiter Stand, Fußspitzen leicht nach außen, Po kontrolliert zum Stuhl absenken – entlastet die Knie und fordert die Innenseiten."
+    },
+    {
+      "id": "sumo-kniebeuge",
+      "emoji": "🏋️",
+      "name": "Breite Sumo-Kniebeuge",
+      "category": "Beine & Po",
+      "equipment": "none",
+      "tier": 2,
+      "ladder": "sumo_legs",
+      "easierId": "sumo-box-squat",
+      "harderId": "sumo-squat-waden",
+      "tip": "Weiter Stand, Oberkörper aufrecht halten, Knie in Richtung Zehenspitzen führen und kräftig über die Fersen hochdrücken."
+    },
+    {
+      "id": "sumo-squat-waden",
+      "emoji": "🔥",
+      "name": "Sumo-Kniebeuge + Fersenheben",
+      "category": "Beine & Po",
+      "equipment": "none",
+      "tier": 3,
+      "ladder": "sumo_legs",
+      "easierId": "sumo-kniebeuge",
+      "harderId": "",
+      "tip": "In der breiten Kniebeuge kurz halten, abwechselnd rechte und linke Ferse anheben und danach kontrolliert aufrichten."
+    },
+    {
+      "id": "seitneigen-stand",
+      "emoji": "↔️",
+      "name": "Kontrolliertes Seitneigen",
+      "category": "Rumpf & Haltung",
+      "equipment": "none",
+      "tier": 1,
+      "ladder": "side_core",
+      "easierId": "",
+      "harderId": "stehender-side-crunch",
+      "tip": "Aufrechter Stand, eine Hand gleitet langsam am Oberschenkel Richtung Knie, dann über die seitliche Bauchmuskulatur aufrichten."
+    },
+    {
+      "id": "stehender-side-crunch",
+      "emoji": "📐",
+      "name": "Stehender Side-Crunch",
+      "category": "Rumpf & Haltung",
+      "equipment": "none",
+      "tier": 2,
+      "ladder": "side_core",
+      "easierId": "seitneigen-stand",
+      "harderId": "wand-seitstuetz",
+      "tip": "Ellbogen und Knie derselben Seite seitlich zusammenführen, Rumpf fest anspannen – bei Bedarf mit der anderen Hand an der Wand stützen."
+    },
+    {
+      "id": "wand-seitstuetz",
+      "emoji": "🛡️",
+      "name": "Erhöhter Seitstütz (Wand / Tisch)",
+      "category": "Rumpf & Haltung",
+      "equipment": "none",
+      "tier": 3,
+      "ladder": "side_core",
+      "easierId": "stehender-side-crunch",
+      "harderId": "",
+      "tip": "Seitlich mit einem Unterarm an Wand oder stabiler Tischkante abstützen, Körper gerade halten und Hüfte aktiv nach oben drücken."
+    },
+    {
+      "id": "y-t-w-stand",
+      "emoji": "🦅",
+      "name": "Stehendes Y-T-W Heben",
+      "category": "Rücken",
+      "equipment": "none",
+      "tier": 1,
+      "ladder": "back_ext_stand",
+      "easierId": "",
+      "harderId": "tisch-rudern-handtuch",
+      "tip": "Leicht vorgebeugt mit geradem Rücken die Arme nacheinander in Y-, T- und W-Form anheben – stärkt den oberen Rücken."
+    },
+    {
+      "id": "tisch-rudern-handtuch",
+      "emoji": "🚪",
+      "name": "Einarmiges Türrahmen-Rudern",
+      "category": "Rücken",
+      "equipment": "none",
+      "tier": 2,
+      "ladder": "back_ext_stand",
+      "easierId": "y-t-w-stand",
+      "harderId": "schwimmer-stand",
+      "tip": "Mit einer Hand fest am Türrahmen greifen, kontrolliert zurücklehnen und ohne Verdrehen des Rumpfes nach vorne ziehen."
+    },
+    {
+      "id": "schwimmer-stand",
+      "emoji": "🏊",
+      "name": "Stehendes Rückenschwimmen",
+      "category": "Rücken",
+      "equipment": "none",
+      "tier": 3,
+      "ladder": "back_ext_stand",
+      "easierId": "tisch-rudern-handtuch",
+      "harderId": "",
+      "tip": "Oberkörper leicht mit geradem Rücken vorbeugen, Arme nach vorne strecken und kräftig wie beim Brustschwimmen nach hinten ziehen."
+    },
+    {
+      "id": "fersen-tippen-vor",
+      "emoji": "👣",
+      "name": "Fersen-Tippen nach vorn",
+      "category": "Ausdauer",
+      "equipment": "none",
+      "tier": 1,
+      "ladder": "cardio_low_5",
+      "easierId": "",
+      "harderId": "v-step-ausdauer",
+      "tip": "Abwechselnd rechte und linke Ferse locker nach vorne tippen, dabei die Arme wie beim Bizeps-Curl mitschwingen."
+    },
+    {
+      "id": "v-step-ausdauer",
+      "emoji": "⚡",
+      "name": "V-Steps mit Armschwung",
+      "category": "Ausdauer",
+      "equipment": "none",
+      "tier": 2,
+      "ladder": "cardio_low_5",
+      "easierId": "fersen-tippen-vor",
+      "harderId": "low-impact-hampelmann",
+      "tip": "Mit rechts und links breit nach vorne steigen, dann schmal zurück – flüssiger Rhythmus ohne Sprung."
+    },
+    {
+      "id": "low-impact-hampelmann",
+      "emoji": "⭐",
+      "name": "Step-Hampelmänner (ohne Sprung)",
+      "category": "Ausdauer",
+      "equipment": "none",
+      "tier": 3,
+      "ladder": "cardio_low_5",
+      "easierId": "v-step-ausdauer",
+      "harderId": "",
+      "tip": "Ein Bein seitlich ausstellen während beide Arme über den Kopf schwingen, zügiger Wechsel links/rechts – null Sprungbelastung."
+    },
+    {
+      "id": "knie-zu-hand-taps",
+      "emoji": "🙌",
+      "name": "Knie-zu-Hand Taps",
+      "category": "Ausdauer",
+      "equipment": "none",
+      "tier": 1,
+      "ladder": "cardio_low_6",
+      "easierId": "",
+      "harderId": "boxen-aufwaerts",
+      "tip": "Hände auf Hüfthöhe halten und abwechselnd die Knie im ruhigen Takt gegen die Handflächen tippen."
+    },
+    {
+      "id": "boxen-aufwaerts",
+      "emoji": "🥊",
+      "name": "Aufwärts-Boxen (Uppercuts)",
+      "category": "Ausdauer",
+      "equipment": "none",
+      "tier": 2,
+      "ladder": "cardio_low_6",
+      "easierId": "knie-zu-hand-taps",
+      "harderId": "holzhacker-stand",
+      "tip": "Knie leicht gebeugt, Rumpf stabil und kraftvolle kurze Aufwärtshaken im zügigen Wechsel nach vorne-oben setzen."
+    },
+    {
+      "id": "holzhacker-stand",
+      "emoji": "🪓",
+      "name": "Stehender Holzhacker (Woodchop)",
+      "category": "Ausdauer",
+      "equipment": "none",
+      "tier": 3,
+      "ladder": "cardio_low_6",
+      "easierId": "boxen-aufwaerts",
+      "harderId": "",
+      "tip": "Beide Hände schließen, diagonal von oben-rechts nach unten-links in eine leichte Kniebeuge ziehen. Nach der Hälfte Seite wechseln."
+    },
+    {
+      "id": "handflaechen-press",
+      "emoji": "🙏",
+      "name": "Isometrischer Brust-Press",
+      "category": "Schultern & Arme",
+      "equipment": "none",
+      "tier": 1,
+      "ladder": "arms_no_eq",
+      "easierId": "",
+      "harderId": "tisch-dips-sanft",
+      "tip": "Handflächen vor der Brust zusammendrücken, Schultern tief lassen und Spannung 5 Sekunden halten, dann kurz lösen."
+    },
+    {
+      "id": "tisch-dips-sanft",
+      "emoji": "🪑",
+      "name": "Leichte Stuhl-Dips (Füße nah)",
+      "category": "Schultern & Arme",
+      "equipment": "none",
+      "tier": 2,
+      "ladder": "arms_no_eq",
+      "easierId": "handflaechen-press",
+      "harderId": "wand-liegestuetz-eng",
+      "tip": "Stuhl fest an die Wand stellen, Hände auf die Vorderkante, Po nur wenige Zentimeter senken und über die Armrückseite drücken."
+    },
+    {
+      "id": "wand-liegestuetz-eng",
+      "emoji": "🧱",
+      "name": "Enge Wand-Liegestütze (Trizeps)",
+      "category": "Schultern & Arme",
+      "equipment": "none",
+      "tier": 3,
+      "ladder": "arms_no_eq",
+      "easierId": "tisch-dips-sanft",
+      "harderId": "",
+      "tip": "Hände eng auf Brusthöhe an die Wand, Ellbogen dicht am Körper halten und kontrolliert wegdrücken."
+    },
+    {
+      "id": "fussgelenk-kreisen",
+      "emoji": "🦶",
+      "name": "Sprunggelenk-Kreisen",
+      "category": "Dehnen & Mobilität",
+      "equipment": "none",
+      "tier": 1,
+      "ladder": "mobility_extra",
+      "easierId": "",
+      "harderId": "brustwirbel-oeffner-wand",
+      "tip": "Mit einer Hand an der Wand sichern, einen Fuß leicht anheben und große, langsame Kreise in beide Richtungen ziehen."
+    },
+    {
+      "id": "brustwirbel-oeffner-wand",
+      "emoji": "🌀",
+      "name": "Wand-Buchöffner (BWS-Rotation)",
+      "category": "Dehnen & Mobilität",
+      "equipment": "none",
+      "tier": 2,
+      "ladder": "mobility_extra",
+      "easierId": "fussgelenk-kreisen",
+      "harderId": "beinrueckseite-stuhl",
+      "tip": "Seitlich neben der Wand stehen, beide Hände vorne schließen und den äußeren Arm langsam im Bogen nach hinten öffnen."
+    },
+    {
+      "id": "beinrueckseite-stuhl",
+      "emoji": "🧘",
+      "name": "Beinrückseiten-Dehnung (Ferse vor)",
+      "category": "Dehnen & Mobilität",
+      "equipment": "none",
+      "tier": 3,
+      "ladder": "mobility_extra",
+      "easierId": "brustwirbel-oeffner-wand",
+      "harderId": "",
+      "tip": "Ein Bein leicht nach vorn auf die Ferse stellen, Standbein weich beugen und mit geradem Rücken sanft vorbeugen."
+    },
+    {
+      "id": "band-good-mornings",
+      "emoji": "🎗️",
+      "name": "Band Good Mornings",
+      "category": "Rücken",
+      "equipment": "bands",
+      "tier": 1,
+      "ladder": "hinge_bands",
+      "easierId": "",
+      "harderId": "band-kreuzheben",
+      "tip": "Band unter beide Füße und locker über den Nacken/Schultern legen, Po mit geradem Rücken zurückschieben und aufrichten."
+    },
+    {
+      "id": "band-kreuzheben",
+      "emoji": "🦁",
+      "name": "Band-Kreuzheben",
+      "category": "Rücken",
+      "equipment": "bands",
+      "tier": 2,
+      "ladder": "hinge_bands",
+      "easierId": "band-good-mornings",
+      "harderId": "band-pull-through",
+      "tip": "Beide Füße breit aufs Band stellen, Enden tief greifen und mit kerzengeradem Rücken über Po und Beine aufrichten."
+    },
+    {
+      "id": "band-pull-through",
+      "emoji": "🔥",
+      "name": "Band Hüftstreckung (Pull-Through)",
+      "category": "Beine & Po",
+      "equipment": "bands",
+      "tier": 3,
+      "ladder": "hinge_bands",
+      "easierId": "band-kreuzheben",
+      "harderId": "",
+      "tip": "Band tief hinter dir fixieren, zwischen den Beinen greifen, Hüfte nach hinten schieben und kraftvoll nach vorne strecken."
+    },
+    {
+      "id": "band-pallof-press",
+      "emoji": "🛡️",
+      "name": "Band Pallof-Press (Anti-Rotation)",
+      "category": "Rumpf & Haltung",
+      "equipment": "bands",
+      "tier": 1,
+      "ladder": "core_bands",
+      "easierId": "",
+      "harderId": "band-woodchop",
+      "tip": "Band seitlich auf Brusthöhe fixieren, Hände vor der Brust nach vorne strecken und gegen den seitlichen Zug stabil halten."
+    },
+    {
+      "id": "band-woodchop",
+      "emoji": "🪓",
+      "name": "Band-Holzhacker (Diagonal)",
+      "category": "Rumpf & Haltung",
+      "equipment": "bands",
+      "tier": 2,
+      "ladder": "core_bands",
+      "easierId": "band-pallof-press",
+      "harderId": "band-standing-crunch",
+      "tip": "Mit einem Fuß aufs Band stellen und das Band kontrolliert diagonal von der Hüfte über die gegenüberliegende Schulter ziehen."
+    },
+    {
+      "id": "band-standing-crunch",
+      "emoji": "⚡",
+      "name": "Band-Bauchzug im Stand",
+      "category": "Rumpf & Haltung",
+      "equipment": "bands",
+      "tier": 3,
+      "ladder": "core_bands",
+      "easierId": "band-woodchop",
+      "harderId": "",
+      "tip": "Band oben am Türrahmen fixieren, Enden neben den Schultern halten und den Oberkörper aus dem Bauch heraus leicht einrollen."
+    },
+    {
+      "id": "band-trizeps-pushdown",
+      "emoji": "💪",
+      "name": "Band Trizeps-Drücken nach unten",
+      "category": "Schultern & Arme",
+      "equipment": "bands",
+      "tier": 1,
+      "ladder": "arms_bands",
+      "easierId": "",
+      "harderId": "band-hammer-curls",
+      "tip": "Band oben befestigen oder mit einer Hand vor der Brust halten, Ellbogen eng anlegen und Unterarm ganz nach unten strecken."
+    },
+    {
+      "id": "band-hammer-curls",
+      "emoji": "🔨",
+      "name": "Band Hammer-Curls",
+      "category": "Schultern & Arme",
+      "equipment": "bands",
+      "tier": 2,
+      "ladder": "arms_bands",
+      "easierId": "band-trizeps-pushdown",
+      "harderId": "band-trizeps-ueberkopf",
+      "tip": "Aufs Band stellen, Daumen zeigen nach oben, Unterarme sauber ohne Schwung nach oben beugen."
+    },
+    {
+      "id": "band-trizeps-ueberkopf",
+      "emoji": "🚀",
+      "name": "Band Trizeps-Strecken über Kopf",
+      "category": "Schultern & Arme",
+      "equipment": "bands",
+      "tier": 3,
+      "ladder": "arms_bands",
+      "easierId": "band-hammer-curls",
+      "harderId": "",
+      "tip": "Mit einem Fuß hinten aufs Band treten, Band hinter dem Kopf greifen und beide Arme sauber nach oben strecken."
+    },
+    {
+      "id": "band-latzug-stand",
+      "emoji": "🦅",
+      "name": "Band-Latzug im Stand",
+      "category": "Rücken",
+      "equipment": "bands",
+      "tier": 1,
+      "ladder": "back_bands_2",
+      "easierId": "",
+      "harderId": "band-einarm-rudern",
+      "tip": "Band über dem Kopf breit greifen, auseinanderziehen und die Ellbogen kräftig seitlich Richtung Rippen herunterziehen."
+    },
+    {
+      "id": "band-einarm-rudern",
+      "emoji": "🚣",
+      "name": "Einarmiges Band-Rudern",
+      "category": "Rücken",
+      "equipment": "bands",
+      "tier": 2,
+      "ladder": "back_bands_2",
+      "easierId": "band-latzug-stand",
+      "harderId": "band-reverse-fly",
+      "tip": "Im leichten Ausfallstand mit dem vorderen Fuß aufs Band treten, geraden Rücken halten und einarmig zur Hüfte rudern."
+    },
+    {
+      "id": "band-reverse-fly",
+      "emoji": "🦋",
+      "name": "Band Reverse Flys",
+      "category": "Rücken",
+      "equipment": "bands",
+      "tier": 3,
+      "ladder": "back_bands_2",
+      "easierId": "band-einarm-rudern",
+      "harderId": "",
+      "tip": "Leicht vorgebeugt, Band vor der Brust greifen und gestreckte Arme seitlich weit nach hinten öffnen – top für die Schulterrückseite."
+    },
+    {
+      "id": "band-glute-kickback",
+      "emoji": "🍑",
+      "name": "Band Stand-Kickbacks",
+      "category": "Beine & Po",
+      "equipment": "bands",
+      "tier": 1,
+      "ladder": "glutes_bands",
+      "easierId": "",
+      "harderId": "band-abduktion-stand",
+      "tip": "Loop-Band um die Knöchel, an der Wand abstützen und das gestreckte Bein kontrolliert gegen den Widerstand nach hinten drücken."
+    },
+    {
+      "id": "band-abduktion-stand",
+      "emoji": "📐",
+      "name": "Band-Beinabspreizen im Stand",
+      "category": "Beine & Po",
+      "equipment": "bands",
+      "tier": 2,
+      "ladder": "glutes_bands",
+      "easierId": "band-glute-kickback",
+      "harderId": "band-sumo-squat",
+      "tip": "Loop-Band über den Knien oder Knöcheln, an der Wand stützen und das äußere Bein gestreckt seitwärts abspreizen."
+    },
+    {
+      "id": "band-sumo-squat",
+      "emoji": "🔥",
+      "name": "Band Sumo-Kniebeugen",
+      "category": "Beine & Po",
+      "equipment": "bands",
+      "tier": 3,
+      "ladder": "glutes_bands",
+      "easierId": "band-abduktion-stand",
+      "harderId": "",
+      "tip": "Weiter Stand mit Band über den Knien, Knie aktiv nach außen drücken und tief kontrolliert beugen."
+    },
+    {
+      "id": "kh-floor-press",
+      "emoji": "🏋️",
+      "name": "Kurzhantel-Drücken (erhöht / Bank)",
+      "category": "Rumpf & Haltung",
+      "equipment": "dumbbells",
+      "tier": 1,
+      "ladder": "chest_dumbbells",
+      "easierId": "",
+      "harderId": "kh-frontheben",
+      "tip": "Auf Matte oder stabiler Fläche liegend die Hanteln kontrolliert über die Brust nach oben drücken und langsam senken."
+    },
+    {
+      "id": "kh-frontheben",
+      "emoji": "🙌",
+      "name": "Kurzhantel-Frontheben",
+      "category": "Schultern & Arme",
+      "equipment": "dumbbells",
+      "tier": 2,
+      "ladder": "chest_dumbbells",
+      "easierId": "kh-floor-press",
+      "harderId": "kh-shrugs",
+      "tip": "Hüftbreiter Stand, Bauch fest, Hanteln abwechselnd mit fast gestrecktem Arm bis auf Schulterhöhe anheben."
+    },
+    {
+      "id": "kh-shrugs",
+      "emoji": "🦍",
+      "name": "Kurzhantel-Schulterheben (Shrugs)",
+      "category": "Rücken",
+      "equipment": "dumbbells",
+      "tier": 3,
+      "ladder": "chest_dumbbells",
+      "easierId": "kh-frontheben",
+      "harderId": "",
+      "tip": "Hanteln locker an den Seiten halten, Schultern gerade nach oben zu den Ohren ziehen, kurz halten und tief absenken."
+    },
+    {
+      "id": "kh-suitcase-hold",
+      "emoji": "🧳",
+      "name": "Koffer-Tragen (Suitcase March)",
+      "category": "Rumpf & Haltung",
+      "equipment": "dumbbells",
+      "tier": 1,
+      "ladder": "core_dumbbells",
+      "easierId": "",
+      "harderId": "kh-seitneigen",
+      "tip": "Nur in einer Hand eine Hantel halten, kerzengerade stehen bleiben und auf der Stelle marschieren – fordert die seitliche Rumpfmuskulatur stark."
+    },
+    {
+      "id": "kh-seitneigen",
+      "emoji": "↔️",
+      "name": "Kurzhantel-Seitneigen",
+      "category": "Rumpf & Haltung",
+      "equipment": "dumbbells",
+      "tier": 2,
+      "ladder": "core_dumbbells",
+      "easierId": "kh-suitcase-hold",
+      "harderId": "kh-holzhacker",
+      "tip": "Eine Hantel seitlich halten, kontrolliert wenige Zentimeter zur Seite neigen und über den seitlichen Bauch wieder aufrichten."
+    },
+    {
+      "id": "kh-holzhacker",
+      "emoji": "🪓",
+      "name": "Kurzhantel-Holzhacker",
+      "category": "Rumpf & Haltung",
+      "equipment": "dumbbells",
+      "tier": 3,
+      "ladder": "core_dumbbells",
+      "easierId": "kh-seitneigen",
+      "harderId": "",
+      "tip": "Eine leichte Hantel mit beiden Händen greifen und kontrolliert diagonal von der Hüfte nach oben-außen führen."
+    },
+    {
+      "id": "kh-wadenheben",
+      "emoji": "🩰",
+      "name": "Kurzhantel-Wadenheben",
+      "category": "Beine & Po",
+      "equipment": "dumbbells",
+      "tier": 1,
+      "ladder": "legs_dumbbells_2",
+      "easierId": "",
+      "harderId": "kh-sumo-squat",
+      "tip": "Eine Hand an der Wand, eine Hantel in der anderen Hand – langsam auf die Fußballen hochdrücken und oben kurz halten."
+    },
+    {
+      "id": "kh-sumo-squat",
+      "emoji": "🏆",
+      "name": "Kurzhantel Sumo-Squat",
+      "category": "Beine & Po",
+      "equipment": "dumbbells",
+      "tier": 2,
+      "ladder": "legs_dumbbells_2",
+      "easierId": "kh-wadenheben",
+      "harderId": "kh-split-squat",
+      "tip": "Breiter Stand, eine Hantel senkrecht mit beiden Händen vor dem Körper hängen lassen und aufrecht tief beugen."
+    },
+    {
+      "id": "kh-split-squat",
+      "emoji": "🔥",
+      "name": "Kurzhantel Split-Squat",
+      "category": "Beine & Po",
+      "equipment": "dumbbells",
+      "tier": 3,
+      "ladder": "legs_dumbbells_2",
+      "easierId": "kh-sumo-squat",
+      "harderId": "",
+      "tip": "Fester Ausfallschritt auf der Stelle (kein Schrittwechsel), Knie sauber absenken und hochdrücken. Seitenwechsel nach der Hälfte."
+    },
+    {
+      "id": "kh-reverse-fly",
+      "emoji": "🦋",
+      "name": "Kurzhantel Reverse Flys",
+      "category": "Rücken",
+      "equipment": "dumbbells",
+      "tier": 1,
+      "ladder": "back_dumbbells_2",
+      "easierId": "",
+      "harderId": "kh-pullover-stand",
+      "tip": "Leichte Hanteln, geraden Rücken leicht vorbeugen und Arme mit leicht gebeugten Ellbogen seitlich nach hinten öffnen."
+    },
+    {
+      "id": "kh-pullover-stand",
+      "emoji": "🦅",
+      "name": "Kurzhantel Überzug / Halo",
+      "category": "Schultern & Arme",
+      "equipment": "dumbbells",
+      "tier": 2,
+      "ladder": "back_dumbbells_2",
+      "easierId": "kh-reverse-fly",
+      "harderId": "kh-renegade-tisch",
+      "tip": "Eine Hantel mit beiden Händen fassen und langsam kreisförmig um den Kopf führen – mobilisiert und stärkt Schultern & Rumpf."
+    },
+    {
+      "id": "kh-renegade-tisch",
+      "emoji": "💥",
+      "name": "Erhöhtes Stütz-Rudern (Tisch)",
+      "category": "Rücken",
+      "equipment": "dumbbells",
+      "tier": 3,
+      "ladder": "back_dumbbells_2",
+      "easierId": "kh-pullover-stand",
+      "harderId": "",
+      "tip": "Eine Hand stützt fest auf Tisch/Sofakante, Körper wie ein Brett, die andere Hand rudert die Hantel sauber zur Hüfte."
+    },
+    {
+      "id": "kh-bizeps-klassisch",
+      "emoji": "💪",
+      "name": "Klassische Bizeps-Curls",
+      "category": "Schultern & Arme",
+      "equipment": "dumbbells",
+      "tier": 1,
+      "ladder": "arms_dumbbells_2",
+      "easierId": "",
+      "harderId": "kh-konzentrations-curl",
+      "tip": "Handflächen zeigen nach vorne, Ellbogen fest am Oberkörper und Hanteln kontrolliert ohne Schwung anheben."
+    },
+    {
+      "id": "kh-konzentrations-curl",
+      "emoji": "🎯",
+      "name": "Sitzende Bizeps-Curls",
+      "category": "Schultern & Arme",
+      "equipment": "dumbbells",
+      "tier": 2,
+      "ladder": "arms_dumbbells_2",
+      "easierId": "kh-bizeps-klassisch",
+      "harderId": "kh-trizeps-ueberkopf",
+      "tip": "Aufrecht auf einem Stuhl sitzen, Oberkörper ruhig halten und beide Hanteln sauber bis zur Schulter beugen."
+    },
+    {
+      "id": "kh-trizeps-ueberkopf",
+      "emoji": "🚀",
+      "name": "Kurzhantel Trizeps über Kopf",
+      "category": "Schultern & Arme",
+      "equipment": "dumbbells",
+      "tier": 3,
+      "ladder": "arms_dumbbells_2",
+      "easierId": "kh-konzentrations-curl",
+      "harderId": "",
+      "tip": "Eine Hantel mit beiden Händen hinter dem Kopf absenken, Ellbogen eng halten und sauber nach oben strecken."
+    },
+    {
+      "id": "mat-muschel",
+      "emoji": "🐚",
+      "name": "Seitenlage Muschel (Clamshells)",
+      "category": "Beine & Po",
+      "equipment": "mat",
+      "tier": 1,
+      "ladder": "glutes_mat",
+      "easierId": "",
+      "harderId": "mat-seit-beinheben",
+      "tip": "Auf der Seite liegen, Knie leicht anwinkeln, Fersen bleiben zusammen und das obere Knie kontrolliert öffnen."
+    },
+    {
+      "id": "mat-seit-beinheben",
+      "emoji": "📐",
+      "name": "Seitliches Beinheben (Matte)",
+      "category": "Beine & Po",
+      "equipment": "mat",
+      "tier": 2,
+      "ladder": "glutes_mat",
+      "easierId": "mat-muschel",
+      "harderId": "mat-glute-bridge-marsch",
+      "tip": "In Seitenlage das obere gestreckte Bein langsam anheben und absetzen – stärkt die seitliche Hüftmuskulatur für stabile Knie."
+    },
+    {
+      "id": "mat-glute-bridge-marsch",
+      "emoji": "🌉",
+      "name": "Schulterbrücke mit Beinwechsel",
+      "category": "Beine & Po",
+      "equipment": "mat",
+      "tier": 3,
+      "ladder": "glutes_mat",
+      "easierId": "mat-seit-beinheben",
+      "harderId": "",
+      "tip": "In der Schulterbrücke die Hüfte oben halten und abwechselnd eine Ferse kurz vom Boden lösen ohne abzusinken."
+    },
+    {
+      "id": "mat-kobra-sanft",
+      "emoji": "🐍",
+      "name": "Sanfte Sphinx-Streckung",
+      "category": "Dehnen & Mobilität",
+      "equipment": "mat",
+      "tier": 1,
+      "ladder": "back_mat_2",
+      "easierId": "",
+      "harderId": "mat-schwimmer",
+      "tip": "In Bauchlage auf die Unterarme stützen, Schultern weit weg von den Ohren und sanft die Brust nach vorne öffnen."
+    },
+    {
+      "id": "mat-schwimmer",
+      "emoji": "🏊",
+      "name": "Bauchlage Schwimmer (Swimmers)",
+      "category": "Rücken",
+      "equipment": "mat",
+      "tier": 2,
+      "ladder": "back_mat_2",
+      "easierId": "mat-kobra-sanft",
+      "harderId": "mat-w-heben-bauch",
+      "tip": "In Bauchlage Blick zur Matte, abwechselnd rechten Arm und linkes Bein wenige Zentimeter kontrolliert anheben."
+    },
+    {
+      "id": "mat-w-heben-bauch",
+      "emoji": "🦅",
+      "name": "Bauchlage W-Zug (Rücken)",
+      "category": "Rücken",
+      "equipment": "mat",
+      "tier": 3,
+      "ladder": "back_mat_2",
+      "easierId": "mat-schwimmer",
+      "harderId": "",
+      "tip": "In Bauchlage Arme im W anheben, Schulterblätter fest zusammenziehen, 2 Sekunden halten und sanft ablegen."
+    },
+    {
+      "id": "mat-fersen-tippen",
+      "emoji": "👣",
+      "name": "Rückenlage Fersen-Tippen (Heel Taps)",
+      "category": "Rumpf & Haltung",
+      "equipment": "mat",
+      "tier": 1,
+      "ladder": "core_mat_2",
+      "easierId": "",
+      "harderId": "mat-seitstuetz-knie",
+      "tip": "In Rückenlage Beine im 90°-Winkel anheben, abwechselnd eine Ferse Richtung Matte senken – unterer Rücken bleibt flach."
+    },
+    {
+      "id": "mat-seitstuetz-knie",
+      "emoji": "🛡️",
+      "name": "Seitstütz auf Knien",
+      "category": "Rumpf & Haltung",
+      "equipment": "mat",
+      "tier": 2,
+      "ladder": "core_mat_2",
+      "easierId": "mat-fersen-tippen",
+      "harderId": "mat-baeren-hold",
+      "tip": "Auf Unterarm und angewinkelten Knien die Hüfte seitlich anheben – gelenkschonend und extrem wirksam für die Taille."
+    },
+    {
+      "id": "mat-baeren-hold",
+      "emoji": "🐻",
+      "name": "Bären-Stütz (Bear Plank)",
+      "category": "Rumpf & Haltung",
+      "equipment": "mat",
+      "tier": 3,
+      "ladder": "core_mat_2",
+      "easierId": "mat-seitstuetz-knie",
+      "harderId": "",
+      "tip": "Im Vierfüßlerstand die Zehen aufstellen, Knie nur 3 Zentimeter von der Matte abheben und mit geradem Rücken halten."
+    },
+    {
+      "id": "mat-nadel-oehr",
+      "emoji": "🧵",
+      "name": "Nadelöhr-Dehnung (Schulter)",
+      "category": "Dehnen & Mobilität",
+      "equipment": "mat",
+      "tier": 1,
+      "ladder": "stretch_mat_2",
+      "easierId": "",
+      "harderId": "mat-piriformis-dehnung",
+      "tip": "Im Vierfüßlerstand einen Arm unter dem anderen hindurchschieben, Schulter sanft ablegen und tief ausatmen."
+    },
+    {
+      "id": "mat-piriformis-dehnung",
+      "emoji": "🧘",
+      "name": "Liegende Po-Dehnung (Figur 4)",
+      "category": "Dehnen & Mobilität",
+      "equipment": "mat",
+      "tier": 2,
+      "ladder": "stretch_mat_2",
+      "easierId": "mat-nadel-oehr",
+      "harderId": "mat-hueftoeffner-knie",
+      "tip": "In Rückenlage rechten Knöchel auf linkes Knie legen und das linke Bein sanft heranziehen – entlastet Gesäß & unteren Rücken."
+    },
+    {
+      "id": "mat-hueftoeffner-knie",
+      "emoji": "🌿",
+      "name": "Kniender Hüftbeuger-Stretch",
+      "category": "Dehnen & Mobilität",
+      "equipment": "mat",
+      "tier": 3,
+      "ladder": "stretch_mat_2",
+      "easierId": "mat-piriformis-dehnung",
+      "harderId": "",
+      "tip": "Ein Knie weich auf die Matte, das andere Bein vorne aufstellen, Becken sanft nach vorne schieben und aufrichten."
+    },
+    {
+      "id": "kinn-einziehen",
+      "emoji": "🦒",
+      "name": "Kinn-Rückzug (Chin Tucks)",
+      "category": "Dehnen & Mobilität",
+      "equipment": "none",
+      "tier": 1,
+      "ladder": "",
+      "easierId": "",
+      "harderId": "",
+      "tip": "Aufrecht stehen oder sitzen, Hinterkopf lang nach oben ziehen und das Kinn sanft waagerecht nach hinten schieben – ideal gegen Handynacken."
+    },
+    {
+      "id": "handgelenk-mobilisation",
+      "emoji": "🤲",
+      "name": "Handgelenk-Mobilisation",
+      "category": "Dehnen & Mobilität",
+      "equipment": "none",
+      "tier": 1,
+      "ladder": "",
+      "easierId": "",
+      "harderId": "",
+      "tip": "Finger verschränken und die Handgelenke ruhig in beide Richtungen kreisen, danach Handflächen sanft dehnen."
+    },
+    {
+      "id": "atem-box-4444",
+      "emoji": "🌬️",
+      "name": "Ruhige Bauch- & Box-Atmung",
+      "category": "Dehnen & Mobilität",
+      "equipment": "none",
+      "tier": 1,
+      "ladder": "",
+      "easierId": "",
+      "harderId": "",
+      "tip": "4 Sekunden durch die Nase tief in den Bauch einatmen, kurz halten, 4–6 Sekunden entspannt ausatmen – senkt den Puls nach dem Training."
     }
   ]
 }

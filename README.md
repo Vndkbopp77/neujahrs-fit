@@ -1,6 +1,6 @@
 # Neujahrs-Fit
 
-> **Status: Vorabversion (`v0.9.0`)** – Die App ist aktiv in Entwicklung. Die Version **`1.0.0`** ist für das erste vollständig abgerundete Release reserviert.
+> **Status: Vorabversion (`v0.9.5`)** – Die App ist aktiv in Entwicklung. Die Version **`1.0.0`** ist für das erste vollständig abgerundete Release reserviert.
 
 Eine leichtgewichtige, werbefreie Android-App für gelenkschonendes Heimtraining und alltagstaugliches Kalorien- & Ernährungstracking. Entwickelt für den Alltag zu Hause (auch auf hartem Fliesenboden, komplett ohne Sprünge) und flexibel nutzbar – ganz ohne Geräte oder mit Widerstandsbändern, Kurzhanteln und Matte.
 
@@ -14,8 +14,8 @@ Die App läuft lokal und offline-first in einer nativen Kotlin-WebView mit Andro
 - **Kalorien- & Ernährungstagebuch (Tab *Essen*):**
   - Automatische Berechnung von Tageskalorien (Mifflin-St-Jeor-Formel), Makronährstoffen (*Eiweiß, Kohlenhydrate, Fett*) und Wasserziel – bei Bedarf jederzeit manuell anpassbar.
   - Mahlzeiten-Tagebuch (*Frühstück, Mittagessen, Abendessen, Snacks*) mit Datumswechsel und Wasser-Tracker (`+ 250 ml`).
-  - **96 deutsche Basis-Lebensmittel offline** (`foods.json`) plus kostenlose **Online-Produktsuche über Open Food Facts** (ohne API-Key / Token) sowie eigene Lebensmittel & Schnell-Einträge.
-- **84 Übungen & 16 Workouts (Tab *Training*):** Aufgeteilt in 27 dreistufige Steigerungs-Leitern. Jede Übung im Plan lässt sich mit einem Tippen leichter oder schwerer stellen; eigene Workouts können direkt im Baukasten erstellt werden.
+  - **340 deutsche Basis-Lebensmittel offline** (`foods.json`) plus kostenlose **Online-Produktsuche über Open Food Facts** (ohne API-Key / Token) sowie eigene Lebensmittel & Schnell-Einträge.
+- **153 Übungen & 24 Workouts (Tab *Training*):** Aufgeteilt in 27 dreistufige Steigerungs-Leitern. Jede Übung im Plan lässt sich mit einem Tippen leichter oder schwerer stellen; eigene Workouts können direkt im Baukasten erstellt werden.
 - **Endlos-Wochenplan (Tab *Plan*):** Beginnt ab dem 1. Januar 2027 und läuft danach unbegrenzt wochenweise weiter – mit wechselnden Schwerpunkten statt festem Enddatum.
 - **Intervall-Timer mit deutscher Sprachausgabe (Tab *Timer*):** Kreis-Timer mit automatischer Wahl der hochwertigsten installierten deutschen Google-Stimme, einstellbarem Tempo/Klangfarbe und dauerhaft aktiviertem Display während des Trainings.
 - **Verlauf, Erinnerungen & Backup (Tab *Profil*):** Gewichtskurve, lokale Push-Erinnerungen (`AlarmManager`), Abzeichen sowie JSON-Export und -Import.
@@ -61,8 +61,8 @@ Die fertige APK liegt anschließend unter `app/build/outputs/apk/debug/app-debug
 ```text
 .
 ├── .github/workflows/build-apk.yml   # GitHub Actions CI für den APK-Build
-├── workouts.json                     # Offene Trainingsdatenbank (84 Übungen, 16 Workouts)
-├── foods.json                        # Offene Basis-Lebensmitteldatenbank (96 Einträge)
+├── workouts.json                     # Offene Trainingsdatenbank (153 Übungen, 24 Workouts)
+├── foods.json                        # Offene Basis-Lebensmitteldatenbank (340 Einträge)
 ├── LICENSE                           # MIT-Lizenz
 └── app/src/main/
     ├── AndroidManifest.xml           # Berechtigungen, Receiver & Hardware-Beschleunigung
@@ -83,14 +83,19 @@ Dieses Projekt folgt [Semantic Versioning](https://semver.org/lang/de/):
 - **`0.x.y`** – Vorabversionen während der aktiven Entwicklung (`x` = neue Funktionsblöcke/Meilensteine, `y` = Fehlerbehebungen und Feinschliff).
 - **`1.0.0`** – Erstes stabiles, vollständiges Release.
 
-### v0.9.0 (aktuell) – Material Design 3 (Material You) & spielerischer Feinschliff
+### v0.9.5 (aktuell) – Große deutsche Datenbanken & dynamische Kaloriengrenzen (bis -800 kcal)
+- **Stark erweiterte Trainingsdatenbank (`workouts.json`):** Ausgebaut auf **153 deutsche Übungen** (69 ohne Geräte, 30 Widerstandsbänder, 30 Kurzhanteln, 24 Fitnessmatte), **49 Steigerungs-Leitern** und **24 Workouts**.
+- **Stark erweiterte Lebensmitteldatenbank (`foods.json`):** Ausgebaut auf **340 deutsche Alltags-Lebensmittel und Gerichte** offline + direkte Online-Suche bei Open Food Facts. Zusätzlich liegt unter `tools/import_bls.py` ein Konverter bei, um bei Bedarf alle 7.140 Einträge des kostenlosen Bundeslebensmittelschlüssels (BLS 4.0, CC BY 4.0) zu importieren.
+- **Dynamische medizinische Kaloriengrenzen & -800-kcal-Abnehmoption:** Beim Ziel *Abnehmen* lässt sich das Tempo zwischen *Sanft (-300 kcal)*, *Standard (-500 kcal)* und *Intensiv (-800 kcal max.)* wählen. Grundumsatz, Gesamtumsatz, sichere Mindestzufuhr (mind. 1.200–1.500 kcal bzw. max. 30 % unter Gesamtumsatz) und dynamische Kalorien-Obergrenze passen sich automatisch an Größe, Gewicht, Alter, Geschlecht und Aktivitätslevel an.
+
+### v0.9.0 – Material Design 3 (Material You) & spielerischer Feinschliff
 - **Material Design 3 Oberfläche:** Authentic Android-Design mit tonalen Flächen, abgerundeter Pill-Navigation, M3-Segmented-Buttons, Filter-Chips, abgerundeten Dialogen und angepasster Status-/Navigationsleiste.
 - **Material You Farbthemen:** Vier auswählbare Farbschemata (*Smaragd, Ozean, Bernstein, Lavendel*) direkt im Profil-Tab – inklusive automatischer Anpassung der Android-Systemleisten.
 - **Dosierte Emojis & verspielte Akzente:** Übersichtlich eingesetzte Emojis für Mahlzeiten, Trainingstage, Workouts und Abzeichen sowie ausdrucksstärkere Coach-Figur – weiterhin ohne Blur-Effekte für flüssiges 60/120-Hz-Scrollen.
 
 ### v0.8.0 – Kalorienzähler, Ernährungstagebuch & offene Datenbank ohne Token
 - **Neuer Tab *Essen*:** Tages-Kalorienziel (Mifflin-St-Jeor), Makronährstoff-Balken (Eiweiß, Kohlenhydrate, Fett), Wasser-Tracker und vier Mahlzeiten-Blöcke mit Datumswechsel.
-- **Lebensmittel-Datenbank (`foods.json`) + Open Food Facts:** 96 deutsche Basis-Lebensmittel offline verfügbar, kostenlose Online-Suche nach Markenprodukten ohne API-Key sowie eigene Einträge und Portionsrechner.
+- **Lebensmittel-Datenbank (`foods.json`) + Open Food Facts:** 340 deutsche Basis-Lebensmittel offline verfügbar, kostenlose Online-Suche nach Markenprodukten ohne API-Key sowie eigene Einträge und Portionsrechner.
 - **Aufgeräumte 5-Tab-Navigation:** *Workouts* und *Übungskatalog* übersichtlich im Tab *Training* zusammengefasst.
 - **Komplett tokenfrei:** Entfernung aller Token-Abfragen aus der App; `workouts.json` und `foods.json` laufen direkt über das öffentliche Repository.
 

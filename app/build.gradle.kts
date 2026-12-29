@@ -11,8 +11,8 @@ android {
         applicationId = "com.neujahrsfit.app"
         minSdk = 24
         targetSdk = 34
-        versionCode = 10
-        versionName = "0.9.0"
+        versionCode = 11
+        versionName = "0.9.5"
     }
 
     buildTypes {

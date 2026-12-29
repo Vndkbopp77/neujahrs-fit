@@ -260,7 +260,7 @@ class MainActivity : AppCompatActivity(), TextToSpeech.OnInitListener {
                 readTimeout = 12000
                 useCaches = false
                 setRequestProperty("Accept", "application/json")
-                setRequestProperty("User-Agent", "NeujahrsFit/0.9.0 (Android; OpenSource)")
+                setRequestProperty("User-Agent", "NeujahrsFit/0.9.5 (Android; OpenSource)")
                 if (token.isNotBlank()) {
                     setRequestProperty("Authorization", "token ${token.trim()}")
                 }
