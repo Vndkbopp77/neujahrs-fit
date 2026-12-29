@@ -256,10 +256,11 @@ class MainActivity : AppCompatActivity(), TextToSpeech.OnInitListener {
             val url = URL(urlStr)
             val conn = (url.openConnection() as HttpURLConnection).apply {
                 requestMethod = "GET"
-                connectTimeout = 8000
-                readTimeout = 8000
+                connectTimeout = 10000
+                readTimeout = 12000
                 useCaches = false
                 setRequestProperty("Accept", "application/json")
+                setRequestProperty("User-Agent", "NeujahrsFit/0.8.0 (Android; OpenSource)")
                 if (token.isNotBlank()) {
                     setRequestProperty("Authorization", "token ${token.trim()}")
                 }
