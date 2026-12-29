@@ -1,3 +1,3 @@
-# Neujahrs-Fit v2.1 (Android App + Einrichtungs-Profil + Online-Trainingsdatenbank)
+# Neujahrs-Fit v3.0 (Modern & Playful Edition)
 
-Native Android-App (Kotlin WebView + Text-to-Speech + AlarmManager + GitHub Online-DB) mit persönlichem Einrichtungsbildschirm (Mann/Frau/Neutral, Name, Größe, Gewicht, Trainingsboden) und dynamisch angepassten Tipps.
+Moderne, spielerische Android-Trainings-App mit animiertem Coach-Maskottchen, kreisförmigem Intervall-Timer, XP/Level/Abzeichen-System, Einrichtungsbildschirm, Sprachansagen und GitHub Online-Trainingsdatenbank (`workouts.json`).

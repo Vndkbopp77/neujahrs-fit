@@ -94,7 +94,7 @@ class MainActivity : AppCompatActivity(), TextToSpeech.OnInitListener {
         }
 
         webView = WebView(this).apply {
-            setBackgroundColor(Color.parseColor("#0F1117"))
+            setBackgroundColor(Color.parseColor("#0B0F1A"))
             settings.apply {
                 javaScriptEnabled = true
                 domStorageEnabled = true
@@ -193,11 +193,6 @@ class MainActivity : AppCompatActivity(), TextToSpeech.OnInitListener {
             runOnUiThread {
                 if (enabled) ensureNotificationPermission()
                 ReminderScheduler.saveAndSchedule(this@MainActivity, enabled, hour, minute, daysCsv)
-                Toast.makeText(
-                    this@MainActivity,
-                    if (enabled) "Erinnerung gespeichert!" else "Erinnerungen deaktiviert",
-                    Toast.LENGTH_SHORT
-                ).show()
             }
         }
 
