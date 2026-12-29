@@ -1,4 +1,5 @@
 <resources>
-    <color name="bg_dark">#0D1117</color>
-    <color name="accent_emerald">#10B981</color>
+    <color name="bg_dark">#101412</color>
+    <color name="nav_dark">#171D1A</color>
+    <color name="accent_emerald">#68DBB0</color>
 </resources>

@@ -114,7 +114,7 @@ class MainActivity : AppCompatActivity(), TextToSpeech.OnInitListener {
         }
 
         webView = WebView(this).apply {
-            setBackgroundColor(Color.parseColor("#0D1117"))
+            setBackgroundColor(Color.parseColor("#101412"))
             setLayerType(View.LAYER_TYPE_HARDWARE, null)
             overScrollMode = View.OVER_SCROLL_NEVER
             isVerticalScrollBarEnabled = false
@@ -260,7 +260,7 @@ class MainActivity : AppCompatActivity(), TextToSpeech.OnInitListener {
                 readTimeout = 12000
                 useCaches = false
                 setRequestProperty("Accept", "application/json")
-                setRequestProperty("User-Agent", "NeujahrsFit/0.8.0 (Android; OpenSource)")
+                setRequestProperty("User-Agent", "NeujahrsFit/0.9.0 (Android; OpenSource)")
                 if (token.isNotBlank()) {
                     setRequestProperty("Authorization", "token ${token.trim()}")
                 }
@@ -322,6 +322,20 @@ class MainActivity : AppCompatActivity(), TextToSpeech.OnInitListener {
 
         @JavascriptInterface
         fun isTtsAvailable(): Boolean = isTtsReady
+
+        @JavascriptInterface
+        fun setSystemBarColors(statusHex: String, navHex: String) {
+            runOnUiThread {
+                try {
+                    val sCol = Color.parseColor(statusHex)
+                    val nCol = Color.parseColor(navHex)
+                    window.statusBarColor = sCol
+                    window.navigationBarColor = nCol
+                    webView.setBackgroundColor(sCol)
+                } catch (_: Exception) {
+                }
+            }
+        }
 
         @JavascriptInterface
         fun getGermanVoices(): String {

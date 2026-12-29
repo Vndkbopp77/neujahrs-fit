@@ -1,6 +1,6 @@
 # Neujahrs-Fit
 
-> **Status: Vorabversion (`v0.8.0`)** – Die App ist aktiv in Entwicklung. Die Version **`1.0.0`** ist für das erste vollständig abgerundete Release reserviert.
+> **Status: Vorabversion (`v0.9.0`)** – Die App ist aktiv in Entwicklung. Die Version **`1.0.0`** ist für das erste vollständig abgerundete Release reserviert.
 
 Eine leichtgewichtige, werbefreie Android-App für gelenkschonendes Heimtraining und alltagstaugliches Kalorien- & Ernährungstracking. Entwickelt für den Alltag zu Hause (auch auf hartem Fliesenboden, komplett ohne Sprünge) und flexibel nutzbar – ganz ohne Geräte oder mit Widerstandsbändern, Kurzhanteln und Matte.
 
@@ -83,7 +83,12 @@ Dieses Projekt folgt [Semantic Versioning](https://semver.org/lang/de/):
 - **`0.x.y`** – Vorabversionen während der aktiven Entwicklung (`x` = neue Funktionsblöcke/Meilensteine, `y` = Fehlerbehebungen und Feinschliff).
 - **`1.0.0`** – Erstes stabiles, vollständiges Release.
 
-### v0.8.0 (aktuell) – Kalorienzähler, Ernährungstagebuch & offene Datenbank ohne Token
+### v0.9.0 (aktuell) – Material Design 3 (Material You) & spielerischer Feinschliff
+- **Material Design 3 Oberfläche:** Authentic Android-Design mit tonalen Flächen, abgerundeter Pill-Navigation, M3-Segmented-Buttons, Filter-Chips, abgerundeten Dialogen und angepasster Status-/Navigationsleiste.
+- **Material You Farbthemen:** Vier auswählbare Farbschemata (*Smaragd, Ozean, Bernstein, Lavendel*) direkt im Profil-Tab – inklusive automatischer Anpassung der Android-Systemleisten.
+- **Dosierte Emojis & verspielte Akzente:** Übersichtlich eingesetzte Emojis für Mahlzeiten, Trainingstage, Workouts und Abzeichen sowie ausdrucksstärkere Coach-Figur – weiterhin ohne Blur-Effekte für flüssiges 60/120-Hz-Scrollen.
+
+### v0.8.0 – Kalorienzähler, Ernährungstagebuch & offene Datenbank ohne Token
 - **Neuer Tab *Essen*:** Tages-Kalorienziel (Mifflin-St-Jeor), Makronährstoff-Balken (Eiweiß, Kohlenhydrate, Fett), Wasser-Tracker und vier Mahlzeiten-Blöcke mit Datumswechsel.
 - **Lebensmittel-Datenbank (`foods.json`) + Open Food Facts:** 96 deutsche Basis-Lebensmittel offline verfügbar, kostenlose Online-Suche nach Markenprodukten ohne API-Key sowie eigene Einträge und Portionsrechner.
 - **Aufgeräumte 5-Tab-Navigation:** *Workouts* und *Übungskatalog* übersichtlich im Tab *Training* zusammengefasst.
