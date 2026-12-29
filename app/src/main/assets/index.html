@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
 <meta name="theme-color" content="#0B0F1A">
-<title>Neujahrs-Fit v3.1</title>
+<title>Neujahrs-Fit v3.2</title>
 <style>
   :root {
     --bg: #0B0F1A;
@@ -66,7 +66,7 @@
     cursor: pointer;
   }
   h1 { margin: 0; font-size: 1.06rem; font-weight: 800; letter-spacing: -0.02em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-  .subtitle { font-size: 0.72rem; color: var(--muted); margin-top: 1px; }
+  .subtitle { font-size: 0.72rem; color: var(--muted); margin-top: 1px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 
   .header-pills { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
   .stat-pill {
@@ -183,7 +183,7 @@
   .tip-list li:last-child { margin-bottom: 0; }
 
   /* CHIPS & FILTER */
-  .filter-row { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 6px; margin-bottom: 11px; scrollbar-width: none; }
+  .filter-row { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 6px; margin-bottom: 10px; scrollbar-width: none; }
   .filter-row::-webkit-scrollbar { display: none; }
   .chip {
     background: var(--card); color: var(--muted); border: 1px solid var(--border);
@@ -226,7 +226,7 @@
   .day-sub { font-size: 0.77rem; color: var(--muted); margin-top: 2px; }
 
   .badge {
-    font-size: 0.69rem; font-weight: 800; padding: 5px 10px; border-radius: 999px;
+    font-size: 0.69rem; font-weight: 800; padding: 4px 9px; border-radius: 999px;
     white-space: nowrap; flex-shrink: 0;
   }
   .badge-a { background: rgba(16, 185, 129, 0.18); color: #6EE7B7; }
@@ -259,6 +259,15 @@
     background: rgba(16, 185, 129, 0.14); border: 1px solid rgba(16, 185, 129, 0.25);
     padding: 4px 9px; border-radius: 9px; display: inline-block; font-weight: 600;
   }
+  .ex-eq-tag {
+    display: inline-block; font-size: 0.68rem; font-weight: 800;
+    padding: 2px 7px; border-radius: 999px; margin-left: 5px; vertical-align: middle;
+    background: rgba(148, 163, 184, 0.15); color: #CBD5E1;
+  }
+  .ex-eq-tag.eq-bands { background: rgba(167, 139, 250, 0.2); color: #DDD6FE; }
+  .ex-eq-tag.eq-dumbbells { background: rgba(56, 189, 248, 0.2); color: #7DD3FC; }
+  .ex-eq-tag.eq-mat { background: rgba(245, 158, 11, 0.2); color: #FCD34D; }
+
   .ex-item.checked .ex-name { text-decoration: line-through; color: var(--muted); }
   .swap-row { display: flex; gap: 6px; margin-top: 6px; flex-wrap: wrap; }
   .swap-btn {
@@ -366,9 +375,19 @@
     transition: all 0.15s ease;
   }
   .choice-card.active { border-color: var(--accent); background: var(--accent-glow); color: #FFFFFF; box-shadow: 0 5px 14px rgba(16, 185, 129, 0.2); }
-  .choice-ico { font-size: 1.6rem; display: block; margin-bottom: 3px; }
-  .choice-lbl { font-size: 0.81rem; font-weight: 800; display: block; }
+  .choice-ico { font-size: 1.55rem; display: block; margin-bottom: 3px; }
+  .choice-lbl { font-size: 0.8rem; font-weight: 800; display: block; }
   .choice-sub { font-size: 0.67rem; color: var(--muted); display: block; margin-top: 2px; }
+
+  .equip-sub-box {
+    margin-top: 9px; padding: 10px; border-radius: 14px;
+    background: rgba(16, 185, 129, 0.08); border: 1px dashed rgba(52, 211, 153, 0.4);
+  }
+  .preview-ex-pills { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 7px; }
+  .preview-ex-pill {
+    font-size: 0.72rem; font-weight: 700; padding: 4px 8px; border-radius: 9px;
+    background: var(--card); border: 1px solid var(--border); color: #E2E8F0;
+  }
 
   /* FLOATING BOTTOM NAV */
   nav {
@@ -440,13 +459,13 @@
   </div>
 </div>
 
-<!-- EINRICHTUNGSBILDSCHIRM (ONBOARDING MIT AKTIVITÄTSSTATUS) -->
+<!-- EINRICHTUNGSBILDSCHIRM (MIT GERÄTE-WAHL & AKTIVITÄTSSTATUS) -->
 <div id="setupOverlay" class="setup-overlay">
   <div class="setup-wrap">
     <div class="setup-hero">
       <div id="setupMascot" style="display:flex; justify-content:center;"></div>
       <h2>Dein Trainings-Profil 🎉</h2>
-      <div class="muted">&Uuml;bungen, Zeiten &amp; Tipps passen sich automatisch an dich an.</div>
+      <div class="muted">&Uuml;bungen, Ger&auml;te &amp; Timer passen sich live an dich an – jederzeit &auml;nderbar.</div>
     </div>
 
     <div class="card">
@@ -499,24 +518,57 @@
         </div>
       </div>
 
-      <label class="field-lbl">6. Dein Trainingsboden Zuhause 🏠</label>
+      <label class="field-lbl">6. Trainierst du mit oder ohne Ger&auml;te? 🏋️</label>
+      <div class="grid-2" id="setupEquipModeGrid">
+        <div class="choice-card active" data-em="no" onclick="selectSetupEquipMode(false)">
+          <span class="choice-ico">🏠</span>
+          <span class="choice-lbl">Ohne Ger&auml;te</span>
+          <span class="choice-sub">Nur K&ouml;rper, Wand &amp; Stuhl</span>
+        </div>
+        <div class="choice-card" data-em="yes" onclick="selectSetupEquipMode(true)">
+          <span class="choice-ico">🏋️</span>
+          <span class="choice-lbl">Mit Ger&auml;ten</span>
+          <span class="choice-sub">B&auml;nder, Hanteln, Matte</span>
+        </div>
+      </div>
+
+      <div id="setupEquipDetails" class="equip-sub-box" style="display:none;">
+        <div class="muted" style="font-size:0.75rem; font-weight:700; margin-bottom:7px;">Welche Ger&auml;te hast du? (Mehrfachwahl m&ouml;glich)</div>
+        <div class="grid-3" id="setupEquipItemsGrid">
+          <div class="choice-card" data-eq="bands" onclick="toggleSetupEquipItem('bands')" style="padding:9px 4px;">
+            <span class="choice-ico" style="font-size:1.35rem;">🎗️</span>
+            <span class="choice-lbl">B&auml;nder</span>
+          </div>
+          <div class="choice-card" data-eq="dumbbells" onclick="toggleSetupEquipItem('dumbbells')" style="padding:9px 4px;">
+            <span class="choice-ico" style="font-size:1.35rem;">🏋️</span>
+            <span class="choice-lbl">Hanteln</span>
+          </div>
+          <div class="choice-card" data-eq="mat" onclick="toggleSetupEquipItem('mat')" style="padding:9px 4px;">
+            <span class="choice-ico" style="font-size:1.35rem;">🧘</span>
+            <span class="choice-lbl">Matte</span>
+          </div>
+        </div>
+      </div>
+
+      <label class="field-lbl">7. Dein Trainingsboden Zuhause 🧱</label>
       <div class="grid-2" id="setupFloorGrid">
         <div class="choice-card active" data-f="tiles" onclick="selectSetupFloor('tiles')" style="padding:10px;">
           <span class="choice-ico" style="font-size:1.3rem;">🧱</span>
           <span class="choice-lbl">Fliesen / Hartboden</span>
         </div>
         <div class="choice-card" data-f="mat" onclick="selectSetupFloor('mat')" style="padding:10px;">
-          <span class="choice-ico" style="font-size:1.3rem;">🧘</span>
-          <span class="choice-lbl">Matte / Teppich</span>
+          <span class="choice-ico" style="font-size:1.3rem;">🧶</span>
+          <span class="choice-lbl">Teppich / Weichboden</span>
         </div>
       </div>
 
       <div style="background:var(--card-2); border:1px solid var(--border); border-radius:14px; padding:12px; margin-top:12px;">
         <div class="card-title" style="font-size:0.84rem; margin-bottom:4px;">
-          <span>✨ Dein dynamischer Start-Plan</span>
+          <span>✨ Live-Vorschau deiner &Uuml;bungen</span>
           <span class="stat-pill xp" id="setupBmiPill">Stufe 1</span>
         </div>
-        <div class="muted" id="setupPlanSummary" style="font-size:0.78rem; margin-bottom:6px;"></div>
+        <div class="muted" id="setupPlanSummary" style="font-size:0.77rem;"></div>
+        <div class="preview-ex-pills" id="setupPreviewExercises"></div>
         <ul class="tip-list" id="setupPreviewTips"></ul>
       </div>
 
@@ -550,7 +602,6 @@
 <main>
   <!-- TAB 1: ENDLOS-PLAN & SMARTE EMPFEHLUNGEN -->
   <section id="view-plan" class="view active">
-    <!-- HERO CARD WITH MASCOT -->
     <div class="hero-card">
       <div class="hero-top">
         <div class="mascot-wrap" id="dashMascot"></div>
@@ -572,7 +623,7 @@
       <div class="progress-bar"><div class="progress-fill" id="xpProgressFill"></div></div>
     </div>
 
-    <!-- SMARTE COACH-EMPFEHLUNG ANHAND DES FORTSCHRITTS -->
+    <!-- SMARTE COACH-EMPFEHLUNG -->
     <div class="smart-rec-card" id="smartRecCard">
       <div class="smart-rec-head">
         <div class="smart-rec-ico" id="smartRecIco">🧠</div>
@@ -594,12 +645,12 @@
         <div class="muted" id="coachSummary" style="margin-bottom:6px;"></div>
         <ul class="tip-list" id="coachTipsList"></ul>
         <div class="btn-row" style="margin-top:10px;">
-          <button class="btn btn-secondary btn-sm" onclick="openSetupOverlay(true)">✏️ Profil &amp; Aktivit&auml;t &auml;ndern</button>
+          <button class="btn btn-secondary btn-sm" onclick="openSetupOverlay(true)">✏️ Profil &amp; Ger&auml;te &auml;ndern</button>
         </div>
       </div>
     </div>
 
-    <!-- ENDLOS-WOCHEN NAVIGATOR (UNBEGRENZT ÜBER DEN 17.01. HINAUS) -->
+    <!-- ENDLOS-WOCHEN NAVIGATOR -->
     <div class="week-nav">
       <button class="week-nav-btn" id="prevWeekBtn" onclick="changeWeek(-1)">◀</button>
       <div class="week-nav-center">
@@ -618,14 +669,14 @@
     <div id="daysContainer"></div>
   </section>
 
-  <!-- TAB 2: ONLINE-WORKOUTS & BAUKASTEN -->
+  <!-- TAB 2: WORKOUT-BIBLIOTHEK & BAUKASTEN -->
   <section id="view-workouts" class="view">
     <div class="card">
       <div class="card-title">
         <span>☁️ Workout-Bibliothek</span>
         <span class="stat-pill xp" id="dbStatusPill">Bereit</span>
       </div>
-      <div class="muted" id="dbMetaText">Synchronisiert sich mit deiner Online-Datenbank &amp; passt &Uuml;bungen dynamisch an.</div>
+      <div class="muted" id="dbMetaText">16 Workouts &amp; 84 &Uuml;bungen · dynamisch an deine Ger&auml;te angepasst.</div>
       <div class="btn-row">
         <button class="btn btn-secondary" onclick="syncOnlineDb(true)">🔄 Sync</button>
         <button class="btn btn-primary" onclick="toggleBuilder()">🛠️ Eigenes bauen</button>
@@ -660,7 +711,8 @@
         </div>
       </div>
 
-      <label class="field-lbl">&Uuml;bungen antippen (mind. 1)</label>
+      <label class="field-lbl">&Uuml;bungen antippen (gefiltert nach deinen Ger&auml;ten)</label>
+      <input type="text" id="builderSearch" placeholder="🔍 Übung filtern..." oninput="renderBuilderExercises()" style="margin-bottom:4px;">
       <div class="builder-list" id="builderExercises"></div>
 
       <div class="btn-row">
@@ -670,10 +722,13 @@
     </div>
 
     <div class="filter-row" id="workoutFilterRow">
-      <button class="chip active" onclick="filterWorkouts('all', this)">✨ Alle</button>
+      <button class="chip active" onclick="filterWorkouts('match', this)">✅ F&uuml;r mich</button>
+      <button class="chip" onclick="filterWorkouts('all', this)">✨ Alle</button>
       <button class="chip" onclick="filterWorkouts('Rücken', this)">🦁 R&uuml;cken</button>
       <button class="chip" onclick="filterWorkouts('Ausdauer', this)">⚡ Ausdauer</button>
-      <button class="chip" onclick="filterWorkouts('Rumpf & Haltung', this)">🌿 Mobilisation</button>
+      <button class="chip" onclick="filterWorkouts('Beine & Po', this)">🦵 Beine</button>
+      <button class="chip" onclick="filterWorkouts('Schultern & Arme', this)">💪 Arme</button>
+      <button class="chip" onclick="filterWorkouts('Dehnen & Mobilität', this)">🌿 Dehnen</button>
       <button class="chip" onclick="filterWorkouts('custom', this)">🛠️ Eigene</button>
     </div>
 
@@ -735,23 +790,36 @@
     </div>
   </section>
 
-  <!-- TAB 4: ÜBUNGS-KATALOG -->
+  <!-- TAB 4: ÜBUNGS-KATALOG (84 ÜBUNGEN MIT GERÄTE-FILTER) -->
   <section id="view-guide" class="view">
     <div class="card">
-      <div class="card-title"><span>💪 &Uuml;bungs-Guide (Stufen 1–3)</span></div>
-      <input type="text" id="guideSearch" placeholder="🔍 Suchen (z. B. Wand, Rücken, Stuhl)..." oninput="renderGuide()">
-      <div class="filter-row" style="margin-top:10px; margin-bottom:0;">
-        <button class="chip active" onclick="filterGuideCat('all', this)">Alle</button>
+      <div class="card-title">
+        <span>💪 &Uuml;bungs-Datenbank</span>
+        <span class="stat-pill xp" id="guideCountPill">84 &Uuml;bungen</span>
+      </div>
+      <input type="text" id="guideSearch" placeholder="🔍 Suchen (z. B. Wand, Band, Hantel, Rücken)..." oninput="renderGuide()">
+      <div class="filter-row" id="guideEquipRow" style="margin-top:9px; margin-bottom:4px;">
+        <button class="chip active" onclick="filterGuideEquip('match', this)">✅ F&uuml;r mich</button>
+        <button class="chip" onclick="filterGuideEquip('all', this)">✨ Alle</button>
+        <button class="chip" onclick="filterGuideEquip('none', this)">🏠 Ohne Ger&auml;te</button>
+        <button class="chip" onclick="filterGuideEquip('bands', this)">🎗️ B&auml;nder</button>
+        <button class="chip" onclick="filterGuideEquip('dumbbells', this)">🏋️ Hanteln</button>
+        <button class="chip" onclick="filterGuideEquip('mat', this)">🧘 Matte</button>
+      </div>
+      <div class="filter-row" id="guideCatRow" style="margin-bottom:0;">
+        <button class="chip active" onclick="filterGuideCat('all', this)">Alle Bereiche</button>
         <button class="chip" onclick="filterGuideCat('Rücken', this)">🦁 R&uuml;cken</button>
         <button class="chip" onclick="filterGuideCat('Ausdauer', this)">⚡ Ausdauer</button>
         <button class="chip" onclick="filterGuideCat('Beine & Po', this)">🦵 Beine</button>
         <button class="chip" onclick="filterGuideCat('Rumpf & Haltung', this)">🧱 Rumpf</button>
+        <button class="chip" onclick="filterGuideCat('Schultern & Arme', this)">💪 Arme</button>
+        <button class="chip" onclick="filterGuideCat('Dehnen & Mobilität', this)">🌿 Dehnen</button>
       </div>
     </div>
     <div id="guideContainer"></div>
   </section>
 
-  <!-- TAB 5: ERFOLGE, STIMME & EINSTELLUNGEN -->
+  <!-- TAB 5: ERFOLGE, GERÄTE, STIMME & EINSTELLUNGEN -->
   <section id="view-stats" class="view">
     <div class="stat-grid">
       <div class="stat-box">
@@ -771,6 +839,41 @@
       </div>
     </div>
 
+    <!-- PROFIL & GERÄTE SCHNELL-UMSCHALTER -->
+    <div class="card">
+      <div class="card-title">
+        <span>👤 Profil &amp; Ger&auml;te</span>
+        <button class="btn btn-secondary btn-sm" onclick="openSetupOverlay(true)">✏️ Einrichtung</button>
+      </div>
+      <div class="muted" id="profileSummaryLine">Noch nicht eingerichtet.</div>
+
+      <label class="field-lbl" style="margin-top:10px;">Ger&auml;te jederzeit umschalten (passt alle &Uuml;bungen sofort an)</label>
+      <div class="grid-4" id="quickEquipRow">
+        <div class="choice-card" data-qeq="none" onclick="quickToggleEquipment('none')" style="padding:8px 3px;">
+          <span class="choice-ico" style="font-size:1.25rem;">🏠</span>
+          <span class="choice-lbl" style="font-size:0.72rem;">Ohne</span>
+        </div>
+        <div class="choice-card" data-qeq="bands" onclick="quickToggleEquipment('bands')" style="padding:8px 3px;">
+          <span class="choice-ico" style="font-size:1.25rem;">🎗️</span>
+          <span class="choice-lbl" style="font-size:0.72rem;">B&auml;nder</span>
+        </div>
+        <div class="choice-card" data-qeq="dumbbells" onclick="quickToggleEquipment('dumbbells')" style="padding:8px 3px;">
+          <span class="choice-ico" style="font-size:1.25rem;">🏋️</span>
+          <span class="choice-lbl" style="font-size:0.72rem;">Hanteln</span>
+        </div>
+        <div class="choice-card" data-qeq="mat" onclick="quickToggleEquipment('mat')" style="padding:8px 3px;">
+          <span class="choice-ico" style="font-size:1.25rem;">🧘</span>
+          <span class="choice-lbl" style="font-size:0.72rem;">Matte</span>
+        </div>
+      </div>
+
+      <div class="btn-row">
+        <button class="btn btn-secondary btn-sm" onclick="adjustProgression(-1)">🔽 Stufe senken</button>
+        <button class="btn btn-primary btn-sm" onclick="adjustProgression(1)">🔼 Stufe steigern</button>
+        <button class="btn btn-secondary btn-sm" onclick="clearExerciseOverrides()">🔄 Automatik</button>
+      </div>
+    </div>
+
     <!-- TROPHÄEN -->
     <div class="card">
       <div class="card-title">
@@ -780,10 +883,10 @@
       <div class="trophy-grid" id="trophyGrid"></div>
     </div>
 
-    <!-- ORGANISCHE COACH-STIMME EINSTELLUNGEN -->
+    <!-- ORGANISCHE COACH-STIMME -->
     <div class="card" id="voiceSettingsCard">
       <div class="card-title"><span>🎙️ Coach-Stimme (Natürlich &amp; Organisch)</span></div>
-      <div class="muted">Die App w&auml;hlt automatisch die hochwertigste deutsche Google-Neuralstimme deines Handys. Du kannst hier feinjustieren:</div>
+      <div class="muted">W&auml;hlt automatisch die beste deutsche Google-HD-Stimme deines Handys:</div>
       <label class="field-lbl">Verf&uuml;gbare deutsche Stimmen</label>
       <select id="voiceSelect" onchange="applyVoiceSelection()"></select>
       <div class="grid-2" style="margin-top:6px;">
@@ -814,20 +917,6 @@
         <button class="btn btn-primary" onclick="addWeight()" style="flex:1; min-width:95px;">💾 Speichern</button>
       </div>
       <div id="weightList" style="margin-top:10px;"></div>
-    </div>
-
-    <!-- PROFIL & INTENSITÄTSSTUFE -->
-    <div class="card">
-      <div class="card-title">
-        <span>👤 Profil &amp; Trainingsstufe</span>
-        <button class="btn btn-secondary btn-sm" onclick="openSetupOverlay(true)">✏️ Bearbeiten</button>
-      </div>
-      <div class="muted" id="profileSummaryLine">Noch nicht eingerichtet.</div>
-      <div class="btn-row">
-        <button class="btn btn-secondary btn-sm" onclick="adjustProgression(-1)">🔽 Stufe senken</button>
-        <button class="btn btn-primary btn-sm" onclick="adjustProgression(1)">🔼 Stufe steigern</button>
-        <button class="btn btn-secondary btn-sm" onclick="clearExerciseOverrides()">🔄 &Uuml;bungen Reset</button>
-      </div>
     </div>
 
     <!-- TRAININGS-ERINNERUNGEN -->
@@ -902,7 +991,14 @@ const STORAGE_KEY = "neujahrsfit_v2_state";
 const DB_CACHE_KEY = "neujahrsfit_v2_db_cache";
 const RING_CIRCUMFERENCE = 2 * Math.PI * 96;
 
-const FALLBACK_DB = {"version": "2027.4-lokal", "updatedAt": "2026-12-29", "info": "Dynamische Trainings-Datenbank (Größe, Gewicht, Aktivitätslevel & Endlos-Wochen)", "ladders": {"pull": ["schulterblatt-squeeze", "tuerrahmen-rudern", "tuerrahmen-rudern-tief"], "hinge": ["hueft-kreisen", "good-mornings", "good-mornings-y"], "legs": ["box-squats", "kniebeugen-frei", "ausfallschritt-flach"], "posture": ["brustoeffner-tuer", "wand-engel", "wand-engel-hold"], "push": ["wand-liegestuetze", "kuechenzeilen-liegestuetze", "tiefe-stuetz-liegestuetze"], "cardio1": ["marschieren-sanft", "marschieren-arme", "knieheben-tempo"], "cardio2": ["step-touches-sanft", "step-touches-rotation", "seitliches-anfersen"], "cardio3": ["schattenboxen-locker", "schattenboxen", "schattenboxen-kombi"], "cardio4": ["wadenheben-wand", "halbe-kniebeuge-reach", "squat-to-knee"]}, "workouts": [{"id": "baustein-a", "title": "Baustein A: Rücken & Kraft", "emoji": "🦁", "category": "Rücken", "level": "Dynamisch angepasst", "work": 35, "rest": 25, "roundRest": 60, "rounds": 3, "adaptLadders": ["pull", "hinge", "legs", "posture", "push"], "exerciseIds": ["tuerrahmen-rudern", "good-mornings", "box-squats", "wand-engel", "wand-liegestuetze"]}, {"id": "baustein-b", "title": "Baustein B: Fliesen-Ausdauer", "emoji": "⚡", "category": "Ausdauer", "level": "Dynamisch angepasst", "work": 45, "rest": 15, "roundRest": 60, "rounds": 3, "adaptLadders": ["cardio1", "cardio2", "cardio3", "cardio4"], "exerciseIds": ["marschieren-arme", "step-touches-rotation", "schattenboxen", "halbe-kniebeuge-reach"]}, {"id": "ruecken-express", "title": "Rücken-Express (10 Min.)", "emoji": "🧘", "category": "Rücken", "level": "Perfekt für zwischendurch", "work": 35, "rest": 20, "roundRest": 45, "rounds": 2, "adaptLadders": ["pull", "posture", "hinge"], "exerciseIds": ["tuerrahmen-rudern", "wand-engel", "schulterblatt-squeeze", "good-mornings"]}, {"id": "gelenk-mobilisation", "title": "Gelenk- & Hüft-Reset", "emoji": "🌿", "category": "Rumpf & Haltung", "level": "Regenerationstag / Sanft", "work": 40, "rest": 15, "roundRest": 45, "rounds": 2, "exerciseIds": ["hueft-kreisen", "waden-dehnung-wand", "brustoeffner-tuer", "stehendes-knieheben"]}, {"id": "ganzkoerper-mix", "title": "Kraft- & Puls-Mix", "emoji": "🔥", "category": "Ausdauer", "level": "Abwechslung für Fortgeschrittene", "work": 40, "rest": 20, "roundRest": 60, "rounds": 3, "adaptLadders": ["legs", "cardio3", "pull", "cardio2", "push"], "exerciseIds": ["box-squats", "schattenboxen", "tuerrahmen-rudern", "step-touches-rotation", "wand-liegestuetze"]}, {"id": "ausdauer-plus", "title": "Ausdauer-Plus (Steigerung)", "emoji": "🚀", "category": "Ausdauer", "level": "Hoher Energieverbrauch", "work": 50, "rest": 15, "roundRest": 60, "rounds": 4, "adaptLadders": ["cardio1", "cardio2", "cardio3", "cardio4"], "exerciseIds": ["marschieren-arme", "step-touches-rotation", "schattenboxen", "seitliches-anfersen", "halbe-kniebeuge-reach"]}], "exercises": [{"id": "schulterblatt-squeeze", "emoji": "🦅", "name": "Schulterblatt-Zug im Stand", "category": "Rücken", "tier": 1, "ladder": "pull", "easierId": "", "harderId": "tuerrahmen-rudern", "tip": "Aufrecht stehen, Ellbogen seitlich neben den Körper ziehen und die Schulterblätter 2 Sekunden kraftvoll zusammenpressen."}, {"id": "tuerrahmen-rudern", "emoji": "🚪", "name": "Türrahmen-Rudern", "category": "Rücken", "tier": 2, "ladder": "pull", "easierId": "schulterblatt-squeeze", "harderId": "tuerrahmen-rudern-tief", "tip": "Mit beiden Händen am Türrahmen greifen, kontrolliert nach hinten lehnen und über die Schulterblätter wieder nach vorne ziehen."}, {"id": "tuerrahmen-rudern-tief", "emoji": "🦍", "name": "Intensives Türrahmen-Rudern", "category": "Rücken", "tier": 3, "ladder": "pull", "easierId": "tuerrahmen-rudern", "harderId": "", "tip": "Füße weiter nach vorn stellen für steileren Winkel, beim Heranziehen oben 2 Sekunden halten und langsam ablassen."}, {"id": "hueft-kreisen", "emoji": "🌀", "name": "Sanftes Hüft- & Beckenkreisen", "category": "Rücken", "tier": 1, "ladder": "hinge", "easierId": "", "harderId": "good-mornings", "tip": "Hüftbreiter Stand, Knie weich lassen und ruhige, kontrollierte Kreise mit dem Becken ziehen. Mobilisiert den unteren Rücken."}, {"id": "good-mornings", "emoji": "🙇", "name": "Good Mornings im Stehen", "category": "Rücken", "tier": 2, "ladder": "hinge", "easierId": "hueft-kreisen", "harderId": "good-mornings-y", "tip": "Knie leicht gebeugt, Po nach hinten schieben, Oberkörper mit geradem Rücken vorbeugen – stoppen, bevor der Rücken rund wird."}, {"id": "good-mornings-y", "emoji": "✨", "name": "Good Mornings mit Y-Armen", "category": "Rücken", "tier": 3, "ladder": "hinge", "easierId": "good-mornings", "harderId": "", "tip": "Beim geraden Vorbeugen beide Arme lang nach vorne-oben strecken. Stärkt den gesamten Rückenstrecker deutlich intensiver."}, {"id": "box-squats", "emoji": "🪑", "name": "Box-Squats (Sofa / Stuhl)", "category": "Beine & Po", "tier": 1, "ladder": "legs", "easierId": "", "harderId": "kniebeugen-frei", "tip": "Stuhl direkt an die Wand stellen oder Sofa nutzen. Kurz kontrolliert antippen und kräftig über die Fersen hochdrücken."}, {"id": "kniebeugen-frei", "emoji": "🦵", "name": "Kontrollierte Kniebeugen", "category": "Beine & Po", "tier": 2, "ladder": "legs", "easierId": "box-squats", "harderId": "ausfallschritt-flach", "tip": "Schulterbreiter Stand, Po weit nach hinten schieben, Rücken gerade lassen und kontrolliert ohne Schwung wieder aufrichten."}, {"id": "ausfallschritt-flach", "emoji": "🏃", "name": "Ausfallschritte nach hinten", "category": "Beine & Po", "tier": 3, "ladder": "legs", "easierId": "kniebeugen-frei", "harderId": "", "tip": "Großen, stabilen Schritt nach hinten setzen (bei Bedarf Wand leicht antippen), tief kontrolliert absenken und über das vordere Bein hochdrücken."}, {"id": "brustoeffner-tuer", "emoji": "🌬️", "name": "Brustöffner im Türrahmen", "category": "Rücken", "tier": 1, "ladder": "posture", "easierId": "", "harderId": "wand-engel", "tip": "Unterarme links und rechts an den Türrahmen legen und sanft nach vorne lehnen, bis eine angenehme Dehnung in der Brust spürbar ist."}, {"id": "wand-engel", "emoji": "👼", "name": "Wand-Engel (Wall Angels)", "category": "Rücken", "tier": 2, "ladder": "posture", "easierId": "brustoeffner-tuer", "harderId": "wand-engel-hold", "tip": "Rücken und Hinterkopf an die Wand lehnen, Arme im W anlegen und langsam nach oben ins Y schieben."}, {"id": "wand-engel-hold", "emoji": "💎", "name": "Wand-Engel mit 3s Halten", "category": "Rücken", "tier": 3, "ladder": "posture", "easierId": "wand-engel", "harderId": "", "tip": "Arme an der Wand ganz nach oben schieben, dort 3 Sekunden fest an die Wand pressen und langsam zurückführen."}, {"id": "wand-liegestuetze", "emoji": "🧱", "name": "Wand-Liegestütze", "category": "Rumpf & Haltung", "tier": 1, "ladder": "push", "easierId": "", "harderId": "kuechenzeilen-liegestuetze", "tip": "Hände schulterbreit an die Wand setzen, Körper wie ein Brett anspannen, Brust kontrolliert Richtung Wand senken und wegdrücken."}, {"id": "kuechenzeilen-liegestuetze", "emoji": "💪", "name": "Erhöhte Liegestütze (Tisch)", "category": "Rumpf & Haltung", "tier": 2, "ladder": "push", "easierId": "wand-liegestuetze", "harderId": "tiefe-stuetz-liegestuetze", "tip": "Hände an einer stabilen, rutschfesten Küchenzeile oder Tischkante abstützen, Bauch fest anspannen und sauber drücken."}, {"id": "tiefe-stuetz-liegestuetze", "emoji": "🔥", "name": "Tiefe Liegestütze (Sofakante)", "category": "Rumpf & Haltung", "tier": 3, "ladder": "push", "easierId": "kuechenzeilen-liegestuetze", "harderId": "", "tip": "Hände auf einer festen, niedrigen Sofakante oder stabilen Erhöhung abstützen – deutlich mehr Last für Brust, Schultern & Rumpf."}, {"id": "marschieren-sanft", "emoji": "🚶", "name": "Lockeres Gehen auf der Stelle", "category": "Ausdauer", "tier": 1, "ladder": "cardio1", "easierId": "", "harderId": "marschieren-arme", "tip": "Gleichmäßiges, gelenkschonendes Gehen auf der Stelle – Arme entspannt mitschwingen und ruhig atmen."}, {"id": "marschieren-arme", "emoji": "⚡", "name": "Zügiges Marschieren + Arme", "category": "Ausdauer", "tier": 2, "ladder": "cardio1", "easierId": "marschieren-sanft", "harderId": "knieheben-tempo", "tip": "Aufrecht bleiben, Knie moderat heben und die angewinkelten Arme kräftig im Takt mitschwingen."}, {"id": "knieheben-tempo", "emoji": "🚀", "name": "Power-Knieheben im Tempo", "category": "Ausdauer", "tier": 3, "ladder": "cardio1", "easierId": "marschieren-arme", "harderId": "", "tip": "Knie zügig bis auf Hüfthöhe ziehen, Arme aktiv gegensteuern – bringt den Puls hoch, ganz ohne Sprung."}, {"id": "step-touches-sanft", "emoji": "👣", "name": "Ruhige Step-Touches", "category": "Ausdauer", "tier": 1, "ladder": "cardio2", "easierId": "", "harderId": "step-touches-rotation", "tip": "Kontrollierter Schritt nach rechts, linken Fuß heranziehen und zurück nach links. Stabil und gelenkschonend."}, {"id": "step-touches-rotation", "emoji": "🕺", "name": "Step-Touches + Oberkörper-Drehung", "category": "Ausdauer", "tier": 2, "ladder": "cardio2", "easierId": "step-touches-sanft", "harderId": "seitliches-anfersen", "tip": "Große Schritte seitwärts, Drehung bewusst aus der Brustwirbelsäule statt aus dem unteren Rücken."}, {"id": "seitliches-anfersen", "emoji": "👟", "name": "Dynamisches Anfersen im Stand", "category": "Ausdauer", "tier": 3, "ladder": "cardio2", "easierId": "step-touches-rotation", "harderId": "", "tip": "Breiter Stand, zügig Gewicht verlagern, Ferse Richtung Po ziehen und Arme aktiv nach hinten rudern."}, {"id": "schattenboxen-locker", "emoji": "🧤", "name": "Lockeres Boxen im Stand", "category": "Ausdauer", "tier": 1, "ladder": "cardio3", "easierId": "", "harderId": "schattenboxen", "tip": "Fester, breiter Stand, Knie weich und kontrolliert im gleichmäßigen Rhythmus nach vorne boxen."}, {"id": "schattenboxen", "emoji": "🥊", "name": "Schattenboxen im Stand", "category": "Ausdauer", "tier": 2, "ladder": "cardio3", "easierId": "schattenboxen-locker", "harderId": "schattenboxen-kombi", "tip": "Stabiler Stand mit leicht gebeugten Knien, Bauch fest anspannen und zügig abwechselnd nach vorne boxen."}, {"id": "schattenboxen-kombi", "emoji": "💥", "name": "Power-Boxen (Gerade & Haken)", "category": "Ausdauer", "tier": 3, "ladder": "cardio3", "easierId": "schattenboxen", "harderId": "", "tip": "Zwei schnelle Geraden, zwei Aufwärtshaken – Oberkörper leicht mitdrehen und Rumpf durchgehend fest halten."}, {"id": "wadenheben-wand", "emoji": "🩰", "name": "Wadenheben & Arme hoch", "category": "Beine & Po", "tier": 1, "ladder": "cardio4", "easierId": "", "harderId": "halbe-kniebeuge-reach", "tip": "Langsam auf die Fußballen hochdrücken und gleichzeitig die Arme heben. Stärkt Sprunggelenke und Waden sanft."}, {"id": "halbe-kniebeuge-reach", "emoji": "🙌", "name": "Halbe Kniebeuge + Arme hoch", "category": "Ausdauer", "tier": 2, "ladder": "cardio4", "easierId": "wadenheben-wand", "harderId": "squat-to-knee", "tip": "Nur flach in die Knie gehen, beim Aufrichten beide Arme kontrolliert Richtung Decke strecken (kein Hohlkreuz)."}, {"id": "squat-to-knee", "emoji": "⚡", "name": "Kniebeuge + Knie-Ellbogen-Zug", "category": "Ausdauer", "tier": 3, "ladder": "cardio4", "easierId": "halbe-kniebeuge-reach", "harderId": "", "tip": "Aus der kontrollierten Kniebeuge hochdrücken und abwechselnd ein Knie diagonal Richtung Ellbogen ziehen."}, {"id": "stehendes-knieheben", "emoji": "🦵", "name": "Stehendes Knieheben (Core)", "category": "Rumpf & Haltung", "tier": 1, "ladder": "", "easierId": "", "harderId": "knieheben-tempo", "tip": "Mit einer Hand leicht an der Wand abstützen, Knie langsam heben und bewusst den Bauch fest anspannen."}, {"id": "waden-dehnung-wand", "emoji": "🧘", "name": "Wadendehnung an der Wand", "category": "Beine & Po", "tier": 1, "ladder": "", "easierId": "", "harderId": "", "tip": "Hände an die Wand, großen Schritt nach hinten und die hintere Ferse fest nach unten drücken. Nach 20 Sekunden Seite wechseln."}]};
+const FALLBACK_DB = {"version": "2027.5-lokal", "updatedAt": "2026-12-29", "info": "Große adaptive Datenbank (84 Übungen · 16 Workouts · Mit & Ohne Geräte)", "ladders": {"pull": ["schulterblatt-squeeze", "tuerrahmen-rudern", "tuerrahmen-rudern-tief"], "hinge": ["hueft-kreisen", "good-mornings", "good-mornings-y"], "legs": ["box-squats", "kniebeugen-frei", "ausfallschritt-flach"], "posture": ["brustoeffner-tuer", "wand-engel", "wand-engel-hold"], "push": ["wand-liegestuetze", "kuechenzeilen-liegestuetze", "tiefe-stuetz-liegestuetze"], "cardio1": ["marschieren-sanft", "marschieren-arme", "knieheben-tempo"], "cardio2": ["step-touches-sanft", "step-touches-rotation", "seitliches-anfersen"], "cardio3": ["schattenboxen-locker", "schattenboxen", "schattenboxen-kombi"], "cardio4": ["wadenheben-wand", "halbe-kniebeuge-reach", "squat-to-knee"], "core": ["stehendes-knieheben", "stehender-crunch-diagonal", "wand-plank"], "shoulders": ["armkreisen-vor-rueck", "w-zu-t-heben", "wand-trizeps-press"], "balance": ["einbeinstand-wand", "seitliches-beinheben-wand", "wand-sit-kurz"], "stretch": ["nacken-seitneigung", "schulter-kreisen-tief", "katze-kuh-stehend", "waden-dehnung-wand", "hueftbeuger-dehnung-stand", "ruecken-aushaengen-tisch"], "pull_bands": ["band-pull-apart-leicht", "band-rudern-stand", "band-rudern-hold"], "posture_bands": ["band-dislocates-weit", "band-face-pulls", "band-aussenrotation"], "push_bands": ["band-brustdruecken-wand", "band-brustdruecken-stand", "band-schraegdruecken"], "legs_bands": ["band-seit-schritte", "band-box-squats", "band-kniebeugen-puls"], "shoulders_bands": ["band-bizeps-curls", "band-seitheben", "band-ueberkopfdruecken"], "pull_dumbbells": ["kh-rudern-abgestuetzt", "kh-rudern-vorgebeugt", "kh-rudern-stopp"], "hinge_dumbbells": ["kh-kreuzheben-leicht", "kh-rumaenisches-kreuzheben", "kh-kreuzheben-rudern-kombi"], "legs_dumbbells": ["kh-box-squats", "kh-goblet-squat", "kh-ausfallschritte-rueck"], "push_dumbbells": ["kh-schulterdruecken-sitzend", "kh-schulterdruecken-stand", "kh-arnold-press"], "shoulders_dumbbells": ["kh-bizeps-curls", "kh-seitheben", "kh-trizeps-kickbacks"], "core_mat": ["mat-beckenkippen", "mat-dead-bug", "mat-unterarmstuetz-knie"], "hinge_mat": ["mat-glute-bridge", "mat-bird-dog", "mat-superman-pulls"], "push_mat": ["mat-katze-kuh", "mat-knie-liegestuetze", "mat-liegestuetze-klassisch"], "stretch_mat": ["mat-childs-pose", "mat-knie-zur-brust", "mat-wirbelsaeulen-twist"]}, "workouts": [{"id": "baustein-a", "title": "Baustein A: Rücken & Kraft", "emoji": "🦁", "category": "Rücken", "level": "Dynamisch angepasst", "requiredEquipment": [], "work": 35, "rest": 25, "roundRest": 60, "rounds": 3, "adaptLadders": ["pull", "hinge", "legs", "posture", "push"], "exerciseIds": ["tuerrahmen-rudern", "good-mornings", "box-squats", "wand-engel", "wand-liegestuetze"]}, {"id": "baustein-b", "title": "Baustein B: Gelenkschonende Ausdauer", "emoji": "⚡", "category": "Ausdauer", "level": "Dynamisch angepasst", "requiredEquipment": [], "work": 45, "rest": 15, "roundRest": 60, "rounds": 3, "adaptLadders": ["cardio1", "cardio2", "cardio3", "cardio4"], "exerciseIds": ["marschieren-arme", "step-touches-rotation", "schattenboxen", "halbe-kniebeuge-reach"]}, {"id": "ruecken-express", "title": "Rücken-Express (10 Min.)", "emoji": "🧘", "category": "Rücken", "level": "Perfekt für zwischendurch", "requiredEquipment": [], "work": 35, "rest": 20, "roundRest": 45, "rounds": 2, "adaptLadders": ["pull", "posture", "hinge", "core"], "exerciseIds": ["tuerrahmen-rudern", "wand-engel", "good-mornings", "stehendes-knieheben"]}, {"id": "gelenk-mobilisation", "title": "Gelenk- & Hüft-Reset", "emoji": "🌿", "category": "Dehnen & Mobilität", "level": "Regenerationstag / Sanft", "requiredEquipment": [], "work": 40, "rest": 15, "roundRest": 45, "rounds": 2, "exerciseIds": ["hueft-kreisen", "katze-kuh-stehend", "brustoeffner-tuer", "waden-dehnung-wand", "hueftbeuger-dehnung-stand"]}, {"id": "ganzkoerper-mix", "title": "Kraft- & Puls-Mix", "emoji": "🔥", "category": "Ausdauer", "level": "Abwechslung & Fettverbrennung", "requiredEquipment": [], "work": 40, "rest": 20, "roundRest": 60, "rounds": 3, "adaptLadders": ["legs", "cardio3", "pull", "cardio2", "push"], "exerciseIds": ["box-squats", "schattenboxen", "tuerrahmen-rudern", "step-touches-rotation", "wand-liegestuetze"]}, {"id": "ausdauer-plus", "title": "Ausdauer-Plus (Steigerung)", "emoji": "🚀", "category": "Ausdauer", "level": "Hoher Energieverbrauch", "requiredEquipment": [], "work": 50, "rest": 15, "roundRest": 60, "rounds": 4, "adaptLadders": ["cardio1", "cardio2", "cardio3", "cardio4"], "exerciseIds": ["marschieren-arme", "step-touches-rotation", "schattenboxen", "halbe-kniebeuge-reach"]}, {"id": "bauch-rumpf-stabil", "title": "Bauch & Rumpf-Stabilität", "emoji": "🛡️", "category": "Rumpf & Haltung", "level": "Dynamisch (Stand oder Matte)", "requiredEquipment": [], "work": 35, "rest": 20, "roundRest": 45, "rounds": 3, "adaptLadders": ["core", "hinge", "balance", "posture"], "exerciseIds": ["stehendes-knieheben", "good-mornings", "einbeinstand-wand", "wand-engel"]}, {"id": "beine-po-kraft", "title": "Beine, Po & Kniestabilität", "emoji": "🦵", "category": "Beine & Po", "level": "Dynamisch angepasst", "requiredEquipment": [], "work": 35, "rest": 25, "roundRest": 60, "rounds": 3, "adaptLadders": ["legs", "hinge", "balance", "cardio4"], "exerciseIds": ["box-squats", "good-mornings", "seitliches-beinheben-wand", "wadenheben-wand"]}, {"id": "schultern-arme-tone", "title": "Schultern & Arme", "emoji": "💪", "category": "Schultern & Arme", "level": "Dynamisch angepasst", "requiredEquipment": [], "work": 35, "rest": 20, "roundRest": 50, "rounds": 3, "adaptLadders": ["shoulders", "push", "pull", "posture"], "exerciseIds": ["w-zu-t-heben", "wand-liegestuetze", "tuerrahmen-rudern", "wand-engel"]}, {"id": "nacken-buero-reset", "title": "Nacken- & Schreibtisch-Reset", "emoji": "💆", "category": "Dehnen & Mobilität", "level": "8 Min. Lockerung", "requiredEquipment": [], "work": 35, "rest": 10, "roundRest": 30, "rounds": 2, "exerciseIds": ["nacken-seitneigung", "schulter-kreisen-tief", "brustoeffner-tuer", "katze-kuh-stehend", "ruecken-aushaengen-tisch"]}, {"id": "morgen-aktivierung", "title": "7-Minuten Morgen-Aktivierung", "emoji": "☀️", "category": "Ausdauer", "level": "Sanfter Wachmacher", "requiredEquipment": [], "work": 35, "rest": 10, "roundRest": 30, "rounds": 2, "exerciseIds": ["marschieren-sanft", "armkreisen-vor-rueck", "hueft-kreisen", "step-touches-sanft", "schulterblatt-squeeze"]}, {"id": "abend-dehnen", "title": "Abend-Cool-down & Dehnen", "emoji": "🌙", "category": "Dehnen & Mobilität", "level": "Runterkommen & Entspannen", "requiredEquipment": [], "work": 40, "rest": 10, "roundRest": 30, "rounds": 1, "exerciseIds": ["ruecken-aushaengen-tisch", "hueftbeuger-dehnung-stand", "waden-dehnung-wand", "nacken-seitneigung", "schulter-kreisen-tief"]}, {"id": "band-ganzkoerper", "title": "Band-Power Ganzkörper", "emoji": "🎗️", "category": "Rücken", "level": "Spezial: Widerstandsband", "requiredEquipment": ["bands"], "work": 40, "rest": 20, "roundRest": 60, "rounds": 3, "exerciseIds": ["band-rudern-stand", "band-box-squats", "band-brustdruecken-stand", "band-face-pulls", "band-bizeps-curls"]}, {"id": "hantel-oberkoerper", "title": "Kurzhantel Rücken & Arme", "emoji": "🏋️", "category": "Schultern & Arme", "level": "Spezial: Kurzhanteln", "requiredEquipment": ["dumbbells"], "work": 40, "rest": 25, "roundRest": 60, "rounds": 3, "exerciseIds": ["kh-rudern-abgestuetzt", "kh-schulterdruecken-sitzend", "kh-bizeps-curls", "kh-seitheben", "kh-trizeps-kickbacks"]}, {"id": "hantel-ganzkoerper", "title": "Kurzhantel Ganzkörper-Kraft", "emoji": "💥", "category": "Beine & Po", "level": "Spezial: Kurzhanteln", "requiredEquipment": ["dumbbells"], "work": 40, "rest": 25, "roundRest": 60, "rounds": 3, "exerciseIds": ["kh-goblet-squat", "kh-rudern-vorgebeugt", "kh-rumaenisches-kreuzheben", "kh-schulterdruecken-stand", "kh-bizeps-curls"]}, {"id": "matte-ruecken-core", "title": "Matten-Flow: Rücken & Core", "emoji": "🧘", "category": "Rumpf & Haltung", "level": "Spezial: Fitnessmatte", "requiredEquipment": ["mat"], "work": 40, "rest": 20, "roundRest": 50, "rounds": 3, "exerciseIds": ["mat-katze-kuh", "mat-glute-bridge", "mat-bird-dog", "mat-dead-bug", "mat-childs-pose"]}], "exercises": [{"id": "schulterblatt-squeeze", "emoji": "🦅", "name": "Schulterblatt-Zug im Stand", "category": "Rücken", "equipment": "none", "tier": 1, "ladder": "pull", "easierId": "", "harderId": "tuerrahmen-rudern", "tip": "Aufrecht stehen, Ellbogen seitlich neben den Körper ziehen und die Schulterblätter 2 Sekunden kraftvoll zusammenpressen."}, {"id": "tuerrahmen-rudern", "emoji": "🚪", "name": "Türrahmen-Rudern", "category": "Rücken", "equipment": "none", "tier": 2, "ladder": "pull", "easierId": "schulterblatt-squeeze", "harderId": "tuerrahmen-rudern-tief", "tip": "Mit beiden Händen am Türrahmen greifen, kontrolliert nach hinten lehnen und über die Schulterblätter wieder nach vorne ziehen."}, {"id": "tuerrahmen-rudern-tief", "emoji": "🦍", "name": "Intensives Türrahmen-Rudern", "category": "Rücken", "equipment": "none", "tier": 3, "ladder": "pull", "easierId": "tuerrahmen-rudern", "harderId": "", "tip": "Füße weiter nach vorn stellen für steileren Winkel, beim Heranziehen oben 2 Sekunden halten und langsam ablassen."}, {"id": "hueft-kreisen", "emoji": "🌀", "name": "Sanftes Hüft- & Beckenkreisen", "category": "Rücken", "equipment": "none", "tier": 1, "ladder": "hinge", "easierId": "", "harderId": "good-mornings", "tip": "Hüftbreiter Stand, Knie weich lassen und ruhige, kontrollierte Kreise mit dem Becken ziehen. Mobilisiert den unteren Rücken."}, {"id": "good-mornings", "emoji": "🙇", "name": "Good Mornings im Stehen", "category": "Rücken", "equipment": "none", "tier": 2, "ladder": "hinge", "easierId": "hueft-kreisen", "harderId": "good-mornings-y", "tip": "Knie leicht gebeugt, Po nach hinten schieben, Oberkörper mit geradem Rücken vorbeugen – stoppen, bevor der Rücken rund wird."}, {"id": "good-mornings-y", "emoji": "✨", "name": "Good Mornings mit Y-Armen", "category": "Rücken", "equipment": "none", "tier": 3, "ladder": "hinge", "easierId": "good-mornings", "harderId": "", "tip": "Beim geraden Vorbeugen beide Arme lang nach vorne-oben strecken. Stärkt den gesamten Rückenstrecker deutlich intensiver."}, {"id": "box-squats", "emoji": "🪑", "name": "Box-Squats (Sofa / Stuhl)", "category": "Beine & Po", "equipment": "none", "tier": 1, "ladder": "legs", "easierId": "", "harderId": "kniebeugen-frei", "tip": "Stuhl direkt an die Wand stellen oder Sofa nutzen. Kurz kontrolliert antippen und kräftig über die Fersen hochdrücken."}, {"id": "kniebeugen-frei", "emoji": "🦵", "name": "Kontrollierte Kniebeugen", "category": "Beine & Po", "equipment": "none", "tier": 2, "ladder": "legs", "easierId": "box-squats", "harderId": "ausfallschritt-flach", "tip": "Schulterbreiter Stand, Po weit nach hinten schieben, Rücken gerade lassen und kontrolliert ohne Schwung wieder aufrichten."}, {"id": "ausfallschritt-flach", "emoji": "🏃", "name": "Ausfallschritte nach hinten", "category": "Beine & Po", "equipment": "none", "tier": 3, "ladder": "legs", "easierId": "kniebeugen-frei", "harderId": "", "tip": "Großen, stabilen Schritt nach hinten setzen (bei Bedarf Wand leicht antippen), tief kontrolliert absenken und über das vordere Bein hochdrücken."}, {"id": "brustoeffner-tuer", "emoji": "🌬️", "name": "Brustöffner im Türrahmen", "category": "Rücken", "equipment": "none", "tier": 1, "ladder": "posture", "easierId": "", "harderId": "wand-engel", "tip": "Unterarme links und rechts an den Türrahmen legen und sanft nach vorne lehnen, bis eine angenehme Dehnung in der Brust spürbar ist."}, {"id": "wand-engel", "emoji": "👼", "name": "Wand-Engel (Wall Angels)", "category": "Rücken", "equipment": "none", "tier": 2, "ladder": "posture", "easierId": "brustoeffner-tuer", "harderId": "wand-engel-hold", "tip": "Rücken und Hinterkopf an die Wand lehnen, Arme im W anlegen und langsam nach oben ins Y schieben."}, {"id": "wand-engel-hold", "emoji": "💎", "name": "Wand-Engel mit 3s Halten", "category": "Rücken", "equipment": "none", "tier": 3, "ladder": "posture", "easierId": "wand-engel", "harderId": "", "tip": "Arme an der Wand ganz nach oben schieben, dort 3 Sekunden fest an die Wand pressen und langsam zurückführen."}, {"id": "wand-liegestuetze", "emoji": "🧱", "name": "Wand-Liegestütze", "category": "Rumpf & Haltung", "equipment": "none", "tier": 1, "ladder": "push", "easierId": "", "harderId": "kuechenzeilen-liegestuetze", "tip": "Hände schulterbreit an die Wand setzen, Körper wie ein Brett anspannen, Brust kontrolliert Richtung Wand senken und wegdrücken."}, {"id": "kuechenzeilen-liegestuetze", "emoji": "💪", "name": "Erhöhte Liegestütze (Tisch)", "category": "Rumpf & Haltung", "equipment": "none", "tier": 2, "ladder": "push", "easierId": "wand-liegestuetze", "harderId": "tiefe-stuetz-liegestuetze", "tip": "Hände an einer stabilen, rutschfesten Küchenzeile oder Tischkante abstützen, Bauch fest anspannen und sauber drücken."}, {"id": "tiefe-stuetz-liegestuetze", "emoji": "🔥", "name": "Tiefe Liegestütze (Sofakante)", "category": "Rumpf & Haltung", "equipment": "none", "tier": 3, "ladder": "push", "easierId": "kuechenzeilen-liegestuetze", "harderId": "", "tip": "Hände auf einer festen, niedrigen Sofakante oder stabilen Erhöhung abstützen – deutlich mehr Last für Brust, Schultern & Rumpf."}, {"id": "marschieren-sanft", "emoji": "🚶", "name": "Lockeres Gehen auf der Stelle", "category": "Ausdauer", "equipment": "none", "tier": 1, "ladder": "cardio1", "easierId": "", "harderId": "marschieren-arme", "tip": "Gleichmäßiges, gelenkschonendes Gehen auf der Stelle – Arme entspannt mitschwingen und ruhig atmen."}, {"id": "marschieren-arme", "emoji": "⚡", "name": "Zügiges Marschieren + Arme", "category": "Ausdauer", "equipment": "none", "tier": 2, "ladder": "cardio1", "easierId": "marschieren-sanft", "harderId": "knieheben-tempo", "tip": "Aufrecht bleiben, Knie moderat heben und die angewinkelten Arme kräftig im Takt mitschwingen."}, {"id": "knieheben-tempo", "emoji": "🚀", "name": "Power-Knieheben im Tempo", "category": "Ausdauer", "equipment": "none", "tier": 3, "ladder": "cardio1", "easierId": "marschieren-arme", "harderId": "", "tip": "Knie zügig bis auf Hüfthöhe ziehen, Arme aktiv gegensteuern – bringt den Puls hoch, ganz ohne Sprung."}, {"id": "step-touches-sanft", "emoji": "👣", "name": "Ruhige Step-Touches", "category": "Ausdauer", "equipment": "none", "tier": 1, "ladder": "cardio2", "easierId": "", "harderId": "step-touches-rotation", "tip": "Kontrollierter Schritt nach rechts, linken Fuß heranziehen und zurück nach links. Stabil und gelenkschonend."}, {"id": "step-touches-rotation", "emoji": "🕺", "name": "Step-Touches + Oberkörper-Drehung", "category": "Ausdauer", "equipment": "none", "tier": 2, "ladder": "cardio2", "easierId": "step-touches-sanft", "harderId": "seitliches-anfersen", "tip": "Große Schritte seitwärts, Drehung bewusst aus der Brustwirbelsäule statt aus dem unteren Rücken."}, {"id": "seitliches-anfersen", "emoji": "👟", "name": "Dynamisches Anfersen im Stand", "category": "Ausdauer", "equipment": "none", "tier": 3, "ladder": "cardio2", "easierId": "step-touches-rotation", "harderId": "", "tip": "Breiter Stand, zügig Gewicht verlagern, Ferse Richtung Po ziehen und Arme aktiv nach hinten rudern."}, {"id": "schattenboxen-locker", "emoji": "🧤", "name": "Lockeres Boxen im Stand", "category": "Ausdauer", "equipment": "none", "tier": 1, "ladder": "cardio3", "easierId": "", "harderId": "schattenboxen", "tip": "Fester, breiter Stand, Knie weich und kontrolliert im gleichmäßigen Rhythmus nach vorne boxen."}, {"id": "schattenboxen", "emoji": "🥊", "name": "Schattenboxen im Stand", "category": "Ausdauer", "equipment": "none", "tier": 2, "ladder": "cardio3", "easierId": "schattenboxen-locker", "harderId": "schattenboxen-kombi", "tip": "Stabiler Stand mit leicht gebeugten Knien, Bauch fest anspannen und zügig abwechselnd nach vorne boxen."}, {"id": "schattenboxen-kombi", "emoji": "💥", "name": "Power-Boxen (Gerade & Haken)", "category": "Ausdauer", "equipment": "none", "tier": 3, "ladder": "cardio3", "easierId": "schattenboxen", "harderId": "", "tip": "Zwei schnelle Geraden, zwei Aufwärtshaken – Oberkörper leicht mitdrehen und Rumpf durchgehend fest halten."}, {"id": "wadenheben-wand", "emoji": "🩰", "name": "Wadenheben & Arme hoch", "category": "Beine & Po", "equipment": "none", "tier": 1, "ladder": "cardio4", "easierId": "", "harderId": "halbe-kniebeuge-reach", "tip": "Langsam auf die Fußballen hochdrücken und gleichzeitig die Arme heben. Stärkt Sprunggelenke und Waden sanft."}, {"id": "halbe-kniebeuge-reach", "emoji": "🙌", "name": "Halbe Kniebeuge + Arme hoch", "category": "Ausdauer", "equipment": "none", "tier": 2, "ladder": "cardio4", "easierId": "wadenheben-wand", "harderId": "squat-to-knee", "tip": "Nur flach in die Knie gehen, beim Aufrichten beide Arme kontrolliert Richtung Decke strecken (kein Hohlkreuz)."}, {"id": "squat-to-knee", "emoji": "⚡", "name": "Kniebeuge + Knie-Ellbogen-Zug", "category": "Ausdauer", "equipment": "none", "tier": 3, "ladder": "cardio4", "easierId": "halbe-kniebeuge-reach", "harderId": "", "tip": "Aus der kontrollierten Kniebeuge hochdrücken und abwechselnd ein Knie diagonal Richtung Ellbogen ziehen."}, {"id": "stehendes-knieheben", "emoji": "🦵", "name": "Stehendes Knieheben (Core)", "category": "Rumpf & Haltung", "equipment": "none", "tier": 1, "ladder": "core", "easierId": "", "harderId": "stehender-crunch-diagonal", "tip": "Mit einer Hand leicht an der Wand abstützen, Knie langsam heben und bewusst den Bauch fest anspannen."}, {"id": "stehender-crunch-diagonal", "emoji": "🔀", "name": "Stehender Diagonal-Crunch", "category": "Rumpf & Haltung", "equipment": "none", "tier": 2, "ladder": "core", "easierId": "stehendes-knieheben", "harderId": "wand-plank", "tip": "Hände locker an die Schläfen, rechtes Knie und linken Ellbogen kontrolliert vor dem Körper zusammenführen, dabei ausatmen."}, {"id": "wand-plank", "emoji": "🛡️", "name": "Erhöhte Plank (Tisch / Wand)", "category": "Rumpf & Haltung", "equipment": "none", "tier": 3, "ladder": "core", "easierId": "stehender-crunch-diagonal", "harderId": "", "tip": "Unterarme an einer stabilen Tischkante oder Wand abstützen, Körper wie ein Brett gerade halten und Bauch fest anspannen."}, {"id": "armkreisen-vor-rueck", "emoji": "🎡", "name": "Großes Armkreisen", "category": "Schultern & Arme", "equipment": "none", "tier": 1, "ladder": "shoulders", "easierId": "", "harderId": "w-zu-t-heben", "tip": "Aufrechter Stand, Arme seitlich ausstrecken und kontrollierte Kreise erst nach vorne, dann nach hinten ziehen."}, {"id": "w-zu-t-heben", "emoji": "🕊️", "name": "Stehendes W-zu-T Schulterheben", "category": "Schultern & Arme", "equipment": "none", "tier": 2, "ladder": "shoulders", "easierId": "armkreisen-vor-rueck", "harderId": "wand-trizeps-press", "tip": "Leicht nach vorne neigen, Arme erst zum W anwinkeln und dann gestreckt zum T öffnen – super für Schulter & Haltung."}, {"id": "wand-trizeps-press", "emoji": "💪", "name": "Wand-Trizeps-Drücken", "category": "Schultern & Arme", "equipment": "none", "tier": 3, "ladder": "shoulders", "easierId": "w-zu-t-heben", "harderId": "", "tip": "Hände schmal an die Wand legen, Ellbogen kontrolliert bis fast an die Wand senken und gezielt über die Armrückseite hochdrücken."}, {"id": "einbeinstand-wand", "emoji": "🦩", "name": "Einbeinstand (mit Wandhalt)", "category": "Beine & Po", "equipment": "none", "tier": 1, "ladder": "balance", "easierId": "", "harderId": "seitliches-beinheben-wand", "tip": "Fingerspitzen leicht an der Wand, ein Bein wenige Zentimeter heben und 15 Sekunden stabil stehen. Stärkt Knie & Sprunggelenke."}, {"id": "seitliches-beinheben-wand", "emoji": "📐", "name": "Seitliches Beinheben an der Wand", "category": "Beine & Po", "equipment": "none", "tier": 2, "ladder": "balance", "easierId": "einbeinstand-wand", "harderId": "wand-sit-kurz", "tip": "Seitlich an der Wand abstützen, das äußere Bein gestreckt seitwärts anheben ohne den Oberkörper wegkippen zu lassen."}, {"id": "wand-sit-kurz", "emoji": "🧱", "name": "Flacher Wandsitz (Wall Sit)", "category": "Beine & Po", "equipment": "none", "tier": 3, "ladder": "balance", "easierId": "seitliches-beinheben-wand", "harderId": "", "tip": "Rücken fest an die Wand lehnen, nur so tief rutschen wie es für die Knie schmerzfrei ist, und sauber halten."}, {"id": "nacken-seitneigung", "emoji": "💆", "name": "Sanfte Nacken-Seitdehnung", "category": "Dehnen & Mobilität", "equipment": "none", "tier": 1, "ladder": "stretch", "easierId": "", "harderId": "", "tip": "Schultern locker hängen lassen, Kopf sanft zur Seite neigen (Ohr Richtung Schulter) und 20 Sekunden ruhig atmen. Seitenwechsel."}, {"id": "schulter-kreisen-tief", "emoji": "🌊", "name": "Tiefes Schulterkreisen rückwärts", "category": "Dehnen & Mobilität", "equipment": "none", "tier": 1, "ladder": "stretch", "easierId": "", "harderId": "", "tip": "Schultern langsam nach vorne, hoch zu den Ohren und weit nach hinten unten rollen – löst Büro-Verspannungen sofort."}, {"id": "katze-kuh-stehend", "emoji": "🐈", "name": "Stehende Katze-Kuh (am Tisch)", "category": "Dehnen & Mobilität", "equipment": "none", "tier": 1, "ladder": "stretch", "easierId": "", "harderId": "", "tip": "Hände auf Oberschenkel oder Tischkante stützen, beim Ausatmen Rücken sanft runden, beim Einatmen Brust öffnen."}, {"id": "waden-dehnung-wand", "emoji": "🧘", "name": "Wadendehnung an der Wand", "category": "Dehnen & Mobilität", "equipment": "none", "tier": 1, "ladder": "stretch", "easierId": "", "harderId": "", "tip": "Hände an die Wand, großen Schritt nach hinten und die hintere Ferse fest nach unten drücken. Nach 20 Sekunden Seite wechseln."}, {"id": "hueftbeuger-dehnung-stand", "emoji": "🌿", "name": "Hüftbeuger-Dehnung im Stand", "category": "Dehnen & Mobilität", "equipment": "none", "tier": 1, "ladder": "stretch", "easierId": "", "harderId": "", "tip": "Große Schrittstellung, Becken sanft nach vorne kippen und den Arm der hinteren Beinseite locker nach oben strecken."}, {"id": "ruecken-aushaengen-tisch", "emoji": "🛋️", "name": "Rücken-Streckung an Tischkante", "category": "Dehnen & Mobilität", "equipment": "none", "tier": 1, "ladder": "stretch", "easierId": "", "harderId": "", "tip": "Hände auf eine stabile Tischkante legen, zwei Schritte zurückgehen und den Oberkörper lang zwischen den Armen absinken lassen."}, {"id": "band-pull-apart-leicht", "emoji": "🎗️", "name": "Band Pull-Aparts (Brusthöhe)", "category": "Rücken", "equipment": "bands", "tier": 1, "ladder": "pull_bands", "easierId": "", "harderId": "band-rudern-stand", "tip": "Widerstandsband vor der Brust schulterbreit greifen und mit fast gestreckten Armen kontrolliert auseinanderziehen."}, {"id": "band-rudern-stand", "emoji": "🚣", "name": "Band-Rudern im Stand", "category": "Rücken", "equipment": "bands", "tier": 2, "ladder": "pull_bands", "easierId": "band-pull-apart-leicht", "harderId": "band-rudern-hold", "tip": "Band sicher unter beiden Füßen oder um eine Türklinke fixieren, Rücken gerade und Ellbogen eng am Körper nach hinten ziehen."}, {"id": "band-rudern-hold", "emoji": "🦍", "name": "Band-Rudern mit 2s Stopp", "category": "Rücken", "equipment": "bands", "tier": 3, "ladder": "pull_bands", "easierId": "band-rudern-stand", "harderId": "", "tip": "Kürzer greifen für mehr Zug, Schulterblätter hinten für 2 Sekunden kraftvoll zusammenpressen und langsam nachgeben."}, {"id": "band-dislocates-weit", "emoji": "🌈", "name": "Weites Band-Schulterkreisen", "category": "Dehnen & Mobilität", "equipment": "bands", "tier": 1, "ladder": "posture_bands", "easierId": "", "harderId": "band-face-pulls", "tip": "Band sehr weit greifen und mit gestreckten Armen sanft über den Kopf nach hinten führen – öffnet Brust & Schultern."}, {"id": "band-face-pulls", "emoji": "🎯", "name": "Band Face-Pulls", "category": "Rücken", "equipment": "bands", "tier": 2, "ladder": "posture_bands", "easierId": "band-dislocates-weit", "harderId": "band-aussenrotation", "tip": "Band auf Gesichtshöhe ziehen, Daumen drehen nach hinten – die Top-Übung gegen Rundrücken und Nackenspannung."}, {"id": "band-aussenrotation", "emoji": "💎", "name": "Band-Außenrotation (Schultern)", "category": "Schultern & Arme", "equipment": "bands", "tier": 3, "ladder": "posture_bands", "easierId": "band-face-pulls", "harderId": "", "tip": "Ellbogen fest an den Rippen halten, Unterarme im 90°-Winkel nach außen gegen den Bandwiderstand öffnen."}, {"id": "band-brustdruecken-wand", "emoji": "🧱", "name": "Band-Brustdrücken (leicht)", "category": "Rumpf & Haltung", "equipment": "bands", "tier": 1, "ladder": "push_bands", "easierId": "", "harderId": "band-brustdruecken-stand", "tip": "Band hinter dem oberen Rücken herumführen, stabil stehen und beide Hände kontrolliert nach vorne drücken."}, {"id": "band-brustdruecken-stand", "emoji": "💪", "name": "Band-Brustdrücken im Ausfallstand", "category": "Rumpf & Haltung", "equipment": "bands", "tier": 2, "ladder": "push_bands", "easierId": "band-brustdruecken-wand", "harderId": "band-schraegdruecken", "tip": "Band enger greifen, festen Schrittstand einnehmen, Bauch anspannen und kraftvoll nach vorne ausstoßen."}, {"id": "band-schraegdruecken", "emoji": "🔥", "name": "Band-Schrägdrücken nach oben", "category": "Schultern & Arme", "equipment": "bands", "tier": 3, "ladder": "push_bands", "easierId": "band-brustdruecken-stand", "harderId": "", "tip": "Mit dem hinteren Fuß aufs Band treten und diagonal nach vorne-oben drücken – stark für Brust, Schultern & Rumpf."}, {"id": "band-seit-schritte", "emoji": "🦀", "name": "Monster-Walk (Band-Seitwärtsschritte)", "category": "Beine & Po", "equipment": "bands", "tier": 1, "ladder": "legs_bands", "easierId": "", "harderId": "band-box-squats", "tip": "Loop-Band knapp über den Knien anlegen, leicht in die Knie gehen und kontrolliert Schritte nach links und rechts machen."}, {"id": "band-box-squats", "emoji": "🪑", "name": "Band Box-Squats", "category": "Beine & Po", "equipment": "bands", "tier": 2, "ladder": "legs_bands", "easierId": "band-seit-schritte", "harderId": "band-kniebeugen-puls", "tip": "Band über den Knien leicht nach außen drücken, Po zum Sofa/Stuhl absenken und kraftvoll wieder aufstehen."}, {"id": "band-kniebeugen-puls", "emoji": "🔥", "name": "Band-Kniebeugen mit Zug", "category": "Beine & Po", "equipment": "bands", "tier": 3, "ladder": "legs_bands", "easierId": "band-box-squats", "harderId": "", "tip": "Langes Band unter die Füße und über die Schultern legen, sauber beugen und gegen den steigenden Widerstand hochdrücken."}, {"id": "band-bizeps-curls", "emoji": "💪", "name": "Band Bizeps-Curls", "category": "Schultern & Arme", "equipment": "bands", "tier": 1, "ladder": "shoulders_bands", "easierId": "", "harderId": "band-seitheben", "tip": "Mit beiden Füßen aufs Band stellen, Ellbogen eng am Körper halten und die Hände kontrolliert zu den Schultern beugen."}, {"id": "band-seitheben", "emoji": "🦅", "name": "Band-Seitheben", "category": "Schultern & Arme", "equipment": "bands", "tier": 2, "ladder": "shoulders_bands", "easierId": "band-bizeps-curls", "harderId": "band-ueberkopfdruecken", "tip": "Ein Fuß aufs Band, Arme mit leicht gebeugten Ellbogen seitlich bis auf Schulterhöhe anheben und langsam senken."}, {"id": "band-ueberkopfdruecken", "emoji": "🚀", "name": "Band-Überkopfdrücken", "category": "Schultern & Arme", "equipment": "bands", "tier": 3, "ladder": "shoulders_bands", "easierId": "band-seitheben", "harderId": "", "tip": "Sicher aufs Band stellen, Rumpf fest anspannen (kein Hohlkreuz) und das Band kontrolliert über den Kopf drücken."}, {"id": "kh-rudern-abgestuetzt", "emoji": "🏋️", "name": "Abgestütztes Kurzhantel-Rudern", "category": "Rücken", "equipment": "dumbbells", "tier": 1, "ladder": "pull_dumbbells", "easierId": "", "harderId": "kh-rudern-vorgebeugt", "tip": "Eine Hand fest auf Tisch oder Sofa abstützen (entlastet den unteren Rücken) und die Hantel mit der anderen Hand zur Hüfte ziehen."}, {"id": "kh-rudern-vorgebeugt", "emoji": "🦁", "name": "Beidarmiges Kurzhantel-Rudern", "category": "Rücken", "equipment": "dumbbells", "tier": 2, "ladder": "pull_dumbbells", "easierId": "kh-rudern-abgestuetzt", "harderId": "kh-rudern-stopp", "tip": "Knie weich, gerader Rücken leicht vorgeneigt, beide Hanteln eng am Körper Richtung Hüfte ziehen."}, {"id": "kh-rudern-stopp", "emoji": "🦍", "name": "Kurzhantel-Rudern mit 2s Stopp", "category": "Rücken", "equipment": "dumbbells", "tier": 3, "ladder": "pull_dumbbells", "easierId": "kh-rudern-vorgebeugt", "harderId": "", "tip": "Oben 2 Sekunden die Schulterblätter fest zusammendrücken und die Hanteln extrem kontrolliert wieder absenken."}, {"id": "kh-kreuzheben-leicht", "emoji": "📦", "name": "Kurzhantel-Kofferheben (leicht)", "category": "Rücken", "equipment": "dumbbells", "tier": 1, "ladder": "hinge_dumbbells", "easierId": "", "harderId": "kh-rumaenisches-kreuzheben", "tip": "Hanteln seitlich am Körper halten, Po nach hinten schieben und mit stolzer Brust kontrolliert wieder aufrichten."}, {"id": "kh-rumaenisches-kreuzheben", "emoji": "🏋️", "name": "Rumänisches Kurzhantel-Kreuzheben", "category": "Rücken", "equipment": "dumbbells", "tier": 2, "ladder": "hinge_dumbbells", "easierId": "kh-kreuzheben-leicht", "harderId": "kh-kreuzheben-rudern-kombi", "tip": "Hanteln nah an den Oberschenkeln entlang absenken, Rücken kerzengerade lassen und über Po & Beinrückseite aufrichten."}, {"id": "kh-kreuzheben-rudern-kombi", "emoji": "💥", "name": "Kombi: Kreuzheben + Rudern", "category": "Rücken", "equipment": "dumbbells", "tier": 3, "ladder": "hinge_dumbbells", "easierId": "kh-rumaenisches-kreuzheben", "harderId": "", "tip": "Sauber mit geradem Rücken vorbeugen, unten einmal kräftig rudern und dann kontrolliert wieder aufrichten."}, {"id": "kh-box-squats", "emoji": "🪑", "name": "Kurzhantel Box-Squats", "category": "Beine & Po", "equipment": "dumbbells", "tier": 1, "ladder": "legs_dumbbells", "easierId": "", "harderId": "kh-goblet-squat", "tip": "Hanteln locker neben dem Körper halten, Sofa/Stuhl kurz antippen und stabil über die Fersen aufstehen."}, {"id": "kh-goblet-squat", "emoji": "🏆", "name": "Goblet Squat (Hantel vor Brust)", "category": "Beine & Po", "equipment": "dumbbells", "tier": 2, "ladder": "legs_dumbbells", "easierId": "kh-box-squats", "harderId": "kh-ausfallschritte-rueck", "tip": "Eine Hantel mit beiden Händen eng vor der Brust halten – das Gegengewicht hilft, den Oberkörper super aufrecht zu halten."}, {"id": "kh-ausfallschritte-rueck", "emoji": "🔥", "name": "Kurzhantel-Ausfallschritte", "category": "Beine & Po", "equipment": "dumbbells", "tier": 3, "ladder": "legs_dumbbells", "easierId": "kh-goblet-squat", "harderId": "", "tip": "Hanteln hängen ruhig an den Seiten, großer Schritt nach hinten und sauber über das vordere Bein hochdrücken."}, {"id": "kh-schulterdruecken-sitzend", "emoji": "🪑", "name": "Schulterdrücken im Sitzen", "category": "Schultern & Arme", "equipment": "dumbbells", "tier": 1, "ladder": "push_dumbbells", "easierId": "", "harderId": "kh-schulterdruecken-stand", "tip": "Aufrecht auf einem stabilen Stuhl sitzen, Bauch anspannen und die Hanteln kontrolliert nach oben drücken."}, {"id": "kh-schulterdruecken-stand", "emoji": "🏋️", "name": "Kurzhantel-Schulterdrücken", "category": "Schultern & Arme", "equipment": "dumbbells", "tier": 2, "ladder": "push_dumbbells", "easierId": "kh-schulterdruecken-sitzend", "harderId": "kh-arnold-press", "tip": "Hüftbreiter Stand, Knie weich, Po & Bauch fest anspannen und die Hanteln gerade nach oben schieben."}, {"id": "kh-arnold-press", "emoji": "🚀", "name": "Arnold Press (Dreh-Drücken)", "category": "Schultern & Arme", "equipment": "dumbbells", "tier": 3, "ladder": "push_dumbbells", "easierId": "kh-schulterdruecken-stand", "harderId": "", "tip": "Handflächen starten vor dem Gesicht zu dir gedreht und rotieren beim Hochdrücken fließend nach vorne."}, {"id": "kh-bizeps-curls", "emoji": "💪", "name": "Kurzhantel Hammer-Curls", "category": "Schultern & Arme", "equipment": "dumbbells", "tier": 1, "ladder": "shoulders_dumbbells", "easierId": "", "harderId": "kh-seitheben", "tip": "Daumen zeigen nach oben, Ellbogen bleiben ruhig neben den Rippen – schont Handgelenke und stärkt Unterarme & Bizeps."}, {"id": "kh-seitheben", "emoji": "🦅", "name": "Kurzhantel-Seitheben", "category": "Schultern & Arme", "equipment": "dumbbells", "tier": 2, "ladder": "shoulders_dumbbells", "easierId": "kh-bizeps-curls", "harderId": "kh-trizeps-kickbacks", "tip": "Leichte Gewichte nutzen, Arme seitlich bis knapp unter Schulterhöhe heben – kein Schwung aus dem Rücken."}, {"id": "kh-trizeps-kickbacks", "emoji": "⚡", "name": "Kurzhantel Trizeps-Kickbacks", "category": "Schultern & Arme", "equipment": "dumbbells", "tier": 3, "ladder": "shoulders_dumbbells", "easierId": "kh-seitheben", "harderId": "", "tip": "Oberkörper gerade vorbeugen, Oberarme oben fixieren und die Unterarme gezielt nach hinten strecken."}, {"id": "mat-beckenkippen", "emoji": "🧘", "name": "Beckenkippen (Rückenlage)", "category": "Rumpf & Haltung", "equipment": "mat", "tier": 1, "ladder": "core_mat", "easierId": "", "harderId": "mat-dead-bug", "tip": "Auf die Matte legen, Beine aufstellen und den unteren Rücken sanft in die Matte drücken – aktiviert die tiefe Bauchmuskulatur."}, {"id": "mat-dead-bug", "emoji": "🐞", "name": "Dead Bug (Rumpf-Stabilität)", "category": "Rumpf & Haltung", "equipment": "mat", "tier": 2, "ladder": "core_mat", "easierId": "mat-beckenkippen", "harderId": "mat-unterarmstuetz-knie", "tip": "In Rückenlage abwechselnd rechten Arm und linkes Bein langsam absenken, während der untere Rücken Kontakt zur Matte hält."}, {"id": "mat-unterarmstuetz-knie", "emoji": "🛡️", "name": "Unterarmstütz (Plank auf Matte)", "category": "Rumpf & Haltung", "equipment": "mat", "tier": 3, "ladder": "core_mat", "easierId": "mat-dead-bug", "harderId": "", "tip": "Ellbogen unter die Schultern, auf Knien oder Zehenspitzen halten – Bauch fest einziehen und Po nicht durchhängen lassen."}, {"id": "mat-glute-bridge", "emoji": "🌉", "name": "Schulterbrücke (Glute Bridge)", "category": "Beine & Po", "equipment": "mat", "tier": 1, "ladder": "hinge_mat", "easierId": "", "harderId": "mat-bird-dog", "tip": "Rückenlage, Fersen nah am Po aufstellen und die Hüfte kraftvoll nach oben schieben, bis Knie, Hüfte und Schultern eine Linie bilden."}, {"id": "mat-bird-dog", "emoji": "🐕", "name": "Vierfüßler-Diagonal (Bird Dog)", "category": "Rücken", "equipment": "mat", "tier": 2, "ladder": "hinge_mat", "easierId": "mat-glute-bridge", "harderId": "mat-superman-pulls", "tip": "Im Vierfüßlerstand abwechselnd rechten Arm und linkes Bein lang ausstrecken, Blick zur Matte und Becken ganz ruhig halten."}, {"id": "mat-superman-pulls", "emoji": "🦸", "name": "Superman Pulls (Bauchlage)", "category": "Rücken", "equipment": "mat", "tier": 3, "ladder": "hinge_mat", "easierId": "mat-bird-dog", "harderId": "", "tip": "In Bauchlage Brust leicht anheben, Arme nach vorne strecken und Ellbogen kraftvoll seitlich nach hinten ziehen."}, {"id": "mat-katze-kuh", "emoji": "🐈", "name": "Katze-Kuh Mobilisation (Matte)", "category": "Dehnen & Mobilität", "equipment": "mat", "tier": 1, "ladder": "push_mat", "easierId": "", "harderId": "mat-knie-liegestuetze", "tip": "Im Vierfüßlerstand im Atemrhythmus sanft den Rücken runden und wieder durchhängen lassen."}, {"id": "mat-knie-liegestuetze", "emoji": "💪", "name": "Knie-Liegestütze auf der Matte", "category": "Rumpf & Haltung", "equipment": "mat", "tier": 2, "ladder": "push_mat", "easierId": "mat-katze-kuh", "harderId": "mat-liegestuetze-klassisch", "tip": "Knie weich auf der Matte, Hüfte gestreckt halten und die Brust kontrolliert zwischen die Hände senken."}, {"id": "mat-liegestuetze-klassisch", "emoji": "🔥", "name": "Klassische Liegestütze", "category": "Rumpf & Haltung", "equipment": "mat", "tier": 3, "ladder": "push_mat", "easierId": "mat-knie-liegestuetze", "harderId": "", "tip": "Körper komplett gestreckt wie ein Brett, Ellbogen etwa 45° nach hinten führen und sauber wieder hochdrücken."}, {"id": "mat-childs-pose", "emoji": "🌙", "name": "Kindeshaltung (Child's Pose)", "category": "Dehnen & Mobilität", "equipment": "mat", "tier": 1, "ladder": "stretch_mat", "easierId": "", "harderId": "", "tip": "Auf die Fersen setzen, Arme weit nach vorne auf die Matte legen und tief in den unteren Rücken atmen."}, {"id": "mat-knie-zur-brust", "emoji": "🫂", "name": "Knie-zur-Brust Entlastung", "category": "Dehnen & Mobilität", "equipment": "mat", "tier": 1, "ladder": "stretch_mat", "easierId": "", "harderId": "", "tip": "In Rückenlage beide Knie sanft heranziehen und leicht von links nach rechts schaukeln – massiert die Lendenwirbelsäule."}, {"id": "mat-wirbelsaeulen-twist", "emoji": "🌀", "name": "Liegender Wirbelsäulen-Twist", "category": "Dehnen & Mobilität", "equipment": "mat", "tier": 1, "ladder": "stretch_mat", "easierId": "", "harderId": "", "tip": "In Rückenlage angewinkelte Knie sanft zu einer Seite ablegen, beide Schultern bleiben locker auf der Matte."}]};
+
+const EQUIP_LABELS = {
+  none: { ico: "🏠", label: "Ohne Geräte", cls: "" },
+  bands: { ico: "🎗️", label: "Band", cls: "eq-bands" },
+  dumbbells: { ico: "🏋️", label: "Hanteln", cls: "eq-dumbbells" },
+  mat: { ico: "🧘", label: "Matte", cls: "eq-mat" }
+};
 
 const RANKS = [
   "🌱 Neujahrs-Starter",
@@ -918,7 +1014,7 @@ const WEEK_THEMES = [
   { name: "Sicherer Aufbau", emoji: "⚡" },
   { name: "Rücken-Power & Haltung", emoji: "🦁" },
   { name: "Ausdauer & Puls-Boost", emoji: "🔥" },
-  { name: "Ganzkörper-Flow", emoji: "💎" },
+  { name: "Beine, Core & Balance", emoji: "💎" },
   { name: "Steigerungswoche", emoji: "🚀" }
 ];
 
@@ -928,11 +1024,14 @@ const MONTHS_DE = ["Jan", "Feb", "Mär", "Apr", "Mai", "Jun", "Jul", "Aug", "Sep
 let state = loadState();
 let db = loadCachedDb();
 let currentWeekIdx = computeDefaultWeekIdx();
-let activeWorkoutFilter = "all";
+let activeWorkoutFilter = "match";
 let activeGuideCat = "all";
+let activeGuideEquip = "match";
 let tempSetupGender = "male";
 let tempSetupFloor = "tiles";
 let tempSetupActivity = "low";
+let tempSetupHasEquip = false;
+let tempSetupEquipList = [];
 let toastTimer = null;
 
 // ============================================================
@@ -1049,7 +1148,7 @@ function fireConfetti() {
 }
 
 // ============================================================
-// STATE & PROFILE
+// STATE & PROFILE (INCL. EQUIPMENT)
 // ============================================================
 function defaultProfile() {
   return {
@@ -1058,7 +1157,9 @@ function defaultProfile() {
     gender: "male",
     heightCm: 193,
     startWeight: 134.0,
-    activity: "low", // low | medium | high
+    activity: "low",
+    hasEquipment: false,
+    equipment: [], // ["bands", "dumbbells", "mat"]
     floor: "tiles"
   };
 }
@@ -1066,9 +1167,9 @@ function defaultProfile() {
 function loadState() {
   const base = {
     profile: defaultProfile(),
-    progressionOffset: 0, // -1, 0, +1, +2 (adjusted via recommendations or settings)
-    exerciseOverrides: {}, // ladderKey -> custom exerciseId
-    dayFeedback: {}, // dayId -> "easy" | "good" | "hard"
+    progressionOffset: 0,
+    exerciseOverrides: {},
+    dayFeedback: {},
     checks: {},
     notes: {},
     doneDays: {},
@@ -1087,6 +1188,7 @@ function loadState() {
       const parsed = JSON.parse(raw);
       const merged = Object.assign(base, parsed);
       merged.profile = Object.assign(defaultProfile(), merged.profile || {});
+      if (!Array.isArray(merged.profile.equipment)) merged.profile.equipment = [];
       return merged;
     }
   } catch (e) {}
@@ -1103,7 +1205,9 @@ function loadCachedDb() {
     const raw = localStorage.getItem(DB_CACHE_KEY);
     if (raw) {
       const parsed = JSON.parse(raw);
-      if (parsed && Array.isArray(parsed.workouts) && Array.isArray(parsed.exercises) && parsed.ladders) {
+      // Upgrade cached DB automatically if bundled FALLBACK_DB has significantly more exercises
+      if (parsed && Array.isArray(parsed.workouts) && Array.isArray(parsed.exercises) && parsed.ladders
+          && parsed.exercises.length >= FALLBACK_DB.exercises.length) {
         return parsed;
       }
     }
@@ -1112,38 +1216,40 @@ function loadCachedDb() {
 }
 
 // ============================================================
-// DYNAMIC ADAPTATION ENGINE (Größe, Gewicht, Aktivität, Boden)
+// DYNAMIC ADAPTATION ENGINE (Größe, Gewicht, Aktivität, Geräte, Boden)
 // ============================================================
+function formatEquipSummary(hasEquip, equipList) {
+  if (!hasEquip || !equipList || equipList.length === 0) return "🏠 Ohne Geräte";
+  return equipList.map(k => (EQUIP_LABELS[k] ? `${EQUIP_LABELS[k].ico} ${EQUIP_LABELS[k].label}` : k)).join(", ");
+}
+
 function computeAdaptation(profileObj) {
-  const { gender, heightCm, currentWeight, activity, floor, bmi } = profileObj;
+  const { heightCm, currentWeight, activity, bmi, hasEquipment, equipment } = profileObj;
   const offset = Number(state.progressionOffset) || 0;
 
-  // Base tier from activity level
   let score = activity === "high" ? 3 : (activity === "medium" ? 2 : 1);
-
-  // Joint protection adjustment for higher BMI
   if (bmi >= 34) score -= 1;
   else if (bmi >= 30 && activity === "low") score -= 0.5;
-
-  // Apply user's earned progression offset
   score += offset;
 
   const tier = Math.max(1, Math.min(3, Math.round(score)));
 
-  // Per-ladder intelligent tier (push & legs stay joint-friendly if BMI >= 33 and low activity)
   const ladderTiers = {
     pull: tier,
     hinge: tier,
     legs: (bmi >= 34 && offset <= 0) ? 1 : tier,
     posture: tier,
     push: (bmi >= 33 && offset <= 0) ? 1 : tier,
+    core: tier,
+    shoulders: tier,
+    balance: tier,
+    stretch: 1,
     cardio1: tier,
     cardio2: tier,
     cardio3: tier,
     cardio4: (bmi >= 34 && offset <= 0) ? Math.min(2, tier) : tier
   };
 
-  // Timer parameters dynamically scaled
   let aWork = 30, aRest = 30, aRounds = 2;
   let bWork = 35, bRest = 20, bRounds = 3;
 
@@ -1155,7 +1261,6 @@ function computeAdaptation(profileObj) {
     bWork = 50; bRest = 15; bRounds = 4;
   }
 
-  // Extra gentle boost if user is in progressionOffset >= 2
   if (offset >= 2) {
     aWork = Math.min(55, aWork + 5);
     aRounds = Math.min(4, aRounds + 1);
@@ -1163,9 +1268,10 @@ function computeAdaptation(profileObj) {
 
   const tierName = tier === 1 ? "Stufe 1 · Gelenkschonend" : (tier === 2 ? "Stufe 2 · Aktiv & Aufbau" : "Stufe 3 · Power & Tempo");
   const actLabel = activity === "high" ? "Hoch" : (activity === "medium" ? "Mittel" : "Niedrig");
-  const reason = `Aktivität: ${actLabel} · ${heightCm} cm / ${currentWeight.toFixed(1)} kg (BMI ${bmi.toFixed(1)})`;
+  const eqSummary = formatEquipSummary(hasEquipment, equipment);
+  const reason = `Aktivität: ${actLabel} · ${eqSummary} · ${heightCm} cm / ${currentWeight.toFixed(1)} kg (BMI ${bmi.toFixed(1)})`;
 
-  return { tier, tierName, ladderTiers, aWork, aRest, aRounds, bWork, bRest, bRounds, reason };
+  return { tier, tierName, ladderTiers, aWork, aRest, aRounds, bWork, bRest, bRounds, reason, eqSummary };
 }
 
 function getProfileData() {
@@ -1175,11 +1281,14 @@ function getProfileData() {
   const heightCm = Number(p.heightCm) || 193;
   const bmi = currentWeight / Math.pow(heightCm / 100, 2);
   const avatar = p.gender === "female" ? "👩" : (p.gender === "neutral" ? "🧑‍🚀" : "🧔‍♂️");
+  const equipArr = (p.hasEquipment && Array.isArray(p.equipment)) ? p.equipment : [];
   const base = {
     setupDone: !!p.setupDone,
     name: (p.name || "").trim(),
     gender: p.gender || "male",
     activity: p.activity || "low",
+    hasEquipment: !!p.hasEquipment && equipArr.length > 0,
+    equipment: equipArr,
     avatar,
     heightCm,
     startWeight: Number(p.startWeight) || currentWeight,
@@ -1191,17 +1300,49 @@ function getProfileData() {
   return base;
 }
 
-function pickExerciseForLadder(ladderKey, p, weekIdx) {
+// Chooses the right ladder variant based on user's equipment & joint safety!
+function resolveEquipmentLadder(baseLadder, p) {
+  if (!p.hasEquipment || !p.equipment || p.equipment.length === 0) return baseLadder;
+  const has = k => p.equipment.includes(k);
   const ladders = db.ladders || FALLBACK_DB.ladders;
-  const list = ladders[ladderKey];
+  const pickIfExists = candidate => (ladders[candidate] ? candidate : baseLadder);
+
+  if (baseLadder === "pull") {
+    if (has("dumbbells")) return pickIfExists("pull_dumbbells");
+    if (has("bands")) return pickIfExists("pull_bands");
+  } else if (baseLadder === "hinge") {
+    if (has("dumbbells")) return pickIfExists("hinge_dumbbells");
+    if (has("mat") && p.bmi < 34) return pickIfExists("hinge_mat");
+  } else if (baseLadder === "legs") {
+    if (has("dumbbells")) return pickIfExists("legs_dumbbells");
+    if (has("bands")) return pickIfExists("legs_bands");
+  } else if (baseLadder === "posture") {
+    if (has("bands")) return pickIfExists("posture_bands");
+  } else if (baseLadder === "push") {
+    if (has("dumbbells")) return pickIfExists("push_dumbbells");
+    if (has("bands")) return pickIfExists("push_bands");
+    if (has("mat") && p.bmi < 32) return pickIfExists("push_mat");
+  } else if (baseLadder === "core") {
+    if (has("mat") && p.bmi < 35) return pickIfExists("core_mat");
+  } else if (baseLadder === "shoulders") {
+    if (has("dumbbells")) return pickIfExists("shoulders_dumbbells");
+    if (has("bands")) return pickIfExists("shoulders_bands");
+  } else if (baseLadder === "stretch") {
+    if (has("mat")) return pickIfExists("stretch_mat");
+  }
+  return baseLadder;
+}
+
+function pickExerciseForLadder(baseLadderKey, p, weekIdx) {
+  const ladders = db.ladders || FALLBACK_DB.ladders;
+  const activeLadder = resolveEquipmentLadder(baseLadderKey, p);
+  const list = ladders[activeLadder] || ladders[baseLadderKey];
   if (!list || !list.length) return null;
 
-  // Respect user's manual override if valid
-  const overrideId = (state.exerciseOverrides || {})[ladderKey];
+  const overrideId = (state.exerciseOverrides || {})[activeLadder];
   if (overrideId && list.includes(overrideId)) return overrideId;
 
-  let t = p.adapt.ladderTiers[ladderKey] || p.adapt.tier;
-  // Natural slight progression from week 4 onwards if user hasn't lowered offset
+  let t = p.adapt.ladderTiers[baseLadderKey] || p.adapt.tier;
   if (weekIdx >= 4 && (state.progressionOffset || 0) >= 0 && t < 3 && p.bmi < 33) {
     t = Math.min(3, t + 1);
   }
@@ -1209,15 +1350,13 @@ function pickExerciseForLadder(ladderKey, p, weekIdx) {
   return list[idx];
 }
 
-function resolveWorkout(workoutTemplate, weekIdx) {
-  const p = getProfileData();
-  const w = Object.assign({ emoji: "💪" }, workoutTemplate);
+function resolveWorkout(workoutTemplate, weekIdx, customProfile) {
+  const p = customProfile || getProfileData();
+  const w = Object.assign({ emoji: "💪", requiredEquipment: [] }, workoutTemplate);
   const wIdx = typeof weekIdx === "number" ? weekIdx : currentWeekIdx;
 
-  // If custom workout, keep exact user settings
   if (w.isCustom) return w;
 
-  // Adapt exercises along ladders!
   if (Array.isArray(w.adaptLadders) && w.adaptLadders.length > 0) {
     const dynamicIds = w.adaptLadders
       .map(lk => pickExerciseForLadder(lk, p, wIdx))
@@ -1225,14 +1364,13 @@ function resolveWorkout(workoutTemplate, weekIdx) {
     if (dynamicIds.length > 0) w.exerciseIds = dynamicIds;
   }
 
-  // Adapt timing dynamically based on profile & week progression
   if (w.id === "baustein-a") {
     const weekBonus = wIdx >= 2 ? 5 : 0;
     const roundBonus = wIdx >= 2 && p.adapt.aRounds < 3 ? 1 : 0;
     w.work = p.adapt.aWork + weekBonus;
     w.rest = p.adapt.aRest;
     w.rounds = p.adapt.aRounds + roundBonus;
-    w.level = `${p.adapt.tierName}`;
+    w.level = `${p.adapt.tierName} · ${p.adapt.eqSummary}`;
   } else if (w.id === "baustein-b") {
     const weekBonus = wIdx >= 3 ? 5 : 0;
     w.work = p.adapt.bWork + weekBonus;
@@ -1243,26 +1381,47 @@ function resolveWorkout(workoutTemplate, weekIdx) {
     w.work = Math.round((p.adapt.aWork + p.adapt.bWork) / 2);
     w.rest = Math.max(15, p.adapt.aRest - 5);
     w.rounds = p.adapt.aRounds;
-    w.level = `${p.adapt.tierName}`;
+    w.level = `${p.adapt.tierName} · ${p.adapt.eqSummary}`;
   } else if (w.id === "ausdauer-plus") {
     w.work = Math.min(55, p.adapt.bWork + 5);
     w.rest = p.adapt.bRest;
     w.rounds = Math.min(4, p.adapt.bRounds + 1);
+  } else if (Array.isArray(w.adaptLadders) && w.adaptLadders.length > 0) {
+    w.level = `${p.adapt.tierName} · ${p.adapt.eqSummary}`;
   }
   return w;
+}
+
+function isExerciseAllowedForProfile(ex, p) {
+  if (!ex.equipment || ex.equipment === "none") return true;
+  if (!p.hasEquipment) return false;
+  return p.equipment.includes(ex.equipment);
+}
+
+function isWorkoutAllowedForProfile(w, p) {
+  const req = w.requiredEquipment || [];
+  if (req.length === 0) return true;
+  if (!p.hasEquipment) return false;
+  return req.every(eq => p.equipment.includes(eq));
 }
 
 function getExercisePersonalNote(ex, p) {
   if ((ex.id === "tuerrahmen-rudern" || ex.id === "tuerrahmen-rudern-tief") && p.heightCm >= 185)
     return `📏 ${p.heightCm} cm: Etwas höher greifen, Füße nicht zu weit vor.`;
-  if ((ex.id === "good-mornings" || ex.id === "good-mornings-y") && p.heightCm >= 185)
+  if ((ex.id === "good-mornings" || ex.id === "good-mornings-y" || ex.id === "kh-rumaenisches-kreuzheben") && p.heightCm >= 185)
     return `📏 ${p.heightCm} cm: Kleiner Hüftwinkel reicht – Rücken gerade halten.`;
-  if (ex.id === "box-squats" && (p.heightCm >= 185 || p.bmi >= 30))
+  if ((ex.id === "box-squats" || ex.id === "kh-box-squats" || ex.id === "band-box-squats") && (p.heightCm >= 185 || p.bmi >= 30))
     return "🛡️ Hohes Sofa oder Stuhl direkt an der Wand nutzen.";
   if (ex.id === "wand-liegestuetze" && p.bmi >= 30)
     return "🛡️ Hände auf Schulterhöhe an der Wand – schont die Handgelenke.";
   if ((ex.id === "schattenboxen" || ex.id === "schattenboxen-kombi") && p.heightCm >= 185)
     return `📏 ${p.heightCm} cm: Etwas breiterer Stand für extra Stabilität.`;
+  if (ex.equipment === "dumbbells")
+    return "🏋️ Tipp: Lieber mit leichtem Gewicht (oder 1,5L-Flaschen) sauber starten als mit Schwung.";
+  if (ex.equipment === "bands")
+    return "🎗️ Tipp: Band unter den Füßen sicher fixieren und langsam gegen den Zug zurückführen.";
+  if (ex.equipment === "mat" && p.floor === "tiles")
+    return "🧘 Fliesen-Tipp: Dicke Matte (oder doppelt gefaltete Decke) unter Knie & Rücken legen.";
   if (ex.id === "stehendes-knieheben" && p.gender === "female")
     return "✨ Beim Knieheben aktiv ausatmen & Bauch sanft einziehen.";
   if ((ex.id === "wand-engel" || ex.id === "wand-engel-hold") && p.gender === "male")
@@ -1272,12 +1431,18 @@ function getExercisePersonalNote(ex, p) {
   return "";
 }
 
-function getExerciseById(id) {
+function getExerciseById(id, customProfile) {
   const base = (db.exercises || []).find(e => e.id === id) ||
                (FALLBACK_DB.exercises || []).find(e => e.id === id) ||
-               { id, emoji: "💪", name: id, category: "Allgemein", tier: 1, ladder: "", easierId: "", harderId: "", tip: "Kontrolliert und gelenkschonend ausführen." };
-  const p = getProfileData();
-  return Object.assign({ emoji: "💪", easierId: "", harderId: "", ladder: "" }, base, { personalNote: getExercisePersonalNote(base, p) });
+               { id, emoji: "💪", name: id, category: "Allgemein", equipment: "none", tier: 1, ladder: "", easierId: "", harderId: "", tip: "Kontrolliert und gelenkschonend ausführen." };
+  const p = customProfile || getProfileData();
+  return Object.assign({ emoji: "💪", equipment: "none", easierId: "", harderId: "", ladder: "" }, base, { personalNote: getExercisePersonalNote(base, p) });
+}
+
+function equipTagHtml(eqKey) {
+  if (!eqKey || eqKey === "none") return "";
+  const info = EQUIP_LABELS[eqKey] || { ico: "⚙️", label: eqKey, cls: "" };
+  return `<span class="ex-eq-tag ${info.cls}">${info.ico} ${info.label}</span>`;
 }
 
 function swapExerciseLevel(ladderKey, targetExerciseId) {
@@ -1306,6 +1471,26 @@ function adjustProgression(delta) {
   showToast(`🎯 Trainingsstufe angepasst: ${p.adapt.tierName}`);
 }
 
+// Quick toggle equipment directly from Erfolge tab!
+function quickToggleEquipment(key) {
+  if (key === "none") {
+    state.profile.hasEquipment = false;
+    state.profile.equipment = [];
+  } else {
+    state.profile.hasEquipment = true;
+    const list = new Set(Array.isArray(state.profile.equipment) ? state.profile.equipment : []);
+    if (list.has(key)) list.delete(key);
+    else list.add(key);
+    state.profile.equipment = Array.from(list);
+    if (state.profile.equipment.length === 0) state.profile.hasEquipment = false;
+  }
+  state.exerciseOverrides = {};
+  saveState();
+  renderAll();
+  const p = getProfileData();
+  showToast(`🔄 Übungen angepasst: ${p.adapt.eqSummary}`);
+}
+
 // ============================================================
 // INFINITE WEEK GENERATOR (Unendlich ab 01.01.2027!)
 // ============================================================
@@ -1331,7 +1516,6 @@ function addDaysUTC(baseDate, days) {
 }
 
 function computeDefaultWeekIdx() {
-  // Start anchor: Week 0 = Jan 1-3, 2027; Week 1 = Jan 4-10, 2027; etc.
   const now = new Date();
   const todayUTC = Date.UTC(now.getFullYear(), now.getMonth(), now.getDate());
   const week1Start = Date.UTC(2027, 0, 4);
@@ -1344,8 +1528,6 @@ function generateWeekData(weekIdx) {
   const p = getProfileData();
   const aW = resolveWorkout(getRawWorkoutById("baustein-a"), weekIdx);
   const bW = resolveWorkout(getRawWorkoutById("baustein-b"), weekIdx);
-  const mixW = resolveWorkout(getRawWorkoutById("ganzkoerper-mix"), weekIdx);
-  const plusW = resolveWorkout(getRawWorkoutById("ausdauer-plus"), weekIdx);
 
   const aInfo = `${aW.rounds} Runden · ${aW.work}s / ${aW.rest}s`;
   const bInfo = `${bW.rounds} Runden · ${bW.work}s / ${bW.rest}s`;
@@ -1361,7 +1543,7 @@ function generateWeekData(weekIdx) {
       days: [
         { id: dateStrISO(d1), emoji: "🎆", date: "Fr, 1. Jan (Neujahr)", title: "Baustein A: Rücken & Kraft", type: "a", rounds: aInfo, workoutId: "baustein-a" },
         { id: dateStrISO(d2), emoji: "🌿", date: "Sa, 2. Jan", title: "Aktive Erholung / Spaziergang", type: "rest", rounds: "15–20 Min. locker gehen", workoutId: "gelenk-mobilisation", customItems: [{ emoji: "🚶", name: "15–20 Min. frische Luft oder Gelenk-Reset", tip: "Gelenke sanft bewegen ohne Leistungsdruck." }] },
-        { id: dateStrISO(d3), emoji: "⚡", date: "So, 3. Jan", title: "Baustein B: Fliesen-Ausdauer", type: "b", rounds: bInfo, workoutId: "baustein-b" }
+        { id: dateStrISO(d3), emoji: "⚡", date: "So, 3. Jan", title: "Baustein B: Gelenkschonende Ausdauer", type: "b", rounds: bInfo, workoutId: "baustein-b" }
       ]
     };
   }
@@ -1370,24 +1552,25 @@ function generateWeekData(weekIdx) {
   const sun = addDaysUTC(mon, 6);
   const theme = WEEK_THEMES[(weekIdx - 1) % WEEK_THEMES.length];
 
-  // Rotate Sunday workout every 3rd week for freshness
-  const isMixWeek = weekIdx >= 3 && weekIdx % 3 === 0;
-  const isPlusWeek = weekIdx >= 4 && weekIdx % 4 === 0;
-  const sunWorkoutId = isPlusWeek ? "ausdauer-plus" : (isMixWeek ? "ganzkoerper-mix" : "baustein-b");
-  const sunTitle = isPlusWeek ? "Ausdauer-Plus (Steigerung)" : (isMixWeek ? "Kraft- & Puls-Mix" : "Baustein B: Fliesen-Ausdauer");
-  const sunEmoji = isPlusWeek ? "🚀" : (isMixWeek ? "🔥" : "⚡");
-  const sunInfo = isPlusWeek
-    ? `${plusW.rounds} Runden · ${plusW.work}s / ${plusW.rest}s`
-    : (isMixWeek ? `${mixW.rounds} Runden · ${mixW.work}s / ${mixW.rest}s` : bInfo);
+  // Vary Friday/Sunday focus cleanly in later weeks using the expanded 16-workout pool!
+  const friCycle = ["baustein-a", "baustein-a", "bauch-rumpf-stabil", "beine-po-kraft", "schultern-arme-tone"];
+  const friId = weekIdx <= 2 ? "baustein-a" : friCycle[(weekIdx - 1) % friCycle.length];
+  const friW = resolveWorkout(getRawWorkoutById(friId), weekIdx);
+  const friInfo = `${friW.rounds} Runden · ${friW.work}s / ${friW.rest}s`;
+
+  const sunCycle = ["baustein-b", "baustein-b", "ganzkoerper-mix", "ausdauer-plus"];
+  const sunId = weekIdx <= 2 ? "baustein-b" : sunCycle[(weekIdx - 1) % sunCycle.length];
+  const sunW = resolveWorkout(getRawWorkoutById(sunId), weekIdx);
+  const sunInfo = `${sunW.rounds} Runden · ${sunW.work}s / ${sunW.rest}s`;
 
   const days = [
     { id: dateStrISO(addDaysUTC(mon, 0)), emoji: "🦁", date: fmtShortDE(addDaysUTC(mon, 0)), title: "Baustein A: Rücken & Kraft", type: "a", rounds: aInfo, workoutId: "baustein-a" },
-    { id: dateStrISO(addDaysUTC(mon, 1)), emoji: "👟", date: fmtShortDE(addDaysUTC(mon, 1)), title: "Spaziergang / Aktive Pause", type: "rest", rounds: "20–30 Min. Schritte sammeln", customItems: [{ emoji: "👟", name: "Zügiger Spaziergang (20–30 Min.)", tip: "Fördert Fettstoffwechsel & Erholung." }] },
-    { id: dateStrISO(addDaysUTC(mon, 2)), emoji: "⚡", date: fmtShortDE(addDaysUTC(mon, 2)), title: "Baustein B: Fliesen-Ausdauer", type: "b", rounds: bInfo, workoutId: "baustein-b" },
+    { id: dateStrISO(addDaysUTC(mon, 1)), emoji: "👟", date: fmtShortDE(addDaysUTC(mon, 1)), title: "Spaziergang / Aktive Pause", type: "rest", rounds: "20–30 Min. oder Nacken-Reset", workoutId: "nacken-buero-reset", customItems: [{ emoji: "👟", name: "Zügiger Spaziergang (20–30 Min.)", tip: "Fördert Fettstoffwechsel & Erholung – optional 8-Min Nacken-Reset im Timer." }] },
+    { id: dateStrISO(addDaysUTC(mon, 2)), emoji: "⚡", date: fmtShortDE(addDaysUTC(mon, 2)), title: "Baustein B: Ausdauer", type: "b", rounds: bInfo, workoutId: "baustein-b" },
     { id: dateStrISO(addDaysUTC(mon, 3)), emoji: "🧘", date: fmtShortDE(addDaysUTC(mon, 3)), title: "Regeneration / Optional Express", type: "rest", rounds: "Pause oder 10-Min Rücken-Express", workoutId: "ruecken-express", customItems: [{ emoji: "💧", name: "Bewusste Pause & viel Wasser trinken", tip: "Falls du Lust hast, starte kurz den 10-Min Rücken-Express." }] },
-    { id: dateStrISO(addDaysUTC(mon, 4)), emoji: "🦁", date: fmtShortDE(addDaysUTC(mon, 4)), title: "Baustein A: Rücken & Kraft", type: "a", rounds: aInfo, workoutId: "baustein-a" },
-    { id: dateStrISO(addDaysUTC(mon, 5)), emoji: "🌿", date: fmtShortDE(addDaysUTC(mon, 5)), title: "Erholung / Mobilisation", type: "rest", rounds: "Spaziergang oder Hüft-Reset", workoutId: "gelenk-mobilisation", customItems: [{ emoji: "🌳", name: "Lockerer Spaziergang nach Tagesform", tip: "Schultern entspannt lassen, tief atmen." }] },
-    { id: dateStrISO(addDaysUTC(mon, 6)), emoji: sunEmoji, date: fmtShortDE(addDaysUTC(mon, 6)), title: sunTitle, type: "b", rounds: sunInfo, workoutId: sunWorkoutId }
+    { id: dateStrISO(addDaysUTC(mon, 4)), emoji: friW.emoji || "🦁", date: fmtShortDE(addDaysUTC(mon, 4)), title: friW.title, type: "a", rounds: friInfo, workoutId: friId },
+    { id: dateStrISO(addDaysUTC(mon, 5)), emoji: "🌿", date: fmtShortDE(addDaysUTC(mon, 5)), title: "Erholung / Dehnen", type: "rest", rounds: "Spaziergang oder Gelenk-Reset", workoutId: "gelenk-mobilisation", customItems: [{ emoji: "🌳", name: "Lockerer Spaziergang nach Tagesform", tip: "Schultern entspannt lassen, tief atmen." }] },
+    { id: dateStrISO(addDaysUTC(mon, 6)), emoji: sunW.emoji || "⚡", date: fmtShortDE(addDaysUTC(mon, 6)), title: sunW.title, type: "b", rounds: sunInfo, workoutId: sunId }
   ];
 
   return {
@@ -1427,75 +1610,70 @@ function computeSmartRecommendation() {
   const easyCount = feedbackVals.filter(f => f === "easy").length;
   const hardCount = feedbackVals.filter(f => f === "hard").length;
 
-  // Check current week completion
   const wData = generateWeekData(currentWeekIdx);
   const weekDone = wData.days.filter(d => state.doneDays[d.id]).length;
   const allWeekDone = weekDone >= wData.days.length;
 
-  // 1. User finished the whole displayed week!
+  // Special equipment workout suggestion if user enabled gear
+  const gearSpecial = p.hasEquipment
+    ? (p.equipment.includes("dumbbells") ? { id: "hantel-oberkoerper", label: "🏋️ Hantel Rücken & Arme" }
+      : (p.equipment.includes("bands") ? { id: "band-ganzkoerper", label: "🎗️ Band Ganzkörper" }
+      : { id: "matte-ruecken-core", label: "🧘 Matten Rücken-Flow" }))
+    : { id: "ganzkoerper-mix", label: "🔥 Kraft- & Puls-Mix" };
+
   if (allWeekDone) {
     return {
       ico: "🚀",
       title: `Woche ${currentWeekIdx} komplett erledigt!`,
-      text: "Mega stark! Springe direkt in die nächste Woche oder probiere den neuen Kraft- & Puls-Mix für frische Abwechslung.",
+      text: "Mega stark! Springe direkt in die nächste Woche oder probiere ein neues Fokus-Workout aus der erweiterten Bibliothek.",
       actions: [
         { label: `⏩ Zu Woche ${currentWeekIdx + 1}`, cls: "btn-purple", fn: () => jumpToWeek(currentWeekIdx + 1) },
-        { label: "🔥 Kraft- & Puls-Mix", cls: "btn-secondary", fn: () => loadWorkoutIntoTimer("ganzkoerper-mix", true) }
+        { label: gearSpecial.label, cls: "btn-secondary", fn: () => loadWorkoutIntoTimer(gearSpecial.id, true) }
       ]
     };
   }
 
-  // 2. User rated multiple workouts as "easy" -> Recommend leveling up!
   if (easyCount >= 2 && p.adapt.tier < 3) {
     return {
       ico: "📈",
       title: "Zeit für das nächste Level!",
       text: `Du hast schon ${easyCount} Einheiten als „Locker“ bewertet. Dein Körper ist bereit für längere Intervalle & forderndere Übungsvarianten!`,
       actions: [
-        { label: "🔼 Stufe steigern", cls: "btn-purple", fn: () => {
-          state.dayFeedback = {};
-          adjustProgression(1);
-        }},
-        { label: "🚀 Ausdauer-Plus testen", cls: "btn-secondary", fn: () => loadWorkoutIntoTimer("ausdauer-plus", true) }
+        { label: "🔼 Stufe steigern", cls: "btn-purple", fn: () => { state.dayFeedback = {}; adjustProgression(1); } },
+        { label: "🚀 Ausdauer-Plus", cls: "btn-secondary", fn: () => loadWorkoutIntoTimer("ausdauer-plus", true) }
       ]
     };
   }
 
-  // 3. User rated multiple sessions as "hard" -> Recommend gentler adjustment or recovery
   if (hardCount >= 2) {
     return {
       ico: "🛡️",
       title: "Gönn deinen Gelenken einen Reset",
       text: "Die letzten Einheiten waren ordentlich fordernd. Ein sanfter Gelenk-Reset oder eine etwas ruhigere Stufe hilft dir, langfristig dranzubleiben.",
       actions: [
-        { label: "🌿 Gelenk-Reset starten", cls: "btn-primary", fn: () => loadWorkoutIntoTimer("gelenk-mobilisation", true) },
-        { label: "🔽 Stufe sanfter", cls: "btn-secondary", fn: () => {
-          state.dayFeedback = {};
-          adjustProgression(-1);
-        }}
+        { label: "🌿 Gelenk-Reset", cls: "btn-primary", fn: () => loadWorkoutIntoTimer("gelenk-mobilisation", true) },
+        { label: "🔽 Stufe sanfter", cls: "btn-secondary", fn: () => { state.dayFeedback = {}; adjustProgression(-1); } }
       ]
     };
   }
 
-  // 4. Strong consistency (>= 6 total sessions) -> Recommend fresh workout variety or progression
   if (totalSessions >= 6 && (state.progressionOffset || 0) === 0) {
     return {
       ico: "🔥",
       title: "Starke Routine aufgebaut!",
-      text: `Schon ${totalSessions} Einheiten geschafft! Lust auf etwas Neues? Probiere den „Kraft- & Puls-Mix“ oder erhöhe deine Trainingsstufe.`,
+      text: `Schon ${totalSessions} Einheiten geschafft! Lust auf frische Reize? Probiere ein Spezial-Workout oder erhöhe deine Trainingsstufe.`,
       actions: [
-        { label: "🔥 Kraft- & Puls-Mix", cls: "btn-purple", fn: () => loadWorkoutIntoTimer("ganzkoerper-mix", true) },
+        { label: gearSpecial.label, cls: "btn-purple", fn: () => loadWorkoutIntoTimer(gearSpecial.id, true) },
         { label: "🔼 +1 Stufe steigern", cls: "btn-secondary", fn: () => adjustProgression(1) }
       ]
     };
   }
 
-  // 5. Weight check reminder after 4+ sessions with only start weight
   if (totalSessions >= 4 && (state.weights || []).length <= 1) {
     return {
       ico: "⚖️",
       title: "Zeit für deinen ersten Waagen-Check!",
-      text: "Du warst schon fleißig aktiv – trage dein aktuelles Gewicht ein, damit sich dein Trend-Diagramm und deine dynamischen Tipps aktualisieren.",
+      text: "Du warst schon fleißig aktiv – trage dein aktuelles Gewicht ein, damit sich Trend-Kurve und dynamische Übungs-Tipps aktualisieren.",
       actions: [
         { label: "📈 Gewicht eintragen", cls: "btn-primary", fn: () => {
           const btn = document.querySelectorAll("nav button")[4];
@@ -1505,32 +1683,30 @@ function computeSmartRecommendation() {
     };
   }
 
-  // 6. Fresh starter recommendation tailored to activity level
   if (totalSessions === 0) {
-    const startMsg = p.activity === "low"
-      ? "Perfekter Start bei niedrigem Aktivitätslevel: Wir beginnen gelenkschonend mit kurzen Intervallen – jede Runde zählt!"
-      : (p.activity === "high"
-        ? "Durch dein hohes Aktivitätslevel haben wir direkt forderndere Übungen und längere Intervalle für dich freigeschaltet!"
-        : "Dein Plan ist optimal auf mittleres Aktivitätslevel eingestellt. Starte jetzt deine erste Mission oder kurz den 10-Min Rücken-Express.");
+    const startMsg = p.hasEquipment
+      ? `Deine Geräte (${p.adapt.eqSummary}) sind aktiv – Baustein A & die Bibliothek wurden automatisch darauf umgestellt!`
+      : (p.activity === "low"
+        ? "Alles ohne Geräte & gelenkschonend für deinen Start eingerichtet – schon 10–15 Minuten zählen voll!"
+        : "Dein Plan ist dynamisch auf dein Aktivitätslevel abgestimmt. Starte direkt oder probiere den 7-Minuten Morgen-Start.");
     return {
       ico: "🌟",
-      title: `Bereit für dein ${p.adapt.tierName}?`,
+      title: `Bereit für ${p.adapt.tierName}?`,
       text: startMsg,
       actions: [
         { label: "▶️ Baustein A starten", cls: "btn-primary", fn: () => loadWorkoutIntoTimer("baustein-a", true) },
-        { label: "🧘 10-Min Rücken", cls: "btn-secondary", fn: () => loadWorkoutIntoTimer("ruecken-express", true) }
+        { label: "☀️ 7-Min Morgen-Start", cls: "btn-secondary", fn: () => loadWorkoutIntoTimer("morgen-aktivierung", true) }
       ]
     };
   }
 
-  // 7. Default balanced motivation
   return {
     ico: "💡",
     title: "Dranbleiben zahlt sich aus!",
-    text: `Du hast bereits ${totalSessions} Einheiten auf dem Konto. Bewerte am Ende deiner nächsten Einheit, wie leicht sie war – dann passe ich deinen Plan automatisch weiter an.`,
+    text: `Bereits ${totalSessions} Einheiten auf dem Konto (${p.adapt.eqSummary}). Bewerte deine Trainings, damit ich das Tempo perfekt anpasse.`,
     actions: [
-      { label: "🧘 10-Min Rücken-Express", cls: "btn-secondary", fn: () => loadWorkoutIntoTimer("ruecken-express", true) },
-      { label: "⚡ Baustein B (Ausdauer)", cls: "btn-secondary", fn: () => loadWorkoutIntoTimer("baustein-b", true) }
+      { label: gearSpecial.label, cls: "btn-secondary", fn: () => loadWorkoutIntoTimer(gearSpecial.id, true) },
+      { label: "💆 8-Min Nacken-Reset", cls: "btn-secondary", fn: () => loadWorkoutIntoTimer("nacken-buero-reset", true) }
     ]
   };
 }
@@ -1552,7 +1728,7 @@ function renderSmartRecommendation() {
 }
 
 // ============================================================
-// GAMIFICATION (XP, LEVEL, STREAK & TROPHIES)
+// GAMIFICATION
 // ============================================================
 function getGamificationStats() {
   const doneDaysCount = Object.values(state.doneDays || {}).filter(Boolean).length;
@@ -1563,7 +1739,6 @@ function getGamificationStats() {
   const xpInLevel = totalXp % 100;
   const rank = RANKS[Math.min(level - 1, RANKS.length - 1)];
 
-  // Compute longest streak across completed ISO dates
   const dates = Object.keys(state.doneDays || {}).filter(k => state.doneDays[k]).sort();
   let maxRun = 0, curRun = 0, prevMs = null;
   dates.forEach(iso => {
@@ -1592,32 +1767,28 @@ function getGamificationStats() {
 // ============================================================
 function computePersonalizedTips(pObj) {
   const tips = [];
-  const { gender, heightCm, currentWeight, activity, floor, bmi, adapt } = pObj;
+  const { gender, heightCm, activity, floor, hasEquipment, equipment, adapt } = pObj;
 
-  tips.push({ ico: "🎯", text: `Dynamische Einstellung: ${adapt.tierName} · Kraft ${adapt.aWork}s/${adapt.aRest}s (${adapt.aRounds} Runden), Ausdauer ${adapt.bWork}s/${adapt.bRest}s.` });
+  tips.push({ ico: "🎯", text: `Dynamisch aktiv: ${adapt.tierName} · ${adapt.eqSummary} · Kraft ${adapt.aWork}s/${adapt.aRest}s (${adapt.aRounds} Runden).` });
+
+  if (hasEquipment && equipment.length > 0) {
+    tips.push({ ico: "🏋️", text: `Geräte-Modus (${adapt.eqSummary}): Deine Trainings wählen automatisch passende Geräte-Übungen – jederzeit unter Erfolge umschaltbar.` });
+  } else {
+    tips.push({ ico: "🏠", text: "Ohne Geräte: 100 % eigenständige Übungen im Stehen oder an Wand, Türrahmen & Stuhl – kein Zubehör nötig." });
+  }
 
   if (floor === "tiles") {
-    tips.push({ ico: "👟", text: "Fliesen-Schutz: Gedämpfte Turnschuhe für Grip tragen, keine Socken-Rutschübungen & Stühle immer direkt an die Wand." });
-  } else {
-    tips.push({ ico: "🧘", text: "Matte / Teppich: Kontrollierte Bewegungen ohne Sprünge halten deine Gelenke dauerhaft fit." });
+    tips.push({ ico: "👟", text: "Fliesen-Schutz: Gedämpfte Turnschuhe für Grip tragen, Stühle an die Wand stellen und bei Matten-Übungen gut polstern." });
   }
 
   if (heightCm >= 185) {
-    tips.push({ ico: "📏", text: `Lange Hebel (${heightCm} cm): Beim Türrahmen-Rudern höher greifen, bei Good Mornings nur leicht vorbeugen & hohe Sitzflächen nutzen.` });
-  } else {
-    tips.push({ ico: "📏", text: `Körpergröße (${heightCm} cm): Halte den Rumpf bei jeder Übung aktiv unter Spannung für saubere Aufrichtung.` });
-  }
-
-  if (activity === "low") {
-    tips.push({ ico: "🛋️", text: "Aktivitätslevel Niedrig: Konstanz schlägt Perfektion – schon 10–15 Minuten machen einen riesigen Unterschied." });
-  } else if (activity === "high") {
-    tips.push({ ico: "🏃", text: "Aktivitätslevel Hoch: Intensivere Übungs-Varianten (z. B. Tisch-Liegestütze & Power-Boxen) sind direkt für dich aktiv." });
+    tips.push({ ico: "📏", text: `Lange Hebel (${heightCm} cm): Beim Rudern höher greifen, bei Good Mornings/Kreuzheben Rücken strikt gerade halten & hohe Sitzflächen nutzen.` });
   }
 
   if (gender === "male") {
-    tips.push({ ico: "🦁", text: "Fokus Mann: Ziehe bei Rückenübungen bewusst zuerst die Schulterblätter tief zusammen." });
+    tips.push({ ico: "🦁", text: "Fokus Mann: Ziehe bei allen Rückenübungen bewusst zuerst die Schulterblätter tief zusammen." });
   } else if (gender === "female") {
-    tips.push({ ico: "✨", text: "Fokus Frau: Bei jeder Belastung aktiv ausatmen stärkt Beckenboden & tiefe Bauchmuskeln; Waagen-Schwankungen sind normal." });
+    tips.push({ ico: "✨", text: "Fokus Frau: Bei jeder Belastung aktiv ausatmen stärkt Beckenboden & tiefe Bauchmuskeln; Waagen-Schwankungen sind ganz normal." });
   }
   return tips;
 }
@@ -1630,8 +1801,10 @@ function openSetupOverlay(allowCancel) {
   tempSetupGender = p.gender || "male";
   tempSetupFloor = p.floor || "tiles";
   tempSetupActivity = p.activity || "low";
+  tempSetupHasEquip = !!p.hasEquipment;
+  tempSetupEquipList = Array.isArray(p.equipment) ? [...p.equipment] : [];
 
-  document.getElementById("setupMascot").innerHTML = getMascotSVG("happy", 78);
+  document.getElementById("setupMascot").innerHTML = getMascotSVG("happy", 76);
   document.getElementById("setupName").value = p.name || "";
   document.getElementById("setupHeight").value = p.setupDone ? p.heightCm : "";
   document.getElementById("setupWeight").value = p.setupDone ? p.currentWeight : "";
@@ -1646,6 +1819,7 @@ function openSetupOverlay(allowCancel) {
     el.classList.toggle("active", el.getAttribute("data-f") === tempSetupFloor);
   });
 
+  syncSetupEquipUI();
   document.getElementById("setupCancelBtn").style.display = allowCancel ? "inline-block" : "none";
   updateSetupPreview();
   document.getElementById("setupOverlay").classList.add("open");
@@ -1671,6 +1845,38 @@ function selectSetupActivity(a) {
   updateSetupPreview();
 }
 
+function selectSetupEquipMode(withEquip) {
+  tempSetupHasEquip = !!withEquip;
+  if (tempSetupHasEquip && tempSetupEquipList.length === 0) {
+    tempSetupEquipList = ["bands", "dumbbells"];
+  }
+  syncSetupEquipUI();
+  updateSetupPreview();
+}
+
+function toggleSetupEquipItem(eqKey) {
+  const idx = tempSetupEquipList.indexOf(eqKey);
+  if (idx >= 0) tempSetupEquipList.splice(idx, 1);
+  else tempSetupEquipList.push(eqKey);
+  if (tempSetupEquipList.length === 0) {
+    tempSetupHasEquip = false;
+  }
+  syncSetupEquipUI();
+  updateSetupPreview();
+}
+
+function syncSetupEquipUI() {
+  document.querySelectorAll("#setupEquipModeGrid .choice-card").forEach(el => {
+    const isYes = el.getAttribute("data-em") === "yes";
+    el.classList.toggle("active", isYes === tempSetupHasEquip);
+  });
+  document.getElementById("setupEquipDetails").style.display = tempSetupHasEquip ? "block" : "none";
+  document.querySelectorAll("#setupEquipItemsGrid .choice-card").forEach(el => {
+    const k = el.getAttribute("data-eq");
+    el.classList.toggle("active", tempSetupEquipList.includes(k));
+  });
+}
+
 function selectSetupFloor(f) {
   tempSetupFloor = f;
   document.querySelectorAll("#setupFloorGrid .choice-card").forEach(el => {
@@ -1683,11 +1889,14 @@ function updateSetupPreview() {
   const h = parseFloat(document.getElementById("setupHeight").value) || 193;
   const w = parseFloat(document.getElementById("setupWeight").value) || 134;
   const bmi = w / Math.pow(h / 100, 2);
+  const activeEq = tempSetupHasEquip ? [...tempSetupEquipList] : [];
   const pPreview = {
     gender: tempSetupGender,
     heightCm: h,
     currentWeight: w,
     activity: tempSetupActivity,
+    hasEquipment: tempSetupHasEquip && activeEq.length > 0,
+    equipment: activeEq,
     floor: tempSetupFloor,
     bmi
   };
@@ -1695,9 +1904,16 @@ function updateSetupPreview() {
 
   document.getElementById("setupBmiPill").textContent = `Stufe ${pPreview.adapt.tier} · BMI ${bmi.toFixed(1)}`;
   document.getElementById("setupPlanSummary").textContent =
-    `Deine Übungen & Timer starten automatisch mit: Kraft ${pPreview.adapt.aWork}s/${pPreview.adapt.aRest}s (${pPreview.adapt.aRounds} Runden) · Ausdauer ${pPreview.adapt.bWork}s/${pPreview.adapt.bRest}s.`;
+    `${pPreview.adapt.eqSummary} · Kraft ${pPreview.adapt.aWork}s/${pPreview.adapt.aRest}s (${pPreview.adapt.aRounds} Runden) · Beispiel-Übungen für dich:`;
 
-  const tips = computePersonalizedTips(pPreview).slice(1, 4);
+  // Live preview of dynamically selected Baustein A exercises!
+  const sampleW = resolveWorkout(getRawWorkoutById("baustein-a"), 0, pPreview);
+  const sampleEx = (sampleW.exerciseIds || []).slice(0, 4).map(id => getExerciseById(id, pPreview));
+  document.getElementById("setupPreviewExercises").innerHTML = sampleEx
+    .map(ex => `<span class="preview-ex-pill">${ex.emoji} ${ex.name}</span>`)
+    .join("");
+
+  const tips = computePersonalizedTips(pPreview).slice(1, 3);
   document.getElementById("setupPreviewTips").innerHTML = tips.map(t => `<li><span>${t.ico}</span><span>${t.text}</span></li>`).join("");
 }
 
@@ -1717,6 +1933,7 @@ function saveSetupProfile() {
 
   const weightRounded = Number(wRaw.toFixed(1));
   const heightRounded = Math.round(hRaw);
+  const finalEquip = tempSetupHasEquip ? [...tempSetupEquipList] : [];
 
   state.profile = {
     setupDone: true,
@@ -1725,9 +1942,10 @@ function saveSetupProfile() {
     heightCm: heightRounded,
     startWeight: weightRounded,
     activity: tempSetupActivity,
+    hasEquipment: finalEquip.length > 0,
+    equipment: finalEquip,
     floor: tempSetupFloor
   };
-  // Reset manual overrides when profile changes so dynamic adaptation applies cleanly
   state.exerciseOverrides = {};
 
   if (!state.weights || state.weights.length === 0) {
@@ -1741,11 +1959,11 @@ function saveSetupProfile() {
   renderAll();
   fireConfetti();
   const p = getProfileData();
-  showToast(name ? `Perfekt ${name}! ${p.adapt.tierName} aktiv 🎉` : `Profil gespeichert: ${p.adapt.tierName} 🎉`);
+  showToast(name ? `Perfekt ${name}! ${p.adapt.eqSummary} · ${p.adapt.tierName} 🎉` : `Profil gespeichert: ${p.adapt.tierName} 🎉`);
 }
 
 // ============================================================
-// DASHBOARD HERO & TIPS
+// DASHBOARD HERO & QUICK EQUIPMENT SYNC
 // ============================================================
 let coachTipsOpen = false;
 function toggleCoachTips() {
@@ -1778,18 +1996,17 @@ function renderDashboardHero() {
   const wData = generateWeekData(currentWeekIdx);
   const nextDay = getNextOpenDayInWeek();
   const allWeekDone = wData.days.every(d => state.doneDays[d.id]);
-  const actShort = p.activity === "high" ? "🏃 Hoch" : (p.activity === "medium" ? "🚶 Mittel" : "🛋️ Niedrig");
 
   document.getElementById("headerAvatar").textContent = p.avatar;
   document.getElementById("headerTitle").textContent = p.name ? `Hey, ${p.name}!` : "Neujahrs-Fit";
-  document.getElementById("headerSubtitle").textContent = `${p.heightCm} cm · ${p.currentWeight.toFixed(1)} kg · ${actShort}`;
+  document.getElementById("headerSubtitle").textContent = `${p.heightCm} cm · ${p.currentWeight.toFixed(1)} kg · ${p.adapt.eqSummary}`;
   document.getElementById("headerStreak").textContent = `🔥 ${g.displayStreak}`;
   document.getElementById("headerLevel").textContent = `⭐ Lv.${g.level}`;
 
   document.getElementById("dashMascot").innerHTML = getMascotSVG(allWeekDone ? "party" : "happy", 74);
   document.getElementById("heroTag").textContent = allWeekDone ? `🏆 Woche ${currentWeekIdx} fertig!` : `${nextDay.date} · ${p.adapt.tierName}`;
   document.getElementById("heroTitle").textContent = allWeekDone ? "Woche komplett gerockt!" : `${nextDay.emoji} ${nextDay.title}`;
-  document.getElementById("heroSub").textContent = allWeekDone ? "Tippe unten auf ▶ für die nächste Woche." : nextDay.rounds;
+  document.getElementById("heroSub").textContent = allWeekDone ? "Tippe unten auf ▶ für die nächste Woche." : `${nextDay.rounds} · ${p.adapt.eqSummary}`;
   document.getElementById("heroStartBtn").textContent = nextDay.workoutId ? "▶️ Training im Timer starten" : "👀 Tagesaufgabe öffnen";
 
   document.getElementById("xpRankLabel").textContent = `${g.rank} (Lv.${g.level})`;
@@ -1797,6 +2014,7 @@ function renderDashboardHero() {
   document.getElementById("xpProgressFill").style.width = g.xpInLevel + "%";
 
   const gLabel = p.gender === "male" ? "Mann" : (p.gender === "female" ? "Frau" : "Neutral");
+  const actShort = p.activity === "high" ? "🏃 Hoch" : (p.activity === "medium" ? "🚶 Mittel" : "🛋️ Niedrig");
   document.getElementById("coachGreeting").textContent = p.name ? `💡 Dynamische Anpassung für ${p.name}` : "💡 Profil-Anpassung & Tipps";
   document.getElementById("coachSummary").textContent = `${gLabel} · ${p.adapt.reason}`;
   const tips = computePersonalizedTips(p);
@@ -1807,6 +2025,13 @@ function renderDashboardHero() {
     pLine.textContent = `${p.avatar} ${p.name ? p.name + " · " : ""}${gLabel} · ${p.heightCm} cm · ${p.currentWeight.toFixed(1)} kg · Aktivität: ${actShort} · ${p.adapt.tierName}`;
   }
 
+  // Sync quick equipment switcher in Erfolge tab
+  document.querySelectorAll("#quickEquipRow .choice-card").forEach(el => {
+    const k = el.getAttribute("data-qeq");
+    if (k === "none") el.classList.toggle("active", !p.hasEquipment);
+    else el.classList.toggle("active", p.hasEquipment && p.equipment.includes(k));
+  });
+
   renderSmartRecommendation();
 }
 
@@ -1814,8 +2039,8 @@ function renderDashboardHero() {
 // DATABASE & ONLINE SYNC
 // ============================================================
 function getRawWorkouts() {
-  const onlineList = (db.workouts || []).map(w => Object.assign({ emoji: "💪" }, w, { isCustom: false }));
-  const customList = (state.customWorkouts || []).map(w => Object.assign({ emoji: "🛠️" }, w, { isCustom: true }));
+  const onlineList = (db.workouts || []).map(w => Object.assign({ emoji: "💪", requiredEquipment: [] }, w, { isCustom: false }));
+  const customList = (state.customWorkouts || []).map(w => Object.assign({ emoji: "🛠️", requiredEquipment: [] }, w, { isCustom: true }));
   return [...customList, ...onlineList];
 }
 
@@ -1872,15 +2097,15 @@ async function syncOnlineDb(manual) {
     pill.textContent = "📦 Offline";
     const is404 = String(err.message).includes("404");
     meta.textContent = is404
-      ? "Offline aktiv · Bei Private-Repo Token unter 'Erfolge → Online-Datenbank' eintragen."
-      : `Offline aktiv (v${db.version || "lokal"})`;
+      ? `Offline aktiv (${(db.workouts||[]).length} Workouts, ${(db.exercises||[]).length} Übungen) · Token unter 'Erfolge' eintragen.`
+      : `Offline aktiv (${(db.workouts||[]).length} Workouts, ${(db.exercises||[]).length} Übungen · v${db.version || "lokal"})`;
     if (manual) {
       showModal(
         "☁️",
         "Online-Sync nicht möglich",
         is404
           ? "GitHub meldet HTTP 404. Trage unter 'Erfolge → Online-Datenbank' deinen Token ein oder stelle das Repo auf Public."
-          : "Verbindung fehlgeschlagen (" + err.message + "). Offline-Workouts laufen ganz normal weiter.",
+          : "Verbindung fehlgeschlagen (" + err.message + "). Alle 84 Offline-Übungen laufen ganz normal weiter.",
         [{ label: "Verstanden", cls: "btn-primary", fn: closeModal }]
       );
     }
@@ -1888,7 +2113,7 @@ async function syncOnlineDb(manual) {
 }
 
 // ============================================================
-// PLAN TAB (INFINITE WEEKS + EASIER/HARDER SWAP + RATING)
+// PLAN TAB
 // ============================================================
 function renderPlan() {
   const wData = generateWeekData(currentWeekIdx);
@@ -1924,6 +2149,7 @@ function renderPlan() {
       const key = day.id + "_" + i;
       const checked = !!state.checks[key];
       const pNoteHtml = ex.personalNote ? `<div class="ex-personal-note">${ex.personalNote}</div>` : "";
+      const eqHtml = equipTagHtml(ex.equipment);
       let swapHtml = "";
       if (ex.ladder && (ex.easierId || ex.harderId)) {
         swapHtml = `<div class="swap-row">`
@@ -1936,7 +2162,7 @@ function renderPlan() {
           <input type="checkbox" ${checked ? 'checked' : ''} onchange="toggleCheck('${key}', this)">
           <div class="ex-emoji">${ex.emoji || "💪"}</div>
           <div style="flex:1; min-width:0;">
-            <div class="ex-name">${ex.name}</div>
+            <div class="ex-name">${ex.name}${eqHtml}</div>
             <div class="ex-tip">${ex.tip}</div>
             ${pNoteHtml}
             ${swapHtml}
@@ -2034,18 +2260,20 @@ function filterWorkouts(cat, btn) {
 }
 
 function renderWorkouts() {
+  const p = getProfileData();
   const cont = document.getElementById("workoutsList");
   cont.innerHTML = "";
   const list = getRawWorkouts()
     .map(w => resolveWorkout(w, currentWeekIdx))
     .filter(w => {
+      if (activeWorkoutFilter === "match") return isWorkoutAllowedForProfile(w, p);
       if (activeWorkoutFilter === "all") return true;
       if (activeWorkoutFilter === "custom") return w.isCustom;
       return w.category === activeWorkoutFilter;
     });
 
   if (list.length === 0) {
-    cont.innerHTML = `<div class="card" style="text-align:center;"><div style="font-size:2rem;">🛠️</div><div class="muted" style="margin-top:4px;">Noch keine eigenen Workouts – tippe oben auf „Eigenes bauen“!</div></div>`;
+    cont.innerHTML = `<div class="card" style="text-align:center;"><div style="font-size:2rem;">🛠️</div><div class="muted" style="margin-top:4px;">Keine Workouts in diesem Filter. Tippe oben auf „✨ Alle“ oder baue dein eigenes!</div></div>`;
     return;
   }
 
@@ -2053,8 +2281,13 @@ function renderWorkouts() {
     const exObjs = (w.exerciseIds || []).map(id => getExerciseById(id));
     const totalSec = w.rounds * (exObjs.length * w.work + (exObjs.length - 1) * w.rest) + (w.rounds - 1) * w.roundRest;
     const mins = Math.max(1, Math.round(totalSec / 60));
-    const iconCls = w.isCustom ? "icon-custom" : (w.category === "Ausdauer" ? "icon-b" : (w.category === "Rumpf & Haltung" ? "icon-rest" : "icon-a"));
-    const badgeCls = w.isCustom ? "badge-custom" : (w.category === "Ausdauer" ? "badge-b" : "badge-a");
+    const iconCls = w.isCustom ? "icon-custom" : (w.category === "Ausdauer" ? "icon-b" : (w.category === "Dehnen & Mobilität" ? "icon-rest" : "icon-a"));
+    const badgeCls = w.isCustom ? "badge-custom" : (w.category === "Ausdauer" ? "badge-b" : (w.category === "Dehnen & Mobilität" ? "badge-rest" : "badge-a"));
+
+    const reqEq = w.requiredEquipment || [];
+    const reqTag = reqEq.length > 0
+      ? reqEq.map(k => equipTagHtml(k)).join("")
+      : (Array.isArray(w.adaptLadders) ? `<span class="ex-eq-tag">🔄 Adaptiv</span>` : `<span class="ex-eq-tag">🏠 Ohne Geräte</span>`);
 
     const card = document.createElement("div");
     card.className = "card";
@@ -2066,7 +2299,8 @@ function renderWorkouts() {
             <span>${w.title}</span>
             <span class="badge ${badgeCls}">${w.isCustom ? 'Eigenes' : w.category}</span>
           </div>
-          <div class="muted">${w.level || "Individuell"} &middot; ⏱️ ca. ${mins} Min. (${w.rounds} Runden &middot; ${w.work}s/${w.rest}s)</div>
+          <div class="muted">${w.level || "Individuell"} ${reqTag}</div>
+          <div class="muted" style="font-size:0.76rem; margin-top:2px;">⏱️ ca. ${mins} Min. (${w.rounds} Runden &middot; ${w.work}s/${w.rest}s)</div>
           <div class="ex-tip" style="margin-top:7px;">${exObjs.map(e => `${e.emoji} ${e.name}`).join(" &nbsp;·&nbsp; ")}</div>
         </div>
       </div>
@@ -2083,23 +2317,33 @@ function toggleBuilder() {
   const el = document.getElementById("builderCard");
   const opening = el.style.display === "none";
   el.style.display = opening ? "block" : "none";
-  if (opening) {
-    const listEl = document.getElementById("builderExercises");
-    listEl.innerHTML = (db.exercises || []).map(ex => `
-      <label class="ex-item" style="padding:8px 0;">
-        <input type="checkbox" value="${ex.id}">
-        <div class="ex-emoji" style="width:30px; height:30px; font-size:1rem;">${ex.emoji || "💪"}</div>
-        <div>
-          <div class="ex-name" style="font-size:0.86rem;">${ex.name}</div>
-          <div class="ex-tip" style="font-size:0.74rem;">${ex.category} · Stufe ${ex.tier || 1}</div>
-        </div>
-      </label>
-    `).join("");
-  }
+  if (opening) renderBuilderExercises();
+}
+
+function renderBuilderExercises() {
+  const p = getProfileData();
+  const q = (document.getElementById("builderSearch").value || "").toLowerCase().trim();
+  const listEl = document.getElementById("builderExercises");
+  const checkedNow = new Set(Array.from(document.querySelectorAll("#builderExercises input:checked")).map(cb => cb.value));
+  const items = (db.exercises || []).filter(ex => {
+    const allowed = isExerciseAllowedForProfile(ex, p);
+    const matchQ = !q || ex.name.toLowerCase().includes(q) || ex.category.toLowerCase().includes(q);
+    return allowed && matchQ;
+  });
+  listEl.innerHTML = items.map(ex => `
+    <label class="ex-item" style="padding:8px 0;">
+      <input type="checkbox" value="${ex.id}" ${checkedNow.has(ex.id) ? "checked" : ""}>
+      <div class="ex-emoji" style="width:30px; height:30px; font-size:1rem;">${ex.emoji || "💪"}</div>
+      <div>
+        <div class="ex-name" style="font-size:0.86rem;">${ex.name}${equipTagHtml(ex.equipment)}</div>
+        <div class="ex-tip" style="font-size:0.74rem;">${ex.category} · Stufe ${ex.tier || 1}</div>
+      </div>
+    </label>
+  `).join("");
 }
 
 function readBuilderForm() {
-  const title = (document.getElementById("bTitle").value || "").trim() || "Mein Fliesen-Workout";
+  const title = (document.getElementById("bTitle").value || "").trim() || "Mein Workout";
   const work = Math.max(10, parseInt(document.getElementById("bWork").value, 10) || 35);
   const rest = Math.max(5, parseInt(document.getElementById("bRest").value, 10) || 20);
   const roundRest = Math.max(10, parseInt(document.getElementById("bRoundRest").value, 10) || 60);
@@ -2120,6 +2364,7 @@ function saveCustomWorkout() {
     title: data.title,
     category: "Eigenes",
     level: "Individuell",
+    requiredEquipment: [],
     work: data.work,
     rest: data.rest,
     roundRest: data.roundRest,
@@ -2147,6 +2392,7 @@ function copyCustomWorkoutJson() {
     title: data.title,
     category: "Rücken",
     level: "Individuell",
+    requiredEquipment: [],
     work: data.work,
     rest: data.rest,
     roundRest: data.roundRest,
@@ -2527,11 +2773,18 @@ function logCompletedWorkout(silent) {
 }
 
 // ============================================================
-// EXERCISE GUIDE TAB
+// EXERCISE GUIDE TAB (84 ÜBUNGEN MIT GERÄTE- & BEREICHS-FILTER)
 // ============================================================
+function filterGuideEquip(eq, btn) {
+  activeGuideEquip = eq;
+  document.querySelectorAll("#guideEquipRow .chip").forEach(c => c.classList.remove("active"));
+  btn.classList.add("active");
+  renderGuide();
+}
+
 function filterGuideCat(cat, btn) {
   activeGuideCat = cat;
-  document.querySelectorAll("#view-guide .filter-row .chip").forEach(c => c.classList.remove("active"));
+  document.querySelectorAll("#guideCatRow .chip").forEach(c => c.classList.remove("active"));
   btn.classList.add("active");
   renderGuide();
 }
@@ -2540,14 +2793,21 @@ function renderGuide() {
   const q = (document.getElementById("guideSearch").value || "").toLowerCase().trim();
   const cont = document.getElementById("guideContainer");
   const p = getProfileData();
-  const list = (db.exercises || []).filter(ex => {
+  const allEx = db.exercises || [];
+
+  const list = allEx.filter(ex => {
+    const eqOk = activeGuideEquip === "all"
+      ? true
+      : (activeGuideEquip === "match" ? isExerciseAllowedForProfile(ex, p) : (ex.equipment || "none") === activeGuideEquip);
     const catOk = activeGuideCat === "all" || ex.category === activeGuideCat;
-    const textOk = !q || ex.name.toLowerCase().includes(q) || ex.tip.toLowerCase().includes(q);
-    return catOk && textOk;
+    const textOk = !q || ex.name.toLowerCase().includes(q) || ex.tip.toLowerCase().includes(q) || ex.category.toLowerCase().includes(q);
+    return eqOk && catOk && textOk;
   });
 
+  document.getElementById("guideCountPill").textContent = `${list.length} / ${allEx.length} Übungen`;
+
   if (list.length === 0) {
-    cont.innerHTML = `<div class="card" style="text-align:center;"><div style="font-size:1.8rem;">🔍</div><div class="muted" style="margin-top:4px;">Keine Übung gefunden.</div></div>`;
+    cont.innerHTML = `<div class="card" style="text-align:center;"><div style="font-size:1.8rem;">🔍</div><div class="muted" style="margin-top:4px;">Keine Übung für diese Filter gefunden.</div></div>`;
     return;
   }
 
@@ -2555,6 +2815,7 @@ function renderGuide() {
     const note = getExercisePersonalNote(ex, p);
     const noteHtml = note ? `<div class="ex-personal-note">${note}</div>` : "";
     const tierBadge = ex.tier ? `Stufe ${ex.tier}` : ex.category;
+    const eqBadge = equipTagHtml(ex.equipment) || `<span class="ex-eq-tag">🏠 Ohne Geräte</span>`;
     return `
       <div class="card">
         <div class="day-left" style="align-items:flex-start;">
@@ -2564,6 +2825,7 @@ function renderGuide() {
               <span>${ex.name}</span>
               <span class="badge badge-a">${tierBadge}</span>
             </div>
+            <div style="margin-bottom:4px;">${eqBadge} <span class="muted" style="font-size:0.74rem; margin-left:4px;">${ex.category}</span></div>
             <div class="ex-tip">${ex.tip}</div>
             ${noteHtml}
           </div>
@@ -2766,6 +3028,7 @@ window.onNativeBackupImported = function(jsonStr) {
     const parsed = JSON.parse(jsonStr);
     if (!parsed || typeof parsed !== "object") throw new Error("Ungültige Datei");
     state = Object.assign(loadState(), parsed);
+    state.profile = Object.assign(defaultProfile(), state.profile || {});
     saveState();
     renderAll();
     if (state.profile && state.profile.setupDone) closeSetupOverlay();

@@ -1,9 +1,7 @@
-# Neujahrs-Fit v3.1 (Adaptiver Endlos-Coach)
+# Neujahrs-Fit v3.2 (84 Übungen · 16 Workouts · Mit & Ohne Geräte)
 
 Moderne, spielerische Android-App mit:
-- Dynamischer Übungs- & Timer-Anpassung nach Größe, Gewicht, Boden & Aktivitätslevel (Niedrig / Mittel / Hoch)
-- 🔽 Leichter / 🔼 Schwerer Sofort-Tausch pro Übung
-- Endlos-Wochenplan ab 1. Januar 2027 (unbegrenzt blätterbar)
-- Smarter Coach-Empfehlung anhand von Fortschritt & Trainings-Feedback
-- Natürlich klingender Google-HD-Sprachausgabe + Stimmen-Auswahl in der App
-- GitHub Online-Datenbank (`workouts.json`)
+- **84 Übungen & 16 Workouts** in `workouts.json` (42 ohne Geräte, 15 Widerstandsbänder, 15 Kurzhanteln, 12 Fitnessmatte)
+- **Geräte-Auswahl im Einrichtungsbildschirm** (`Ohne Geräte` vs. `Mit Geräten`: Bänder, Hanteln, Matte) – jederzeit unter **Erfolge → Profil & Geräte** umschaltbar
+- **Dynamische Übungs- & Timer-Anpassung** nach Geräten, Aktivitätslevel, Größe, Gewicht & Trainingsboden
+- **Endlos-Wochenplan** ab 1. Januar 2027 + smarte Coach-Empfehlungen + organische Google-HD-Sprachausgabe
