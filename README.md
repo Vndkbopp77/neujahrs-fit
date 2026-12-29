@@ -1,5 +1,7 @@
 # Neujahrs-Fit
 
+> **Status: Vorabversion (`v0.7.0`)** – Die App ist aktiv in Entwicklung. Die Version **`1.0.0`** ist für das erste vollständig abgerundete Release reserviert.
+
 Eine leichtgewichtige, werbefreie Android-App für gelenkschonendes Heimtraining. Entwickelt für den Alltag zu Hause (auch auf hartem Fliesenboden, komplett ohne Sprünge) und flexibel nutzbar – wahlweise ganz ohne Zubehör oder mit Widerstandsbändern, Kurzhanteln und Fitnessmatte.
 
 Die App läuft lokal und offline-first in einer nativen Kotlin-WebView mit Android Text-to-Speech, eigenen Benachrichtigungen und einer erweiterbaren JSON-Datenbank (`workouts.json`), die direkt über dieses Repository aktualisiert werden kann.
@@ -45,7 +47,7 @@ Die fertige APK liegt anschließend unter `app/build/outputs/apk/debug/app-debug
 
 ## Online-Trainingsdatenbank (`workouts.json`) anpassen
 
-Beim Öffnen (oder über **Sync** im Tab *Workouts*) lädt die App standardmäßig die Datei `workouts.json` aus diesem Repository über `raw.githubusercontent.com` und speichert sie im lokalen Cache.
+Beim Öffnen (oder über **Synchronisieren** im Tab *Workouts*) lädt die App standardmäßig die Datei `workouts.json` aus diesem Repository über `raw.githubusercontent.com` und speichert sie im lokalen Cache.
 
 - **Öffentliches Repository:** Funktioniert direkt ohne Token.
 - **Privates Repository:** Unter **Profil -> Online-Datenbank & Backup** kann ein GitHub Personal Access Token (mit `repo`-Recht) hinterlegt werden. Der Token bleibt ausschließlich lokal im Gerätespeicher und wird niemals ins Repository geschrieben.
@@ -72,35 +74,40 @@ Beim Öffnen (oder über **Sync** im Tab *Workouts*) lädt die App standardmäß
 
 ---
 
-## Versionsverlauf (Changelog)
+## Versionierung & Changelog
 
-### v3.3 (aktuell) – Performance, Übersichtlichkeit & Open-Source-Release
-- **Ruckelfreies Scrollen (60/120 Hz):** Entfernung aller kostspieligen CSS-`backdrop-filter`- und `background-attachment: fixed`-Ebenen, Aktivierung der Hardware-Beschleunigung im WebView, nicht-blockierender Hintergrund-Sync in Kotlin, Lazy-Rendering für inaktive Tabs und verzögertes Speichern von Notizen.
-- **Aufgeräumte Oberfläche:** Ruhigeres Design mit eigenen SVG-Icons statt überladener Emoji-Flut, klarem Fokus auf die nächste Einheit und einklappbaren Einstellungsbereichen im Profil-Tab.
-- **Interaktive Kurzeinführung:** 5-Schritte-Rundgang, der jeden Tab direkt in der App kurz erklärt (jederzeit über `?` wiederholbar).
-- **Dokumentation & Lizenz:** Vollständige `README.md`, `.gitignore` und MIT-Lizenz für die Veröffentlichung des Repositories.
+Dieses Projekt folgt [Semantic Versioning](https://semver.org/lang/de/):
 
-### v3.2 – Große Datenbank & Geräte-Auswahl
+- **`0.x.y`** – Vorabversionen während der aktiven Entwicklung (`x` = neue Funktionsblöcke/Meilensteine, `y` = Fehlerbehebungen und Feinschliff).
+- **`1.0.0`** – Erstes stabiles, vollständiges Release.
+
+### v0.7.0 (aktuell) – Performance, Übersichtlichkeit & Open-Source-Vorbereitung
+- **Ruckelfreies Scrollen:** Entfernung kostspieliger CSS-`backdrop-filter`- und `background-attachment: fixed`-Ebenen, Aktivierung der WebView-Hardware-Beschleunigung, nicht-blockierender Hintergrund-Sync in Kotlin, Lazy-Rendering für inaktive Tabs und verzögertes Speichern von Notizen.
+- **Aufgeräumte Oberfläche:** Ruhigeres Design mit eigenen SVG-Icons, klarem Fokus auf die nächste Einheit und einklappbaren Einstellungsbereichen im Profil-Tab.
+- **Interaktive Kurzeinführung:** 5-Schritte-Rundgang durch alle Bereiche der App (jederzeit über `?` wiederholbar).
+- **Dokumentation, Lizenz & SemVer:** Umstellung auf `0.x`-Vorabversionierung, vollständige `README.md`, `.gitignore` und MIT-Lizenz.
+
+### v0.6.0 – Große Datenbank & Geräte-Auswahl
 - Ausbau der Trainingsdatenbank auf **84 Übungen** (42 ohne Geräte, 15 Widerstandsbänder, 15 Kurzhanteln, 12 Fitnessmatte) und **16 Workouts** auf 27 Steigerungs-Leitern.
 - Auswahl im Einrichtungsbildschirm zwischen *Ohne Geräte* und *Mit Geräten* (jederzeit nachträglich umschaltbar) mit automatischer Anpassung aller Pläne und Filter.
 
-### v3.1 – Aktivitätslevel, dynamische Übungen, HD-Stimme & Endlos-Plan
+### v0.5.0 – Aktivitätslevel, dynamische Übungen, HD-Stimme & Endlos-Plan
 - Abfrage des Alltags-Aktivitätslevels (*Niedrig / Mittel / Hoch*) mit dynamischer Anpassung von Übungen, Sätzen und Pausenzeiten sowie *Leichter / Schwerer*-Tausch pro Übung.
-- Umstellung der Sprachausgabe auf automatische Auswahl der besten deutschen Google-Neuralstimme inklusive Stimmen-, Tempo- und Tonhöhen-Auswahl.
+- Automatische Auswahl der hochwertigsten installierten deutschen Google-Stimme inklusive Stimmen-, Tempo- und Tonhöhen-Auswahl.
 - Endlos-Wochenplan ab dem 1. Januar 2027 statt festem Ende nach Woche 2.
 - Fortschrittsabhängige Empfehlungen anhand von erledigten Einheiten und Trainings-Feedback.
 
-### v3.0 – Modernes Design & Motivation
+### v0.4.0 – Kreis-Timer, Coach-Figur & Motivation
 - Überarbeitete Oberfläche mit Kreis-Intervall-Timer, Coach-Figur, XP-/Level-Fortschritt, Abzeichen und eigenen In-App-Dialogen statt Browser-Popups.
 
-### v2.1 – Einrichtungsbildschirm & Personalisierung
-- Persönlicher Startbildschirm (Geschlecht, Vorname, Größe, Gewicht, Boden) mit BMI-Berechnung, personalisierten Technik-Tipps und namentlicher Sprachansage.
+### v0.3.0 – Einrichtungsbildschirm & Personalisierung
+- Persönlicher Startbildschirm (Geschlecht, Vorname, Größe, Gewicht, Trainingsboden) mit BMI-Berechnung, personalisierten Technik-Tipps und namentlicher Sprachansage.
 
-### v2.0 – Online-Datenbank, Sprache, Builder & Erinnerungen
+### v0.2.0 – Online-Datenbank, Sprache, Builder & Erinnerungen
 - Anbindung der Live-Datenbank über GitHub (`workouts.json`) mit Offline-Cache.
 - Native Android Text-to-Speech-Brücke, eigener Workout-Baukasten, Gewichtsverlauf als SVG-Diagramm, JSON-Backup-Export/-Import und Trainings-Erinnerungen per `AlarmManager`.
 
-### v1.0 – Erste Version
+### v0.1.0 – Erster Prototyp
 - Offline-Android-App mit festem Neujahrs-Startplan (1. bis 17. Januar 2027), Baustein A (Rücken & Kraft), Baustein B (Fliesen-Ausdauer), einfachem Intervall-Timer und lokalem Speicher.
 
 ---
