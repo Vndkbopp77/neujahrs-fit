@@ -2,11 +2,15 @@ package com.neujahrsfit.app
 
 import android.Manifest
 import android.annotation.SuppressLint
+import android.content.Context
+import android.content.Intent
 import android.content.pm.PackageManager
 import android.graphics.Color
+import android.media.AudioAttributes
 import android.os.Build
 import android.os.Bundle
 import android.speech.tts.TextToSpeech
+import android.speech.tts.Voice
 import android.view.WindowManager
 import android.webkit.JavascriptInterface
 import android.webkit.WebChromeClient
@@ -18,6 +22,7 @@ import androidx.activity.OnBackPressedCallback
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.content.ContextCompat
+import org.json.JSONArray
 import org.json.JSONObject
 import java.net.HttpURLConnection
 import java.net.URL
@@ -33,6 +38,10 @@ class MainActivity : AppCompatActivity(), TextToSpeech.OnInitListener {
     @Volatile
     private var isTtsReady: Boolean = false
     private var pendingExportJson: String? = null
+    private var selectedVoiceName: String = ""
+    private var voiceRate: Float = 0.95f
+    private var voicePitch: Float = 0.98f
+    private var triedGoogleTts: Boolean = true
 
     private val requestNotificationPerm =
         registerForActivityResult(ActivityResultContracts.RequestPermission()) { granted ->
@@ -87,10 +96,20 @@ class MainActivity : AppCompatActivity(), TextToSpeech.OnInitListener {
         window.addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)
         ReminderScheduler.ensureChannel(this)
 
+        val prefs = getSharedPreferences(ReminderScheduler.PREFS_NAME, Context.MODE_PRIVATE)
+        selectedVoiceName = prefs.getString("tts_voice", "") ?: ""
+        voiceRate = prefs.getFloat("tts_rate", 0.95f)
+        voicePitch = prefs.getFloat("tts_pitch", 0.98f)
+
         try {
-            tts = TextToSpeech(this, this)
+            // Prefer Google Speech Services if installed for significantly more natural German voices
+            tts = TextToSpeech(this, this, "com.google.android.tts")
         } catch (_: Exception) {
-            isTtsReady = false
+            try {
+                tts = TextToSpeech(this, this)
+            } catch (_: Exception) {
+                isTtsReady = false
+            }
         }
 
         webView = WebView(this).apply {
@@ -135,11 +154,83 @@ class MainActivity : AppCompatActivity(), TextToSpeech.OnInitListener {
         })
     }
 
+    private fun scoreGermanVoice(v: Voice): Int {
+        var score = v.quality
+        val n = v.name.lowercase(Locale.US)
+        if (v.locale?.country.equals("DE", ignoreCase = true)) score += 60
+        if (n.contains("neural") || n.contains("wavenet") || n.contains("natural")) score += 220
+        if (v.isNetworkConnectionRequired || n.contains("network")) score += 110
+        // Newer high-naturalness Google German voices (nfh, gba, sfg, deg)
+        if (n.contains("nfh") || n.contains("gba") || n.contains("sfg") || n.contains("deg")) score += 55
+        if (n.contains("legacy") || n.contains("compact") || n.contains("pico") || n.contains("espeak")) score -= 250
+        return score
+    }
+
+    private fun getSortedGermanVoices(): List<Voice> {
+        val all = try { tts?.voices } catch (_: Exception) { null } ?: return emptyList()
+        return all.filter { v ->
+            v.locale?.language?.equals("de", ignoreCase = true) == true &&
+                !(v.features?.contains(TextToSpeech.Engine.KEY_FEATURE_NOT_INSTALLED) ?: false)
+        }.sortedByDescending { scoreGermanVoice(it) }
+    }
+
+    private fun applyVoiceConfig() {
+        val engine = tts ?: return
+        try {
+            engine.setAudioAttributes(
+                AudioAttributes.Builder()
+                    .setUsage(AudioAttributes.USAGE_ASSISTANT)
+                    .setContentType(AudioAttributes.CONTENT_TYPE_SPEECH)
+                    .build()
+            )
+        } catch (_: Exception) {
+        }
+
+        val voices = getSortedGermanVoices()
+        val chosen = if (selectedVoiceName.isNotBlank()) {
+            voices.firstOrNull { it.name == selectedVoiceName } ?: voices.firstOrNull()
+        } else {
+            voices.firstOrNull()
+        }
+
+        if (chosen != null) {
+            try {
+                engine.voice = chosen
+                selectedVoiceName = chosen.name
+            } catch (_: Exception) {
+                engine.setLanguage(Locale.GERMANY)
+            }
+        } else {
+            engine.setLanguage(Locale.GERMANY)
+        }
+
+        engine.setSpeechRate(voiceRate.coerceIn(0.75f, 1.25f))
+        engine.setPitch(voicePitch.coerceIn(0.80f, 1.20f))
+    }
+
     override fun onInit(status: Int) {
         if (status == TextToSpeech.SUCCESS) {
-            val res = tts?.setLanguage(Locale.GERMAN)
+            val res = tts?.setLanguage(Locale.GERMANY)
             isTtsReady = res != TextToSpeech.LANG_MISSING_DATA && res != TextToSpeech.LANG_NOT_SUPPORTED
-            tts?.setSpeechRate(1.02f)
+            if (isTtsReady) {
+                applyVoiceConfig()
+                if (::webView.isInitialized) {
+                    webView.post {
+                        webView.evaluateJavascript(
+                            "window.onNativeVoicesReady && window.onNativeVoicesReady()",
+                            null
+                        )
+                    }
+                }
+            }
+        } else if (triedGoogleTts) {
+            triedGoogleTts = false
+            try {
+                tts?.shutdown()
+                tts = TextToSpeech(this, this)
+            } catch (_: Exception) {
+                isTtsReady = false
+            }
         } else {
             isTtsReady = false
         }
@@ -164,10 +255,13 @@ class MainActivity : AppCompatActivity(), TextToSpeech.OnInitListener {
             if (!isTtsReady || text.isBlank()) return
             runOnUiThread {
                 try {
+                    val params = Bundle().apply {
+                        putFloat(TextToSpeech.Engine.KEY_PARAM_VOLUME, 1.0f)
+                    }
                     tts?.speak(
                         text,
                         TextToSpeech.QUEUE_FLUSH,
-                        null,
+                        params,
                         "nf_${System.currentTimeMillis()}"
                     )
                 } catch (_: Exception) {
@@ -187,6 +281,80 @@ class MainActivity : AppCompatActivity(), TextToSpeech.OnInitListener {
 
         @JavascriptInterface
         fun isTtsAvailable(): Boolean = isTtsReady
+
+        @JavascriptInterface
+        fun getGermanVoices(): String {
+            val arr = JSONArray()
+            val voices = getSortedGermanVoices()
+            voices.take(12).forEachIndexed { idx, v ->
+                val nLow = v.name.lowercase(Locale.US)
+                val tag = when {
+                    nLow.contains("neural") || nLow.contains("wavenet") -> "HD Neural"
+                    v.isNetworkConnectionRequired || nLow.contains("network") -> "HD Online"
+                    v.quality >= Voice.QUALITY_VERY_HIGH -> "Sehr Hoch"
+                    v.quality >= Voice.QUALITY_HIGH -> "Hoch"
+                    else -> "Standard"
+                }
+                val shortCode = v.name.substringAfterLast("-x-", v.name.takeLast(8))
+                    .replace("-network", "")
+                    .replace("-local", "")
+                    .uppercase(Locale.US)
+                val label = "Stimme ${idx + 1} ($shortCode · $tag)"
+                arr.put(JSONObject().apply {
+                    put("name", v.name)
+                    put("label", label)
+                    put("quality", v.quality)
+                    put("isNetwork", v.isNetworkConnectionRequired)
+                    put("selected", v.name == selectedVoiceName)
+                })
+            }
+            return JSONObject().apply {
+                put("voices", arr)
+                put("selected", selectedVoiceName)
+                put("rate", voiceRate.toDouble())
+                put("pitch", voicePitch.toDouble())
+            }.toString()
+        }
+
+        @JavascriptInterface
+        fun setVoiceSettings(voiceName: String, rate: Float, pitch: Float) {
+            runOnUiThread {
+                selectedVoiceName = voiceName
+                voiceRate = rate.coerceIn(0.75f, 1.25f)
+                voicePitch = pitch.coerceIn(0.80f, 1.20f)
+                getSharedPreferences(ReminderScheduler.PREFS_NAME, Context.MODE_PRIVATE).edit()
+                    .putString("tts_voice", selectedVoiceName)
+                    .putFloat("tts_rate", voiceRate)
+                    .putFloat("tts_pitch", voicePitch)
+                    .apply()
+                applyVoiceConfig()
+            }
+        }
+
+        @JavascriptInterface
+        fun openSystemTtsSettings() {
+            runOnUiThread {
+                try {
+                    val intent = Intent("com.android.settings.TTS_SETTINGS").apply {
+                        flags = Intent.FLAG_ACTIVITY_NEW_TASK
+                    }
+                    startActivity(intent)
+                } catch (_: Exception) {
+                    try {
+                        val installIntent = Intent(TextToSpeech.Engine.ACTION_INSTALL_TTS_DATA).apply {
+                            flags = Intent.FLAG_ACTIVITY_NEW_TASK
+                        }
+                        startActivity(installIntent)
+                    } catch (_: Exception) {
+                        Toast.makeText(
+                            this@MainActivity,
+                            "Öffne in Android: Einstellungen → Bedienungshilfen → Sprachausgabe",
+                            Toast.LENGTH_LONG
+                        ).show()
+                    }
+                }
+            }
+        }
 
         @JavascriptInterface
         fun scheduleReminders(enabled: Boolean, hour: Int, minute: Int, daysCsv: String) {

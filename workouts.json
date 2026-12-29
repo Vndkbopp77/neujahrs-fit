@@ -1,36 +1,72 @@
 {
-  "version": "2027.3",
+  "version": "2027.4",
   "updatedAt": "2026-12-29",
-  "info": "Gelenkschonende Trainings-Datenbank (Modern & Spielerisch)",
+  "info": "Dynamische Trainings-Datenbank (Größe, Gewicht, Aktivitätslevel & Endlos-Wochen)",
+  "ladders": {
+    "pull": [
+      "schulterblatt-squeeze",
+      "tuerrahmen-rudern",
+      "tuerrahmen-rudern-tief"
+    ],
+    "hinge": [
+      "hueft-kreisen",
+      "good-mornings",
+      "good-mornings-y"
+    ],
+    "legs": [
+      "box-squats",
+      "kniebeugen-frei",
+      "ausfallschritt-flach"
+    ],
+    "posture": [
+      "brustoeffner-tuer",
+      "wand-engel",
+      "wand-engel-hold"
+    ],
+    "push": [
+      "wand-liegestuetze",
+      "kuechenzeilen-liegestuetze",
+      "tiefe-stuetz-liegestuetze"
+    ],
+    "cardio1": [
+      "marschieren-sanft",
+      "marschieren-arme",
+      "knieheben-tempo"
+    ],
+    "cardio2": [
+      "step-touches-sanft",
+      "step-touches-rotation",
+      "seitliches-anfersen"
+    ],
+    "cardio3": [
+      "schattenboxen-locker",
+      "schattenboxen",
+      "schattenboxen-kombi"
+    ],
+    "cardio4": [
+      "wadenheben-wand",
+      "halbe-kniebeuge-reach",
+      "squat-to-knee"
+    ]
+  },
   "workouts": [
     {
-      "id": "baustein-a-w1",
-      "title": "Baustein A: Rücken & Kraft (W1)",
+      "id": "baustein-a",
+      "title": "Baustein A: Rücken & Kraft",
       "emoji": "🦁",
       "category": "Rücken",
-      "level": "Einstieg (Woche 1)",
-      "work": 30,
-      "rest": 30,
-      "roundRest": 60,
-      "rounds": 2,
-      "exerciseIds": [
-        "tuerrahmen-rudern",
-        "good-mornings",
-        "box-squats",
-        "wand-engel",
-        "wand-liegestuetze"
-      ]
-    },
-    {
-      "id": "baustein-a-w2",
-      "title": "Baustein A: Rücken & Kraft (W2)",
-      "emoji": "🦍",
-      "category": "Rücken",
-      "level": "Aufbau (Woche 2)",
-      "work": 40,
-      "rest": 30,
+      "level": "Dynamisch angepasst",
+      "work": 35,
+      "rest": 25,
       "roundRest": 60,
       "rounds": 3,
+      "adaptLadders": [
+        "pull",
+        "hinge",
+        "legs",
+        "posture",
+        "push"
+      ],
       "exerciseIds": [
         "tuerrahmen-rudern",
         "good-mornings",
@@ -40,32 +76,21 @@
       ]
     },
     {
-      "id": "baustein-b-w1",
-      "title": "Baustein B: Fliesen-Ausdauer (W1)",
+      "id": "baustein-b",
+      "title": "Baustein B: Fliesen-Ausdauer",
       "emoji": "⚡",
       "category": "Ausdauer",
-      "level": "Einstieg (Woche 1)",
+      "level": "Dynamisch angepasst",
       "work": 45,
       "rest": 15,
       "roundRest": 60,
       "rounds": 3,
-      "exerciseIds": [
-        "marschieren-arme",
-        "step-touches-rotation",
-        "schattenboxen",
-        "halbe-kniebeuge-reach"
-      ]
-    },
-    {
-      "id": "baustein-b-w2",
-      "title": "Baustein B: Fliesen-Ausdauer (W2)",
-      "emoji": "🔥",
-      "category": "Ausdauer",
-      "level": "Aufbau (Woche 2)",
-      "work": 45,
-      "rest": 15,
-      "roundRest": 60,
-      "rounds": 4,
+      "adaptLadders": [
+        "cardio1",
+        "cardio2",
+        "cardio3",
+        "cardio4"
+      ],
       "exerciseIds": [
         "marschieren-arme",
         "step-touches-rotation",
@@ -78,11 +103,16 @@
       "title": "Rücken-Express (10 Min.)",
       "emoji": "🧘",
       "category": "Rücken",
-      "level": "Zwischendurch / Schreibtisch-Reset",
+      "level": "Perfekt für zwischendurch",
       "work": 35,
       "rest": 20,
       "roundRest": 45,
       "rounds": 2,
+      "adaptLadders": [
+        "pull",
+        "posture",
+        "hinge"
+      ],
       "exerciseIds": [
         "tuerrahmen-rudern",
         "wand-engel",
@@ -108,15 +138,46 @@
       ]
     },
     {
+      "id": "ganzkoerper-mix",
+      "title": "Kraft- & Puls-Mix",
+      "emoji": "🔥",
+      "category": "Ausdauer",
+      "level": "Abwechslung für Fortgeschrittene",
+      "work": 40,
+      "rest": 20,
+      "roundRest": 60,
+      "rounds": 3,
+      "adaptLadders": [
+        "legs",
+        "cardio3",
+        "pull",
+        "cardio2",
+        "push"
+      ],
+      "exerciseIds": [
+        "box-squats",
+        "schattenboxen",
+        "tuerrahmen-rudern",
+        "step-touches-rotation",
+        "wand-liegestuetze"
+      ]
+    },
+    {
       "id": "ausdauer-plus",
       "title": "Ausdauer-Plus (Steigerung)",
       "emoji": "🚀",
       "category": "Ausdauer",
-      "level": "Ab Woche 3 / Februar",
+      "level": "Hoher Energieverbrauch",
       "work": 50,
       "rest": 15,
       "roundRest": 60,
       "rounds": 4,
+      "adaptLadders": [
+        "cardio1",
+        "cardio2",
+        "cardio3",
+        "cardio4"
+      ],
       "exerciseIds": [
         "marschieren-arme",
         "step-touches-rotation",
@@ -128,130 +189,323 @@
   ],
   "exercises": [
     {
+      "id": "schulterblatt-squeeze",
+      "emoji": "🦅",
+      "name": "Schulterblatt-Zug im Stand",
+      "category": "Rücken",
+      "tier": 1,
+      "ladder": "pull",
+      "easierId": "",
+      "harderId": "tuerrahmen-rudern",
+      "tip": "Aufrecht stehen, Ellbogen seitlich neben den Körper ziehen und die Schulterblätter 2 Sekunden kraftvoll zusammenpressen."
+    },
+    {
       "id": "tuerrahmen-rudern",
       "emoji": "🚪",
       "name": "Türrahmen-Rudern",
       "category": "Rücken",
-      "tip": "Mit beiden Händen auf Brusthöhe am Türrahmen greifen, zuerst Schulterblätter zusammenziehen und Schultern tief lassen."
+      "tier": 2,
+      "ladder": "pull",
+      "easierId": "schulterblatt-squeeze",
+      "harderId": "tuerrahmen-rudern-tief",
+      "tip": "Mit beiden Händen am Türrahmen greifen, kontrolliert nach hinten lehnen und über die Schulterblätter wieder nach vorne ziehen."
+    },
+    {
+      "id": "tuerrahmen-rudern-tief",
+      "emoji": "🦍",
+      "name": "Intensives Türrahmen-Rudern",
+      "category": "Rücken",
+      "tier": 3,
+      "ladder": "pull",
+      "easierId": "tuerrahmen-rudern",
+      "harderId": "",
+      "tip": "Füße weiter nach vorn stellen für steileren Winkel, beim Heranziehen oben 2 Sekunden halten und langsam ablassen."
+    },
+    {
+      "id": "hueft-kreisen",
+      "emoji": "🌀",
+      "name": "Sanftes Hüft- & Beckenkreisen",
+      "category": "Rücken",
+      "tier": 1,
+      "ladder": "hinge",
+      "easierId": "",
+      "harderId": "good-mornings",
+      "tip": "Hüftbreiter Stand, Knie weich lassen und ruhige, kontrollierte Kreise mit dem Becken ziehen. Mobilisiert den unteren Rücken."
     },
     {
       "id": "good-mornings",
       "emoji": "🙇",
       "name": "Good Mornings im Stehen",
       "category": "Rücken",
-      "tip": "Knie leicht gebeugt, Po nach hinten schieben und den Oberkörper mit geradem Rücken vorbeugen – stoppen, bevor der untere Rücken rund wird."
+      "tier": 2,
+      "ladder": "hinge",
+      "easierId": "hueft-kreisen",
+      "harderId": "good-mornings-y",
+      "tip": "Knie leicht gebeugt, Po nach hinten schieben, Oberkörper mit geradem Rücken vorbeugen – stoppen, bevor der Rücken rund wird."
+    },
+    {
+      "id": "good-mornings-y",
+      "emoji": "✨",
+      "name": "Good Mornings mit Y-Armen",
+      "category": "Rücken",
+      "tier": 3,
+      "ladder": "hinge",
+      "easierId": "good-mornings",
+      "harderId": "",
+      "tip": "Beim geraden Vorbeugen beide Arme lang nach vorne-oben strecken. Stärkt den gesamten Rückenstrecker deutlich intensiver."
     },
     {
       "id": "box-squats",
       "emoji": "🪑",
-      "name": "Box-Squats (hohe Sitzfläche)",
+      "name": "Box-Squats (Sofa / Stuhl)",
       "category": "Beine & Po",
-      "tip": "Sofa oder stabilen Stuhl direkt an die Wand stellen. Sitzfläche kurz kontrolliert antippen und über die Fersen wieder hochdrücken."
+      "tier": 1,
+      "ladder": "legs",
+      "easierId": "",
+      "harderId": "kniebeugen-frei",
+      "tip": "Stuhl direkt an die Wand stellen oder Sofa nutzen. Kurz kontrolliert antippen und kräftig über die Fersen hochdrücken."
     },
     {
-      "id": "wand-engel",
-      "emoji": "👼",
-      "name": "Wand-Engel (Wall Angels)",
-      "category": "Rücken",
-      "tip": "Füße ein kleines Stück von der Wand weg, bis unterer Rücken und Hinterkopf anliegen. Arme langsam wie ein W nach oben ins Y schieben."
-    },
-    {
-      "id": "wand-liegestuetze",
-      "emoji": "🧱",
-      "name": "Wand-Liegestütze",
-      "category": "Rumpf & Haltung",
-      "tip": "Hände etwas breiter als schulterbreit auf Schulterhöhe an die Wand setzen. Körper wie ein Brett anspannen, Hüfte nicht durchhängen lassen."
-    },
-    {
-      "id": "marschieren-arme",
-      "emoji": "🚶",
-      "name": "Zügiges Marschieren mit Armeinsatz",
-      "category": "Ausdauer",
-      "tip": "Aufrecht bleiben, Knie moderat heben und die angewinkelten Arme kräftig mitschwingen."
-    },
-    {
-      "id": "step-touches-rotation",
-      "emoji": "🕺",
-      "name": "Step-Touches mit Oberkörper-Drehung",
-      "category": "Ausdauer",
-      "tip": "Große Schritte seitwärts, Drehung bewusst aus der Brustwirbelsäule statt aus dem unteren Rücken."
-    },
-    {
-      "id": "schattenboxen",
-      "emoji": "🥊",
-      "name": "Schattenboxen im Stand",
-      "category": "Ausdauer",
-      "tip": "Stabiler Stand mit leicht gebeugten Knien, Bauch fest anspannen und zügig abwechselnd nach vorne boxen."
-    },
-    {
-      "id": "halbe-kniebeuge-reach",
-      "emoji": "🙌",
-      "name": "Halbe Kniebeuge + Arme hoch",
-      "category": "Ausdauer",
-      "tip": "Nur flach in die Knie gehen, beim Aufrichten beide Arme kontrolliert Richtung Decke strecken, ohne ins Hohlkreuz zu fallen."
-    },
-    {
-      "id": "schulterblatt-squeeze",
-      "emoji": "🦅",
-      "name": "Schulterblatt-Zug im Stand (W-Zug)",
-      "category": "Rücken",
-      "tip": "Aufrecht stehen, Ellbogen seitlich neben den Körper ziehen und die Schulterblätter für 2 Sekunden kraftvoll zusammenpressen."
-    },
-    {
-      "id": "kuechenzeilen-liegestuetze",
-      "emoji": "💪",
-      "name": "Erhöhte Liegestütze (Tisch / Küchenzeile)",
-      "category": "Rumpf & Haltung",
-      "tip": "Steigerung zu Wand-Liegestützen: Hände an einer stabilen, rutschfesten Tischkante abstützen und kontrolliert absenken."
-    },
-    {
-      "id": "wadenheben-wand",
-      "emoji": "🩰",
-      "name": "Wadenheben an der Wand",
-      "category": "Beine & Po",
-      "tip": "Hände leicht an die Wand legen, langsam auf die Fußballen hochdrücken, oben 1 Sekunde halten und kontrolliert absenken."
-    },
-    {
-      "id": "stehendes-knieheben",
+      "id": "kniebeugen-frei",
       "emoji": "🦵",
-      "name": "Stehendes Knieheben (Standing Core)",
-      "category": "Rumpf & Haltung",
-      "tip": "Mit einer Hand leicht an der Wand abstützen. Abwechselnd ein Knie langsam heben und dabei bewusst den Bauch fest anspannen."
-    },
-    {
-      "id": "seitliches-anfersen",
-      "emoji": "👟",
-      "name": "Seitliches Anfersen im Stand",
-      "category": "Ausdauer",
-      "tip": "Breiter Stand, Gewicht von links nach rechts verlagern und dabei jeweils die Ferse locker Richtung Po ziehen – komplett ohne Sprung."
-    },
-    {
-      "id": "hueft-kreisen",
-      "emoji": "🌀",
-      "name": "Langsames Hüft- & Beckenkreisen",
-      "category": "Rumpf & Haltung",
-      "tip": "Hüftbreiter Stand, Knie weich lassen und große, ruhige Kreise mit dem Becken ziehen. Löst Spannungen im unteren Rücken."
-    },
-    {
-      "id": "waden-dehnung-wand",
-      "emoji": "🧘",
-      "name": "Wadendehnung an der Wand",
+      "name": "Kontrollierte Kniebeugen",
       "category": "Beine & Po",
-      "tip": "Hände an die Wand, großen Schritt nach hinten und die hintere Ferse fest nach unten drücken. Nach 20 Sekunden Seite wechseln."
+      "tier": 2,
+      "ladder": "legs",
+      "easierId": "box-squats",
+      "harderId": "ausfallschritt-flach",
+      "tip": "Schulterbreiter Stand, Po weit nach hinten schieben, Rücken gerade lassen und kontrolliert ohne Schwung wieder aufrichten."
+    },
+    {
+      "id": "ausfallschritt-flach",
+      "emoji": "🏃",
+      "name": "Ausfallschritte nach hinten",
+      "category": "Beine & Po",
+      "tier": 3,
+      "ladder": "legs",
+      "easierId": "kniebeugen-frei",
+      "harderId": "",
+      "tip": "Großen, stabilen Schritt nach hinten setzen (bei Bedarf Wand leicht antippen), tief kontrolliert absenken und über das vordere Bein hochdrücken."
     },
     {
       "id": "brustoeffner-tuer",
       "emoji": "🌬️",
       "name": "Brustöffner im Türrahmen",
       "category": "Rücken",
-      "tip": "Unterarme links und rechts an den Türrahmen legen und einen kleinen Schritt nach vorne machen, bis eine angenehme Dehnung in der Brust spürbar ist."
+      "tier": 1,
+      "ladder": "posture",
+      "easierId": "",
+      "harderId": "wand-engel",
+      "tip": "Unterarme links und rechts an den Türrahmen legen und sanft nach vorne lehnen, bis eine angenehme Dehnung in der Brust spürbar ist."
     },
     {
-      "id": "ausfallschritt-flach",
-      "emoji": "🏃",
-      "name": "Flacher Schritt nach hinten (mit Wandhalt)",
+      "id": "wand-engel",
+      "emoji": "👼",
+      "name": "Wand-Engel (Wall Angels)",
+      "category": "Rücken",
+      "tier": 2,
+      "ladder": "posture",
+      "easierId": "brustoeffner-tuer",
+      "harderId": "wand-engel-hold",
+      "tip": "Rücken und Hinterkopf an die Wand lehnen, Arme im W anlegen und langsam nach oben ins Y schieben."
+    },
+    {
+      "id": "wand-engel-hold",
+      "emoji": "💎",
+      "name": "Wand-Engel mit 3s Halten",
+      "category": "Rücken",
+      "tier": 3,
+      "ladder": "posture",
+      "easierId": "wand-engel",
+      "harderId": "",
+      "tip": "Arme an der Wand ganz nach oben schieben, dort 3 Sekunden fest an die Wand pressen und langsam zurückführen."
+    },
+    {
+      "id": "wand-liegestuetze",
+      "emoji": "🧱",
+      "name": "Wand-Liegestütze",
+      "category": "Rumpf & Haltung",
+      "tier": 1,
+      "ladder": "push",
+      "easierId": "",
+      "harderId": "kuechenzeilen-liegestuetze",
+      "tip": "Hände schulterbreit an die Wand setzen, Körper wie ein Brett anspannen, Brust kontrolliert Richtung Wand senken und wegdrücken."
+    },
+    {
+      "id": "kuechenzeilen-liegestuetze",
+      "emoji": "💪",
+      "name": "Erhöhte Liegestütze (Tisch)",
+      "category": "Rumpf & Haltung",
+      "tier": 2,
+      "ladder": "push",
+      "easierId": "wand-liegestuetze",
+      "harderId": "tiefe-stuetz-liegestuetze",
+      "tip": "Hände an einer stabilen, rutschfesten Küchenzeile oder Tischkante abstützen, Bauch fest anspannen und sauber drücken."
+    },
+    {
+      "id": "tiefe-stuetz-liegestuetze",
+      "emoji": "🔥",
+      "name": "Tiefe Liegestütze (Sofakante)",
+      "category": "Rumpf & Haltung",
+      "tier": 3,
+      "ladder": "push",
+      "easierId": "kuechenzeilen-liegestuetze",
+      "harderId": "",
+      "tip": "Hände auf einer festen, niedrigen Sofakante oder stabilen Erhöhung abstützen – deutlich mehr Last für Brust, Schultern & Rumpf."
+    },
+    {
+      "id": "marschieren-sanft",
+      "emoji": "🚶",
+      "name": "Lockeres Gehen auf der Stelle",
+      "category": "Ausdauer",
+      "tier": 1,
+      "ladder": "cardio1",
+      "easierId": "",
+      "harderId": "marschieren-arme",
+      "tip": "Gleichmäßiges, gelenkschonendes Gehen auf der Stelle – Arme entspannt mitschwingen und ruhig atmen."
+    },
+    {
+      "id": "marschieren-arme",
+      "emoji": "⚡",
+      "name": "Zügiges Marschieren + Arme",
+      "category": "Ausdauer",
+      "tier": 2,
+      "ladder": "cardio1",
+      "easierId": "marschieren-sanft",
+      "harderId": "knieheben-tempo",
+      "tip": "Aufrecht bleiben, Knie moderat heben und die angewinkelten Arme kräftig im Takt mitschwingen."
+    },
+    {
+      "id": "knieheben-tempo",
+      "emoji": "🚀",
+      "name": "Power-Knieheben im Tempo",
+      "category": "Ausdauer",
+      "tier": 3,
+      "ladder": "cardio1",
+      "easierId": "marschieren-arme",
+      "harderId": "",
+      "tip": "Knie zügig bis auf Hüfthöhe ziehen, Arme aktiv gegensteuern – bringt den Puls hoch, ganz ohne Sprung."
+    },
+    {
+      "id": "step-touches-sanft",
+      "emoji": "👣",
+      "name": "Ruhige Step-Touches",
+      "category": "Ausdauer",
+      "tier": 1,
+      "ladder": "cardio2",
+      "easierId": "",
+      "harderId": "step-touches-rotation",
+      "tip": "Kontrollierter Schritt nach rechts, linken Fuß heranziehen und zurück nach links. Stabil und gelenkschonend."
+    },
+    {
+      "id": "step-touches-rotation",
+      "emoji": "🕺",
+      "name": "Step-Touches + Oberkörper-Drehung",
+      "category": "Ausdauer",
+      "tier": 2,
+      "ladder": "cardio2",
+      "easierId": "step-touches-sanft",
+      "harderId": "seitliches-anfersen",
+      "tip": "Große Schritte seitwärts, Drehung bewusst aus der Brustwirbelsäule statt aus dem unteren Rücken."
+    },
+    {
+      "id": "seitliches-anfersen",
+      "emoji": "👟",
+      "name": "Dynamisches Anfersen im Stand",
+      "category": "Ausdauer",
+      "tier": 3,
+      "ladder": "cardio2",
+      "easierId": "step-touches-rotation",
+      "harderId": "",
+      "tip": "Breiter Stand, zügig Gewicht verlagern, Ferse Richtung Po ziehen und Arme aktiv nach hinten rudern."
+    },
+    {
+      "id": "schattenboxen-locker",
+      "emoji": "🧤",
+      "name": "Lockeres Boxen im Stand",
+      "category": "Ausdauer",
+      "tier": 1,
+      "ladder": "cardio3",
+      "easierId": "",
+      "harderId": "schattenboxen",
+      "tip": "Fester, breiter Stand, Knie weich und kontrolliert im gleichmäßigen Rhythmus nach vorne boxen."
+    },
+    {
+      "id": "schattenboxen",
+      "emoji": "🥊",
+      "name": "Schattenboxen im Stand",
+      "category": "Ausdauer",
+      "tier": 2,
+      "ladder": "cardio3",
+      "easierId": "schattenboxen-locker",
+      "harderId": "schattenboxen-kombi",
+      "tip": "Stabiler Stand mit leicht gebeugten Knien, Bauch fest anspannen und zügig abwechselnd nach vorne boxen."
+    },
+    {
+      "id": "schattenboxen-kombi",
+      "emoji": "💥",
+      "name": "Power-Boxen (Gerade & Haken)",
+      "category": "Ausdauer",
+      "tier": 3,
+      "ladder": "cardio3",
+      "easierId": "schattenboxen",
+      "harderId": "",
+      "tip": "Zwei schnelle Geraden, zwei Aufwärtshaken – Oberkörper leicht mitdrehen und Rumpf durchgehend fest halten."
+    },
+    {
+      "id": "wadenheben-wand",
+      "emoji": "🩰",
+      "name": "Wadenheben & Arme hoch",
       "category": "Beine & Po",
-      "tip": "Mit einer Hand an der Wand oder Stuhllehne festhalten, einen kontrollierten Schritt nach hinten setzen und nur so tief gehen, wie es für die Knie angenehm ist."
+      "tier": 1,
+      "ladder": "cardio4",
+      "easierId": "",
+      "harderId": "halbe-kniebeuge-reach",
+      "tip": "Langsam auf die Fußballen hochdrücken und gleichzeitig die Arme heben. Stärkt Sprunggelenke und Waden sanft."
+    },
+    {
+      "id": "halbe-kniebeuge-reach",
+      "emoji": "🙌",
+      "name": "Halbe Kniebeuge + Arme hoch",
+      "category": "Ausdauer",
+      "tier": 2,
+      "ladder": "cardio4",
+      "easierId": "wadenheben-wand",
+      "harderId": "squat-to-knee",
+      "tip": "Nur flach in die Knie gehen, beim Aufrichten beide Arme kontrolliert Richtung Decke strecken (kein Hohlkreuz)."
+    },
+    {
+      "id": "squat-to-knee",
+      "emoji": "⚡",
+      "name": "Kniebeuge + Knie-Ellbogen-Zug",
+      "category": "Ausdauer",
+      "tier": 3,
+      "ladder": "cardio4",
+      "easierId": "halbe-kniebeuge-reach",
+      "harderId": "",
+      "tip": "Aus der kontrollierten Kniebeuge hochdrücken und abwechselnd ein Knie diagonal Richtung Ellbogen ziehen."
+    },
+    {
+      "id": "stehendes-knieheben",
+      "emoji": "🦵",
+      "name": "Stehendes Knieheben (Core)",
+      "category": "Rumpf & Haltung",
+      "tier": 1,
+      "ladder": "",
+      "easierId": "",
+      "harderId": "knieheben-tempo",
+      "tip": "Mit einer Hand leicht an der Wand abstützen, Knie langsam heben und bewusst den Bauch fest anspannen."
+    },
+    {
+      "id": "waden-dehnung-wand",
+      "emoji": "🧘",
+      "name": "Wadendehnung an der Wand",
+      "category": "Beine & Po",
+      "tier": 1,
+      "ladder": "",
+      "easierId": "",
+      "harderId": "",
+      "tip": "Hände an die Wand, großen Schritt nach hinten und die hintere Ferse fest nach unten drücken. Nach 20 Sekunden Seite wechseln."
     }
   ]
 }
