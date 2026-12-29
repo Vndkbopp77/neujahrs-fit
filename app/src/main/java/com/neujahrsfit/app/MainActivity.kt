@@ -11,6 +11,7 @@ import android.os.Build
 import android.os.Bundle
 import android.speech.tts.TextToSpeech
 import android.speech.tts.Voice
+import android.view.View
 import android.view.WindowManager
 import android.webkit.JavascriptInterface
 import android.webkit.WebChromeClient
@@ -63,7 +64,7 @@ class MainActivity : AppCompatActivity(), TextToSpeech.OnInitListener {
                     contentResolver.openOutputStream(uri)?.use { out ->
                         out.write(data.toByteArray(Charsets.UTF_8))
                     }
-                    Toast.makeText(this, "Backup erfolgreich gespeichert!", Toast.LENGTH_SHORT).show()
+                    Toast.makeText(this, "Backup gespeichert.", Toast.LENGTH_SHORT).show()
                 } catch (e: Exception) {
                     Toast.makeText(this, "Fehler beim Speichern: ${e.message}", Toast.LENGTH_LONG).show()
                 }
@@ -102,9 +103,9 @@ class MainActivity : AppCompatActivity(), TextToSpeech.OnInitListener {
         voicePitch = prefs.getFloat("tts_pitch", 0.98f)
 
         try {
-            // Prefer Google Speech Services if installed for significantly more natural German voices
             tts = TextToSpeech(this, this, "com.google.android.tts")
         } catch (_: Exception) {
+            triedGoogleTts = false
             try {
                 tts = TextToSpeech(this, this)
             } catch (_: Exception) {
@@ -113,7 +114,10 @@ class MainActivity : AppCompatActivity(), TextToSpeech.OnInitListener {
         }
 
         webView = WebView(this).apply {
-            setBackgroundColor(Color.parseColor("#0B0F1A"))
+            setBackgroundColor(Color.parseColor("#0D1117"))
+            setLayerType(View.LAYER_TYPE_HARDWARE, null)
+            overScrollMode = View.OVER_SCROLL_NEVER
+            isVerticalScrollBarEnabled = false
             settings.apply {
                 javaScriptEnabled = true
                 domStorageEnabled = true
@@ -160,7 +164,6 @@ class MainActivity : AppCompatActivity(), TextToSpeech.OnInitListener {
         if (v.locale?.country.equals("DE", ignoreCase = true)) score += 60
         if (n.contains("neural") || n.contains("wavenet") || n.contains("natural")) score += 220
         if (v.isNetworkConnectionRequired || n.contains("network")) score += 110
-        // Newer high-naturalness Google German voices (nfh, gba, sfg, deg)
         if (n.contains("nfh") || n.contains("gba") || n.contains("sfg") || n.contains("deg")) score += 55
         if (n.contains("legacy") || n.contains("compact") || n.contains("pico") || n.contains("espeak")) score -= 250
         return score
@@ -248,6 +251,43 @@ class MainActivity : AppCompatActivity(), TextToSpeech.OnInitListener {
         }
     }
 
+    private fun doHttpGetJson(urlStr: String, token: String): String {
+        return try {
+            val url = URL(urlStr)
+            val conn = (url.openConnection() as HttpURLConnection).apply {
+                requestMethod = "GET"
+                connectTimeout = 8000
+                readTimeout = 8000
+                useCaches = false
+                setRequestProperty("Accept", "application/json")
+                if (token.isNotBlank()) {
+                    setRequestProperty("Authorization", "token ${token.trim()}")
+                }
+            }
+            val code = conn.responseCode
+            if (code in 200..299) {
+                val body = conn.inputStream.bufferedReader(Charsets.UTF_8).use { it.readText() }
+                JSONObject().apply {
+                    put("ok", true)
+                    put("status", code)
+                    put("body", body)
+                }.toString()
+            } else {
+                JSONObject().apply {
+                    put("ok", false)
+                    put("status", code)
+                    put("error", "HTTP $code")
+                }.toString()
+            }
+        } catch (e: Exception) {
+            JSONObject().apply {
+                put("ok", false)
+                put("status", 0)
+                put("error", e.message ?: "Netzwerkfehler")
+            }.toString()
+        }
+    }
+
     inner class AndroidBridge {
 
         @JavascriptInterface
@@ -291,7 +331,7 @@ class MainActivity : AppCompatActivity(), TextToSpeech.OnInitListener {
                 val tag = when {
                     nLow.contains("neural") || nLow.contains("wavenet") -> "HD Neural"
                     v.isNetworkConnectionRequired || nLow.contains("network") -> "HD Online"
-                    v.quality >= Voice.QUALITY_VERY_HIGH -> "Sehr Hoch"
+                    v.quality >= Voice.QUALITY_VERY_HIGH -> "Sehr hoch"
                     v.quality >= Voice.QUALITY_HIGH -> "Hoch"
                     else -> "Standard"
                 }
@@ -348,7 +388,7 @@ class MainActivity : AppCompatActivity(), TextToSpeech.OnInitListener {
                     } catch (_: Exception) {
                         Toast.makeText(
                             this@MainActivity,
-                            "Öffne in Android: Einstellungen → Bedienungshilfen → Sprachausgabe",
+                            "Android-Einstellungen -> Bedienungshilfen -> Sprachausgabe öffnen",
                             Toast.LENGTH_LONG
                         ).show()
                     }
@@ -370,8 +410,8 @@ class MainActivity : AppCompatActivity(), TextToSpeech.OnInitListener {
                 ensureNotificationPermission()
                 ReminderScheduler.showNotification(
                     this@MainActivity,
-                    "Neujahrs-Fit Test",
-                    "Deine Trainings-Erinnerungen funktionieren einwandfrei!"
+                    "Neujahrs-Fit",
+                    "Deine Trainings-Erinnerung funktioniert."
                 )
             }
         }
@@ -393,41 +433,25 @@ class MainActivity : AppCompatActivity(), TextToSpeech.OnInitListener {
         }
 
         @JavascriptInterface
-        fun fetchRemoteJson(urlStr: String, token: String): String {
-            return try {
-                val url = URL(urlStr)
-                val conn = (url.openConnection() as HttpURLConnection).apply {
-                    requestMethod = "GET"
-                    connectTimeout = 10000
-                    readTimeout = 10000
-                    useCaches = false
-                    setRequestProperty("Accept", "application/json")
-                    if (token.isNotBlank()) {
-                        setRequestProperty("Authorization", "token ${token.trim()}")
+        fun fetchRemoteJsonAsync(urlStr: String, token: String, reqId: String) {
+            Thread {
+                val res = doHttpGetJson(urlStr, token)
+                val quotedId = JSONObject.quote(reqId)
+                val quotedRes = JSONObject.quote(res)
+                runOnUiThread {
+                    if (::webView.isInitialized) {
+                        webView.evaluateJavascript(
+                            "window.onNativeJsonResult && window.onNativeJsonResult($quotedId, $quotedRes)",
+                            null
+                        )
                     }
                 }
-                val code = conn.responseCode
-                if (code in 200..299) {
-                    val body = conn.inputStream.bufferedReader(Charsets.UTF_8).use { it.readText() }
-                    JSONObject().apply {
-                        put("ok", true)
-                        put("status", code)
-                        put("body", body)
-                    }.toString()
-                } else {
-                    JSONObject().apply {
-                        put("ok", false)
-                        put("status", code)
-                        put("error", "HTTP $code")
-                    }.toString()
-                }
-            } catch (e: Exception) {
-                JSONObject().apply {
-                    put("ok", false)
-                    put("status", 0)
-                    put("error", e.message ?: "Netzwerkfehler")
-                }.toString()
-            }
+            }.start()
+        }
+
+        @JavascriptInterface
+        fun fetchRemoteJson(urlStr: String, token: String): String {
+            return doHttpGetJson(urlStr, token)
         }
     }
 

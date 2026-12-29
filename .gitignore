@@ -1,0 +1,18 @@
+# Gradle & Build-Ausgaben
+.gradle/
+build/
+app/build/
+captures/
+*.apk
+*.aab
+*.ap_
+*.dex
+
+# Lokale IDE- und Systemdateien
+local.properties
+.idea/
+*.iml
+.DS_Store
+Thumbs.db
+*~
+*.swp
